@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060d1e">
+<title>無音街区　Silent District | RollNuts</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2309162d' d='M0 0h64v64H0z'/%3E%3Cpath d='M32 4 54 32 32 60 10 32Z M4 32H20L26 21 33 45 39 16 43 32H60' fill='none' stroke='%2393ebff' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#030711;color:#e7f4ff;overflow:hidden;overscroll-behavior:none;font:16px system-ui,sans-serif}
+:root{
+  --view-h:100vh;
+  --left:env(safe-area-inset-left,0px);
+  --right:env(safe-area-inset-right,0px);
+  --top:env(safe-area-inset-top,0px);
+  --bottom:env(safe-area-inset-bottom,0px);
+  --safe-w:calc(100vw - var(--left) - var(--right));
+  --safe-h:calc(var(--view-h) - var(--top) - var(--bottom));
+}
+@supports(height:100dvh){:root{--view-h:100dvh}}
+body{display:grid;place-items:center;height:var(--view-h);padding:var(--top) var(--right) var(--bottom) var(--left)}
+#canvas{display:block;border:0;outline:0;touch-action:none;width:min(var(--safe-w),calc(var(--safe-h) * 16 / 9));height:min(var(--safe-h),calc(var(--safe-w) * 9 / 16))}
+#loading{position:fixed;inset:0;height:var(--view-h);padding:var(--top) var(--right) var(--bottom) var(--left);display:flex;overflow:auto;text-align:center;isolation:isolate;background:radial-gradient(ellipse at 50% 65%,#173455 0,#0b152e 40%,#030814 87%)}
+#loading::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(108deg,transparent 32%,#79bded09 46%,transparent 46.1%),linear-gradient(108deg,transparent 60%,#79bded08 75%,transparent 75.1%)}
+main{position:relative;margin:auto;width:min(90%,48rem);padding:.75rem 0;overflow-wrap:anywhere}
+h1{font:400 clamp(2.6rem,10vmin,6.8rem) 'Hiragino Mincho ProN','Yu Mincho',serif;letter-spacing:.14em;margin:.12em 0 0 .14em;line-height:1.33}
+small{display:block;color:#ffda9d;font:500 .67rem system-ui;letter-spacing:.38em;padding-left:.38em}
+.word{color:#a7edf7;font-size:clamp(.59rem,1.65vmin,.97rem);letter-spacing:.6em;margin:.45rem -.6em 1.8rem 0}
+svg{display:block;width:100%;max-height:10vh;stroke:#9bdbed;fill:none}
+#sweep{transform-origin:50% 50%;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scaleY(.68);opacity:.63}}
+@media(prefers-reduced-motion:reduce){#sweep{animation:none}}
+progress{-webkit-appearance:none;appearance:none;display:block;margin:1rem auto;background:#365673;color:#9ae7ff;width:55%;height:2px;border:0}
+progress::-webkit-progress-bar{background:#365673}
+progress::-webkit-progress-value{background:#9ae7ff}
+progress::-moz-progress-bar{background:#9ae7ff}
+#note{font-size:clamp(.73rem,2vmin,1rem);color:#cdd7ea;line-height:1.6;margin:1rem 0 .25rem;white-space:pre-line}
+#percent{font:normal .71rem ui-monospace,monospace;color:#99e6ff;letter-spacing:.16em}
+#retry{min-height:44px;min-width:9rem;margin:.7rem 0 .25rem;padding:.5rem 1.5rem;font:inherit;border:1px solid #bcefff;border-radius:3px;background:#143553;color:#effdff;cursor:pointer;touch-action:manipulation}
+#retry:hover{background:#275575}
+#retry:focus-visible{outline:2px solid #ffda9d;outline-offset:4px}
+#rotate{display:none;position:fixed;pointer-events:none;bottom:calc(var(--bottom) + var(--safe-h) * .08);width:var(--safe-w);text-align:center;font-size:.87rem;color:#b9dfef}
+@media(orientation:portrait) and (pointer:coarse){#rotate{display:block}}
+@media(max-height:460px){.word{margin-bottom:.44rem}#note,progress{margin-top:.65rem}}
+</style>
+
+<meta name="description" content="ティアと夜の街を駆け、斬り上げから空中を渡る。3分20秒のスコアアタック。">
+<link rel="license" href="NOTICE.txt">
+<style>
+#note{font-size:1rem}
+#percent,small,.word{font-size:.875rem}
+#credits{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;color:#abc2da;font:normal .875rem system-ui;margin-top:1.25rem;letter-spacing:.03em}
+#credits a{color:#a3eaff;text-underline-offset:.2em}
+#credits a:focus-visible{outline:2px solid #ffda9d}
+@media(max-height:460px){#credits{margin-top:.3rem}}
+</style>
+</head>
+<body>
+<canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="無音街区 / Silent District"></canvas>
+<p id="rotate">横向きでプレイできます　/　Rotate to landscape</p>
+<div id="loading">
+<main>
+<small>CHAPTER 00</small>
+<h1>無音街区</h1>
+<div class="word">SILENT DISTRICT</div>
+<svg viewBox="0 0 640 76" aria-hidden="true">
+<path opacity=".28" d="M0 38H198M442 38H640M207 38H433"/>
+<path opacity=".7" d="M171 38l5 -5 5 5 -5 5zM459 38l5 -5 5 5 -5 5z"/>
+<path stroke="#ffdb9d" stroke-width="1.5" d="M320 9l24 29 -24 29 -24 -29z"/>
+<path id="sweep" stroke-width="1.7" d="M197 38h18l4 -5 5 11 5 -21 4 27 5 -17 6 5h14l5 -9 5 18 6 -27 6 35 6 -25 5 8h14l5 -8 5 24 5 -45 6 48 5 -27 5 8h14l5 -8 6 25 6 -35 6 27 5 -18 5 9h14l6 -5 5 17 4 -27 5 21 5 -11 4 5h18"/>
+</svg>
+<progress id="progress" aria-label="Loading" max="1"></progress>
+<div role="status" id="note">街の音を読み込んでいます</div>
+<span id="percent" aria-hidden="true"></span>
+<button type="button" id="retry" aria-describedby="note" hidden>再読み込み</button>
+<noscript>JavaScript is required to play.</noscript>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.8.2</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+</main>
+</div>
+<script src="engine-8d6793beb297af41.js"></script>
+<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15638016,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const screenCanvas = document.getElementById('canvas');
+const loader = document.getElementById('loading');
+const bar = document.getElementById('progress');
+const message = document.getElementById('note');
+const percent = document.getElementById('percent');
+const retry = document.getElementById('retry');
+const ja = navigator.language.toLowerCase().startsWith('ja');
+const local = (j, e) => ja ? j : e;
+document.documentElement.lang = ja ? 'ja' : 'en';
+message.textContent = local('街の音を読み込んでいます', 'Loading the district');
+screenCanvas.addEventListener('contextmenu', event => event.preventDefault());
+let failed=false, timer;
+retry.textContent = local('再読み込み', 'Reload');
+retry.addEventListener('click', () => { if (failed) location.reload(); });
+screenCanvas.addEventListener('webglcontextlost', () => {
+    fail(local('グラフィックの接続が切れました。再読み込みすると表題に戻ります。',
+        'Graphics context lost. Reload to return to the title.'), true);
+});
+function fail(err, lost=false) {
+    // Progress, the title marker and an already scheduled paint can all
+    // arrive after a failure. Only a deliberate reload starts another run.
+    if (failed) return;
+    failed=true;
+    clearTimeout(timer);
+    if (!loader.isConnected) document.body.append(loader);
+    screenCanvas.blur();
+    screenCanvas.inert=true;
+    bar.hidden = true;
+    bar.style.display = 'none';
+    percent.textContent = '';
+    const detail = (err && err.message) || String(err);
+    message.textContent = lost ? detail : local('起動できませんでした。','Could not start.') + '\n' + detail;
+    retry.hidden=false;
+    retry.focus();
+}
+function setStatusMode(mode) {
+    if (failed || mode !== 'hidden' || !loader.isConnected) return;
+    loader.remove();
+    screenCanvas.focus({preventScroll:true});
+}
+function boot() {
+    if (typeof Engine !== 'function') {
+        fail(local('ZIPを展開し、Webサーバー経由で開いてください。','Unzip the entire game and serve it over HTTP.'));
+        return;
+    }
+    const missing = Engine.getMissingFeatures({threads:GODOT_THREADS_ENABLED});
+    if (missing.length) { fail(missing.join('\n')); return; }
+    if (matchMedia('(pointer:coarse)').matches) {
+        screenCanvas.width = 960;
+        screenCanvas.height = 540;
+    }
+    const engine = new Engine(GODOT_CONFIG);
+    const sink = GODOT_CONFIG.onPrint;
+    let ready=false;
+    function reveal() {
+        if (failed || ready) return;
+        ready=true;
+        clearTimeout(timer);
+        requestAnimationFrame(() => {
+            if (failed) return;
+            setStatusMode('hidden');
+        });
+    }
+    engine.startGame({
+        canvas:screenCanvas,
+        onPrint(...args) {
+            if (args.join(' ').includes('DISTRICT_TITLE_READY')) { reveal(); return; }
+            if (sink) sink(...args);
+        },
+        onProgress(current,total) {
+            if (failed || ready || !(total>0 && current>0)) return;
+            bar.value = Math.min(1,current/total);
+            percent.textContent = Math.floor(100*bar.value)+'%';
+            if (bar.value===1) {
+                message.textContent=local('斬撃と音を準備しています','Preparing combat and audio');
+                percent.textContent='◇';
+            }
+        }
+    }).then(() => {
+        // A custom host can silence print callbacks. Keep the game accessible.
+        if (!failed && !ready) timer=setTimeout(reveal,14000);
+    },fail);
+}
+try { boot(); } catch(err) { fail(err); }
+</script>
+</body>
+</html>
+

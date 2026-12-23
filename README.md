@@ -1,5 +1,7 @@
 # 無音街区　Silent District
 
+[ブラウザで遊ぶ　／　Play in browser](https://rollnuts.github.io/silent-district-play/)　·　試遊版 0.8.2　·　初回通信 約26 MB
+
 ティアを操作して機械の群れへ飛び込み、斬り上げから次の敵へ空中で渡るスコアアタックです。一体なら一音、まとめて斬ると和音。制限時間は3分20秒です。
 
 ## 遊び方
@@ -24,3 +26,9 @@
 RollNuts が制作中のブラウザ試遊版の配信先です。ゲームは開発中のため、調整に伴い動きや難易度が変わることがあります。
 
 **English**　Hold J to attack. Steer with WASD while airborne to chain between targets. Dodge across amber lanes with Space. Press L at the title to switch languages. A round lasts 3 minutes and 20 seconds.
+
+## 制作
+
+- RollNuts が制作したオリジナルキャラクター「ティア」。モデルの制作過程では Tripo Studio も利用しました。敵の消音ドローンは Tripo で生成した形から外装と振動板を作り直しました。
+- 音楽「After the Last Train」と効果音は、このゲームのために合成しています。ゲームは Godot 4 製。開発に Codex を使っています。
+- [エンジン、フォント、ライブラリの権利表示](NOTICE.txt) を同梱しています。キャラクター、楽曲、ゲームデータの再配布許諾は含みません。
