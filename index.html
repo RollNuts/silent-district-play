@@ -20,7 +20,8 @@ html,body{height:100%;margin:0;background:#030711;color:#e7f4ff;overflow:hidden;
 }
 @supports(height:100dvh){:root{--view-h:100dvh}}
 body{display:grid;place-items:center;height:var(--view-h);padding:var(--top) var(--right) var(--bottom) var(--left)}
-#canvas{display:block;border:0;outline:0;touch-action:none;width:min(var(--safe-w),calc(var(--safe-h) * 16 / 9));height:min(var(--safe-h),calc(var(--safe-w) * 9 / 16))}
+#canvas:focus-visible{outline:1px solid #6ecad4;outline-offset:-1px}
+#canvas{display:block;border:0;touch-action:none;width:min(var(--safe-w),calc(var(--safe-h) * 16 / 9));height:min(var(--safe-h),calc(var(--safe-w) * 9 / 16))}
 #loading{position:fixed;inset:0;height:var(--view-h);padding:var(--top) var(--right) var(--bottom) var(--left);display:flex;overflow:auto;text-align:center;isolation:isolate;background:radial-gradient(ellipse at 50% 65%,#173455 0,#0b152e 40%,#030814 87%)}
 #loading::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(108deg,transparent 32%,#79bded09 46%,transparent 46.1%),linear-gradient(108deg,transparent 60%,#79bded08 75%,transparent 75.1%)}
 main{position:relative;margin:auto;width:min(90%,48rem);padding:.75rem 0;overflow-wrap:anywhere}
@@ -64,6 +65,11 @@ progress::-moz-progress-bar{background:#9ae7ff}
 #walk[data-on] span{color:#071320;background:#a6f1fc;text-shadow:none;border-color:#efffff}
 #district-pad #cut{right:var(--edge);bottom:var(--lift);height:var(--cut-size);width:var(--cut-size);color:#baf5ff;
   background:radial-gradient(circle at 42% 40%,#266a81e8,#061a31e0 90%);border:1.5px solid #a0edff;font-size:16px}
+/* The arc shows the direction even when a thumb covers the button. */
+#cut[data-aim]::before,#cut[data-aim]::after{position:absolute;content:"";pointer-events:none;transform:rotate(var(--bearing))}
+#cut[data-aim]::before{inset:-7px;border-radius:50%;border:3px solid transparent;border-top-color:#fdf8dc;filter:drop-shadow(0 1px 1px #07182b)}
+#cut[data-aim]::after{width:10px;height:10px;top:calc(50% - 5px);left:calc(50% - 5px);background:#ffe2a4;
+  transform:rotate(var(--bearing)) translateY(calc(-.5 * var(--cut-size) - 7px)) rotate(45deg);box-shadow:0 0 0 1.5px #142d3d}
 #district-pad #evade{right:calc(var(--edge) + var(--cut-size) + 10px);bottom:calc(var(--lift) + 2px)}
 #district-pad #jump{right:calc(var(--edge) + 3px);bottom:calc(var(--lift) + var(--cut-size) + 10px)}
 #district-pad button[data-on],#district-pad #cut[data-on]{color:#142d3d;text-shadow:none;background:#ffdf9f;border-color:#fff2cf}
@@ -78,6 +84,17 @@ progress::-moz-progress-bar{background:#9ae7ff}
 <meta name="description" content="ティアと夜の街を駆け、斬り上げから空中を渡る。3分20秒のスコアアタック。">
 <link rel="license" href="NOTICE.txt">
 <style>
+#clips{position:fixed;left:50%;transform:translateX(-50%);z-index:5;bottom:max(.18rem,env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;gap:10px;max-width:90vw;padding:3px 9px 3px 3px;
+  background:#071326ee;border:1px solid #61859e;border-radius:6px;color:#d1ebff;font:500 12px/1.3 system-ui,sans-serif}
+#clips button,#clips a{font:600 14px system-ui,sans-serif;min-height:44px;min-width:68px;padding:4px 10px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+#clips button{border:0;border-radius:3px;background:#a0eafa;color:#0c1e30}
+#clips button[data-rec]{color:#211022;background:#ffb192}
+#clips button:disabled{opacity:.65;cursor:auto}
+#clips a{color:#ffe4b8;text-underline-offset:.23em}
+#clips a:not([hidden]){display:grid;place-items:center}
+#clips button:focus-visible,#clips a:focus-visible{outline:2px solid #fef5ca;outline-offset:2px}
+#clips span{min-width:7rem;font-variant-numeric:tabular-nums}
 #note{font-size:1rem}
 #percent,small,.word{font-size:.875rem}
 #credits{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;color:#abc2da;font:normal .875rem system-ui;margin-top:1.25rem;letter-spacing:.03em}
@@ -114,7 +131,7 @@ progress::-moz-progress-bar{background:#9ae7ff}
 <span id="percent" aria-hidden="true"></span>
 <button type="button" id="retry" aria-describedby="note" hidden>再読み込み</button>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.8.6</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.8.7</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-input">
@@ -125,7 +142,11 @@ progress::-moz-progress-bar{background:#9ae7ff}
     const arrows = walk.querySelectorAll('i');
     const controls = [[walk,'move'],[document.getElementById('cut'),'attack'],
         [document.getElementById('evade'),'evade'],[document.getElementById('jump'),'jump']];
+    const cut = document.getElementById('cut');
     const held = new Map();
+    // A press anywhere on CUT starts at neutral. The active contact can
+    // slide on the glass even if the player cannot reach the left arrows.
+    let slide = null;
     const mode = new URLSearchParams(location.search).get('pad');
     const mobile = mode==='1' || (mode!=='0' && (navigator.maxTouchPoints>0 || matchMedia('(pointer:coarse)').matches));
     let send;
@@ -140,11 +161,41 @@ progress::-moz-progress-bar{background:#9ae7ff}
         const len=Math.hypot(x,y);
         const scale=len<=.12 ? 0 : Math.min(1,(len-.12)/.48)/len;
         x*=scale; y*=scale;
+        steer(x,y);
+    }
+    function steer(x,y) {
+        if (!Number.isFinite(x) || !Number.isFinite(y)) return;
         // Broad cardinal sectors make long straight bridge crossings comfortable.
         if (Math.abs(x)<Math.abs(y)*.28) x=0;
         if (Math.abs(y)<Math.abs(x)*.28) y=0;
         place(x,y);
         send('move',x,y);
+    }
+    function restSlide(notify) {
+        if (!slide || !slide.active) return;
+        slide.active=false;
+        cut.removeAttribute('data-aim');
+        if (notify && !held.has('move')) steer(0,0);
+    }
+    function glide(e) {
+        if (!slide || !Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
+        slide.lastX=e.clientX;
+        slide.lastY=e.clientY;
+        if (held.has('move')) return;
+        const dx=e.clientX-slide.x, dy=e.clientY-slide.y;
+        const distance=Math.hypot(dx,dy);
+        // Smaller release radius avoids toggling near the edge of the dead zone.
+        if (distance < slide.width*(slide.active ? .105 : .22)) {
+            restSlide(true);
+            return;
+        }
+        slide.active=true;
+        cut.toggleAttribute('data-aim',true);
+        const x=Math.abs(dx)<Math.abs(dy)*.28 ? 0 : dx;
+        const y=Math.abs(dy)<Math.abs(dx)*.28 ? 0 : dy;
+        cut.style.setProperty('--bearing',Math.atan2(x,-y)+'rad');
+        const norm=Math.hypot(x,y);
+        steer(x/norm,y/norm);
     }
     function release(el,key,aborted) {
         if(!held.has(key)) return;
@@ -152,8 +203,13 @@ progress::-moz-progress-bar{background:#9ae7ff}
         held.delete(key);
         el.removeAttribute('data-on');
         if (el.hasPointerCapture(id)) el.releasePointerCapture(id);
-        if(key==='move') { place(0,0); send(key,0,0); }
-        else send(key,0,aborted?1:0);
+        if (key==='move') {
+            if (slide) { slide.x=slide.lastX; slide.y=slide.lastY; }
+            steer(0,0);
+        } else {
+            if (key==='attack') { restSlide(true); slide=null; }
+            send(key,0,aborted?1:0);
+        }
     }
     function stop() {
         if (!held.size) return;
@@ -169,7 +225,16 @@ progress::-moz-progress-bar{background:#9ae7ff}
             held.set(key,e.pointerId);
             el.toggleAttribute('data-on',true);
             try { el.setPointerCapture(e.pointerId); } catch { /* window listeners still release */ }
-            if(key==='move') direct(e); else send(key,1,0);
+            if (key==='move') {
+                restSlide(false);
+                direct(e);
+            } else {
+                if (key==='attack') {
+                    slide={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,
+                           width:Math.max(60,el.getBoundingClientRect().width),active:false};
+                }
+                send(key,1,0);
+            }
         });
         el.addEventListener('lostpointercapture',e=>{
             if (held.get(key)===e.pointerId) release(el,key,true);
@@ -187,6 +252,7 @@ progress::-moz-progress-bar{background:#9ae7ff}
                 controls.forEach(([el,key])=>listen(el,key));
                 window.addEventListener('pointermove',e=>{
                     if(held.get('move')===e.pointerId) direct(e);
+                    else if(held.get('attack')===e.pointerId) glide(e);
                 },true);
                 window.addEventListener('pointerup',end,true);
                 window.addEventListener('pointercancel',end,true);
@@ -202,6 +268,8 @@ progress::-moz-progress-bar{background:#9ae7ff}
             panel.hidden=!active;
             if(!active) {
                 // The engine cleared the held keys when it left the play phase.
+                restSlide(false);
+                slide=null;
                 held.clear();
                 for (const [el] of controls) el.removeAttribute('data-on');
                 place(0,0);
@@ -209,15 +277,152 @@ progress::-moz-progress-bar{background:#9ae7ff}
             }
             const words=japanese?['移動','斬撃','回避','跳躍']:['Move','CUT','Dodge','Jump'];
             walk.setAttribute('aria-label',words[0]);
+            cut.setAttribute('aria-label',japanese?'斬撃。長押ししながらスライドで移動':'Cut. Hold and drag to move.');
             knob.textContent=words[0];
             for(let i=1;i<controls.length;i++) controls[i][0].textContent=words[i];
         }
     };
 })();
 </script>
-<script src="engine-12fb0720568cca2f.js"></script>
+<script id="district-clip">
+(() => {
+    if (new URLSearchParams(location.search).get('clip')!=='1') return;
+    // Shared by the local rehearsal and the opt-in clip control on the Web build.
+// Records the game canvas and the local game mix only, after a user gesture.
+function districtRecorder(canvas, getBus, button, clip, status, version) {
+    const ja = (navigator.language || '').startsWith('ja');
+    const label = (jp,en)=>ja?jp:en;
+    const idle = label('録画開始','Record');
+    const available = typeof MediaRecorder==='function' && typeof canvas.captureStream==='function';
+    let current=null, url='', busy=false;
+    button.type='button';
+    button.disabled=!available;
+    button.textContent=idle;
+    const hint=label('ゲーム画面と音のみ・端末に保存','Game video and audio only · Save locally');
+    status.textContent=available?hint:label('このブラウザでは録画できません','Recording unavailable');
+    function stop() {
+        if (current && current.state==='recording') {
+            button.disabled=true;
+            current.stop();
+        }
+    }
+    function done() {
+        busy=false;
+        status.setAttribute('aria-live','polite');
+        current=null;
+        button.disabled=false;
+        button.textContent=idle;
+        button.removeAttribute('data-rec');
+    }
+    button.addEventListener('click',async ()=>{
+        if (current) { stop(); canvas.focus({preventScroll:true}); return; }
+        if (busy || !available) return;
+        busy=true;
+        button.disabled=true;
+        let stream=null, tap=null, source=null, bytes=0, timer;
+        const cleanup=()=>{
+            if(timer) clearInterval(timer);
+            if(tap && source) {
+                try { source.disconnect(tap); } catch { /* context already closed */ }
+            }
+            const tracks=new Set([...(stream?.getTracks()||[]),...(tap?.stream.getTracks()||[])]);
+            for (const track of tracks) track.stop();
+        };
+        try {
+            source=getBus();
+            if (!source) throw Error('audio');
+            if (source.context.state!=='running') await source.context.resume();
+            if (source.context.state!=='running') throw Error('audio');
+            const types=['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4','video/webm;codecs=vp8,opus','video/webm'];
+            const mimeType=types.find(t=>MediaRecorder.isTypeSupported(t));
+            if (!mimeType) throw Error('format');
+            stream=canvas.captureStream(30);
+            tap=source.context.createMediaStreamDestination();
+            source.connect(tap);
+            for(const track of tap.stream.getAudioTracks()) stream.addTrack(track);
+            if (!stream.getVideoTracks().length || !stream.getAudioTracks().length) throw Error('tracks');
+            const rec=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:3050000,audioBitsPerSecond:128000});
+            const chunks=[];
+            let failed=false;
+            rec.addEventListener('dataavailable',event=>{
+                if (!event.data.size) return;
+                bytes+=event.data.size;
+                chunks.push(event.data);
+                if (bytes>=90000000) stop();
+            });
+            rec.addEventListener('error',()=>{failed=true;});
+            rec.addEventListener('stop',()=>{
+                cleanup();
+                done();
+                if (failed || !bytes) {
+                    status.textContent=label('録画に失敗しました','Recording failed');
+                    return;
+                }
+                const blob=new Blob(chunks,{type:rec.mimeType || mimeType});
+                const mp4=blob.type.startsWith('video/mp4');
+                if (url) URL.revokeObjectURL(url);
+                url=URL.createObjectURL(blob);
+                clip.href=url;
+                clip.download='SilentDistrict-'+version+'-'+Date.now()+(mp4?'.mp4':'.webm');
+                clip.textContent=label('動画を保存','Save clip');
+                clip.hidden=false;
+                const over=bytes>100000000?label('・提出上限超過',' · over jam limit'):'';
+                status.textContent=(mp4?'MP4':'WebM')+' · '+(bytes/1e6).toFixed(1)+' MB'+over;
+            });
+            rec.start(1000);
+            current=rec;
+            status.setAttribute('aria-live','off');
+            const start=performance.now();
+            const display=()=>{
+                const t=Math.floor((performance.now()-start)/1000);
+                status.textContent='REC  '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+'  ·  '+(bytes/1e6).toFixed(1)+' MB';
+                if (t>=222) stop();
+            };
+            clip.hidden=true;
+            button.textContent=label('停止','Stop');
+            button.setAttribute('data-rec','');
+            button.disabled=false;
+            display();
+            timer=setInterval(display,500);
+        } catch {
+            cleanup();
+            done();
+            clip.hidden=!url;
+            status.textContent=label('音声と録画の対応を確認してください','Audio or recording unavailable');
+        }
+        canvas.focus({preventScroll:true});
+    });
+    window.addEventListener('pagehide',stop);
+}
+
+
+    let bus=null;
+    globalThis.DistrictClip={
+        get bus() { return bus; },
+        audio(ctx) {
+            const output=ctx.createGain();
+            output.connect(ctx.destination);
+            bus=output;
+        },
+        ready() {
+            const panel=document.createElement('section');
+            const record=document.createElement('button');
+            const link=document.createElement('a');
+            const status=document.createElement('span');
+            panel.id='clips';
+            panel.setAttribute('aria-label','ゲーム録画 / Gameplay recording');
+            link.hidden=true;
+            status.setAttribute('role','status');
+            panel.append(record,status,link);
+            document.body.append(panel);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.8.7');
+        }
+    };
+})();
+</script>
+<script src="engine-b59c1ce71c7aad18.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15926796,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15930124,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -270,6 +475,7 @@ function boot() {
         screenCanvas.width = 960;
         screenCanvas.height = 540;
     }
+    if (globalThis.DistrictClip) GODOT_CONFIG.args.push('--','--clip');
     const engine = new Engine(GODOT_CONFIG);
     const sink = GODOT_CONFIG.onPrint;
     let ready=false;
@@ -280,6 +486,7 @@ function boot() {
         requestAnimationFrame(() => {
             if (failed) return;
             setStatusMode('hidden');
+            if (globalThis.DistrictClip) globalThis.DistrictClip.ready();
         });
     }
     engine.startGame({
