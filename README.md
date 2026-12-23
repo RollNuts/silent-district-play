@@ -1,6 +1,6 @@
 # 無音街区　Silent District
 
-[ブラウザで遊ぶ　／　Play in browser](https://rollnuts.github.io/silent-district-play/)　·　試遊版 0.8.3　·　初回通信 約26 MB
+[ブラウザで遊ぶ　／　Play in browser](https://rollnuts.github.io/silent-district-play/)　·　試遊版 0.8.4　·　初回通信 約26 MB
 
 ティアを操作して機械の群れへ飛び込み、斬り上げから次の敵へ空中で渡るスコアアタックです。一体なら一音、まとめて斬ると和音。制限時間は3分20秒です。
 
@@ -19,9 +19,9 @@
 | 回避 | Space | B |
 | 一時停止 | Esc または P | Start |
 
-スマートフォンでは、出撃後に**左の丸の矢印を押し続けて移動**します。触れたまま方向を変えられます。右の「斬撃」を同時に押し続けると、空中で次の敵に飛び移れます。横向きがおすすめです。
+スマートフォンでは、出撃後に**左の丸の矢印を押し続けて移動**します。触れたまま方向を変えられます。右の「斬撃」を同時に押し続けると、空中で次の敵に飛び移れます。横向きがおすすめです。左上で一時停止し、「戦闘に戻る」を押したら、移動の矢印をもう一度押してください。
 
-[画面パッドを表示して遊ぶ](https://rollnuts.github.io/silent-district-play/?pad=1&v=083)　／　[ゲーム内のスティックで遊ぶ](https://rollnuts.github.io/silent-district-play/?pad=0&v=083)
+[画面パッドを表示して遊ぶ](https://rollnuts.github.io/silent-district-play/?pad=1&v=084)　／　[ゲーム内のスティックで遊ぶ](https://rollnuts.github.io/silent-district-play/?pad=0&v=084)
 
 記録はブラウザで保存できる場合に端末内に残ります。光の点滅やカメラの動きがあります。キーボードでは F で揺れを軽減し、M で消音できます。
 
