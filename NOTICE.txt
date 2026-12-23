@@ -1,4 +1,4 @@
-SILENT DISTRICT   /   RollNuts   /   Web playtest 0.8.7
+SILENT DISTRICT   /   RollNuts   /   Web playtest 0.8.8
 
 Original character Tia by RollNuts. Tripo Studio contributed to the character workflow.
 DR01 drone armor and speaker and the TR02 broadcast spire derive from original Tripo Studio generations.

@@ -55,6 +55,9 @@ progress::-moz-progress-bar{background:#9ae7ff}
   box-shadow:0 4px 18px #0209154d,inset 0 0 0 3px #07182a80;text-shadow:0 1px 3px #020c1d;outline-offset:2px}
 #district-pad button{display:grid;place-items:center;font:inherit;letter-spacing:.035em;width:var(--key-size);height:var(--key-size);appearance:none}
 #district-pad button:focus-visible{outline:2px solid #fff4c7}
+/* The edge of the glass is often outside the 16:9 canvas. Keep the top
+   strip free for pause and audio, including on a tall phone. */
+#zone{position:absolute;pointer-events:auto;left:0;bottom:0;width:50%;height:min(76%,calc(50% + var(--safe-w) * .18))}
 #district-pad #walk{left:var(--edge);bottom:var(--lift);width:var(--pad-size);height:var(--pad-size);
   background:radial-gradient(circle,#79e7ff1c 23%,#0c223392 24%,#112941b0 68%,#041327d9)}
 #walk i{position:absolute;width:11%;height:11%;left:44.5%;top:44.5%;pointer-events:none;transform:rotate(var(--angle)) translateY(calc(-.353 * var(--pad-size))) rotate(-45deg);
@@ -74,6 +77,7 @@ progress::-moz-progress-bar{background:#9ae7ff}
 #district-pad #jump{right:calc(var(--edge) + 3px);bottom:calc(var(--lift) + var(--cut-size) + 10px)}
 #district-pad button[data-on],#district-pad #cut[data-on]{color:#142d3d;text-shadow:none;background:#ffdf9f;border-color:#fff2cf}
 @media(orientation:portrait){
+  #zone{height:56%}
   #district-pad{--pad-size:clamp(104px,32vw,140px);--edge:clamp(10px,4vw,32px);--lift:clamp(14px,6vh,50px)}
   body:has(#district-pad:not([hidden])) #rotate{display:none}
   body:has(#district-pad:not([hidden])) #canvas{transform:translateY(min(0px,max(-8vh,calc((var(--safe-w)*9/16 - var(--safe-h))/2 + 6px))))}
@@ -85,16 +89,22 @@ progress::-moz-progress-bar{background:#9ae7ff}
 <link rel="license" href="NOTICE.txt">
 <style>
 #clips{position:fixed;left:50%;transform:translateX(-50%);z-index:5;bottom:max(.18rem,env(safe-area-inset-bottom,0px));
-  display:flex;align-items:center;gap:10px;max-width:90vw;padding:3px 9px 3px 3px;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;width:max-content;max-width:90vw;padding:3px 9px 3px 3px;
   background:#071326ee;border:1px solid #61859e;border-radius:6px;color:#d1ebff;font:500 12px/1.3 system-ui,sans-serif}
-#clips button,#clips a{font:600 14px system-ui,sans-serif;min-height:44px;min-width:68px;padding:4px 10px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
-#clips button{border:0;border-radius:3px;background:#a0eafa;color:#0c1e30}
+#clips button,#clips a,#clip-review button{font:600 14px system-ui,sans-serif;min-height:44px;min-width:68px;padding:4px 10px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+#clips button,#clip-review button{border:0;border-radius:3px;background:#a0eafa;color:#0c1e30}
 #clips button[data-rec]{color:#211022;background:#ffb192}
 #clips button:disabled{opacity:.65;cursor:auto}
 #clips a{color:#ffe4b8;text-underline-offset:.23em}
 #clips a:not([hidden]){display:grid;place-items:center}
-#clips button:focus-visible,#clips a:focus-visible{outline:2px solid #fef5ca;outline-offset:2px}
+#clips button:focus-visible,#clips a:focus-visible,#clip-review button:focus-visible{outline:2px solid #fef5ca;outline-offset:2px}
 #clips span{min-width:7rem;font-variant-numeric:tabular-nums}
+#clip-review{margin:auto;padding:10px;border:1px solid #61859e;border-radius:6px;color:#d1ebff;background:#071326;
+  width:min(90vw,960px);text-align:right;font:500 14px/1.4 system-ui,sans-serif}
+#clip-review::backdrop{background:#010718db}
+#clip-review video{display:block;width:100%;max-height:68vh;max-height:68dvh;margin:0 0 8px;background:#000}
+#clip-review span{margin-right:12px;font-variant-numeric:tabular-nums}
+@media(max-width:440px){#clips span{order:1;flex-basis:100%;text-align:center}}
 #note{font-size:1rem}
 #percent,small,.word{font-size:.875rem}
 #credits{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;color:#abc2da;font:normal .875rem system-ui;margin-top:1.25rem;letter-spacing:.03em}
@@ -107,6 +117,7 @@ progress::-moz-progress-bar{background:#9ae7ff}
 <canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="無音街区 / Silent District"></canvas>
 <p id="rotate">横向きでプレイできます　/　Rotate to landscape</p>
 <div id="district-pad" hidden>
+  <div id="zone" aria-hidden="true"></div>
   <div id="walk" role="group" aria-label="移動">
     <i style="--angle:0deg"></i><i style="--angle:90deg"></i><i style="--angle:180deg"></i><i style="--angle:270deg"></i>
     <span id="knob">移動</span>
@@ -131,7 +142,7 @@ progress::-moz-progress-bar{background:#9ae7ff}
 <span id="percent" aria-hidden="true"></span>
 <button type="button" id="retry" aria-describedby="note" hidden>再読み込み</button>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.8.7</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.8.8</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-input">
@@ -139,6 +150,8 @@ progress::-moz-progress-bar{background:#9ae7ff}
     const panel = document.getElementById('district-pad');
     const walk = document.getElementById('walk');
     const knob = document.getElementById('knob');
+    const zone = document.getElementById('zone');
+    let origin=null;
     const arrows = walk.querySelectorAll('i');
     const controls = [[walk,'move'],[document.getElementById('cut'),'attack'],
         [document.getElementById('evade'),'evade'],[document.getElementById('jump'),'jump']];
@@ -154,10 +167,19 @@ progress::-moz-progress-bar{background:#9ae7ff}
         knob.style.transform = 'translate(' + 73*x + '%,' + 73*y + '%)';
         [-y,x,y,-x].forEach((amount,i)=>arrows[i].toggleAttribute('data-on',amount>.35));
     }
-    function direct(e) {
-        const rect=walk.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        let x=2*(e.clientX-rect.left)/rect.width-1, y=2*(e.clientY-rect.top)/rect.height-1;
+    function direct(e,begin=false) {
+        if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
+        if (begin) {
+            const rect=walk.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const r=rect.width*.5;
+            const x=rect.left+r, y=rect.top+rect.height*.5;
+            // A near miss counts as a press on the rim. Farther away,
+            // the finger starts at rest wherever it touched the left field.
+            origin=Math.hypot(e.clientX-x,e.clientY-y)<=r+16 ? {x,y,r} : {x:e.clientX,y:e.clientY,r};
+        }
+        if (!origin) return;
+        let x=(e.clientX-origin.x)/origin.r, y=(e.clientY-origin.y)/origin.r;
         const len=Math.hypot(x,y);
         const scale=len<=.12 ? 0 : Math.min(1,(len-.12)/.48)/len;
         x*=scale; y*=scale;
@@ -166,8 +188,9 @@ progress::-moz-progress-bar{background:#9ae7ff}
     function steer(x,y) {
         if (!Number.isFinite(x) || !Number.isFinite(y)) return;
         // Broad cardinal sectors make long straight bridge crossings comfortable.
-        if (Math.abs(x)<Math.abs(y)*.28) x=0;
-        if (Math.abs(y)<Math.abs(x)*.28) y=0;
+        const speed=Math.hypot(x,y);
+        if (Math.abs(x)<Math.abs(y)*.28) { x=0; y=Math.sign(y)*speed; }
+        else if (Math.abs(y)<Math.abs(x)*.28) { y=0; x=Math.sign(x)*speed; }
         place(x,y);
         send('move',x,y);
     }
@@ -204,6 +227,7 @@ progress::-moz-progress-bar{background:#9ae7ff}
         el.removeAttribute('data-on');
         if (el.hasPointerCapture(id)) el.releasePointerCapture(id);
         if (key==='move') {
+            origin=null;
             if (slide) { slide.x=slide.lastX; slide.y=slide.lastY; }
             steer(0,0);
         } else {
@@ -218,7 +242,7 @@ progress::-moz-progress-bar{background:#9ae7ff}
     }
     function listen(el,key) {
         el.addEventListener('contextmenu',e=>e.preventDefault());
-        el.addEventListener('pointerdown',e=>{
+        const begin=e=>{
             if(panel.hidden || (e.pointerType==='mouse' && e.button!==0)) return;
             e.preventDefault();
             if(held.has(key)) return;
@@ -227,7 +251,7 @@ progress::-moz-progress-bar{background:#9ae7ff}
             try { el.setPointerCapture(e.pointerId); } catch { /* window listeners still release */ }
             if (key==='move') {
                 restSlide(false);
-                direct(e);
+                direct(e,true);
             } else {
                 if (key==='attack') {
                     slide={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,
@@ -235,7 +259,12 @@ progress::-moz-progress-bar{background:#9ae7ff}
                 }
                 send(key,1,0);
             }
-        });
+        };
+        el.addEventListener('pointerdown',begin);
+        if (key==='move') {
+            zone.addEventListener('pointerdown',begin);
+            zone.addEventListener('contextmenu',e=>e.preventDefault());
+        }
         el.addEventListener('lostpointercapture',e=>{
             if (held.get(key)===e.pointerId) release(el,key,true);
         });
@@ -270,6 +299,7 @@ progress::-moz-progress-bar{background:#9ae7ff}
                 // The engine cleared the held keys when it left the play phase.
                 restSlide(false);
                 slide=null;
+                origin=null;
                 held.clear();
                 for (const [el] of controls) el.removeAttribute('data-on');
                 place(0,0);
@@ -289,9 +319,14 @@ progress::-moz-progress-bar{background:#9ae7ff}
     if (new URLSearchParams(location.search).get('clip')!=='1') return;
     // Shared by the local rehearsal and the opt-in clip control on the Web build.
 // Records the game canvas and the local game mix only, after a user gesture.
-function districtRecorder(canvas, getBus, button, clip, status, version) {
+function districtRecorder(canvas, getBus, button, clip, status, version, player=null) {
     const ja = (navigator.language || '').startsWith('ja');
     const label = (jp,en)=>ja?jp:en;
+    const preview=player && districtPreview(player,clip,getBus,label);
+    function showResult(ready) {
+        clip.hidden=!ready;
+        if (preview) preview.hidden=!ready;
+    }
     const idle = label('録画開始','Record');
     const available = typeof MediaRecorder==='function' && typeof canvas.captureStream==='function';
     let current=null, url='', busy=false;
@@ -355,6 +390,7 @@ function districtRecorder(canvas, getBus, button, clip, status, version) {
                 cleanup();
                 done();
                 if (failed || !bytes) {
+                    showResult(!!url);
                     status.textContent=label('録画に失敗しました','Recording failed');
                     return;
                 }
@@ -365,7 +401,7 @@ function districtRecorder(canvas, getBus, button, clip, status, version) {
                 clip.href=url;
                 clip.download='SilentDistrict-'+version+'-'+Date.now()+(mp4?'.mp4':'.webm');
                 clip.textContent=label('動画を保存','Save clip');
-                clip.hidden=false;
+                showResult(true);
                 const over=bytes>100000000?label('・提出上限超過',' · over jam limit'):'';
                 status.textContent=(mp4?'MP4':'WebM')+' · '+(bytes/1e6).toFixed(1)+' MB'+over;
             });
@@ -378,7 +414,7 @@ function districtRecorder(canvas, getBus, button, clip, status, version) {
                 status.textContent='REC  '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+'  ·  '+(bytes/1e6).toFixed(1)+' MB';
                 if (t>=222) stop();
             };
-            clip.hidden=true;
+            showResult(false);
             button.textContent=label('停止','Stop');
             button.setAttribute('data-rec','');
             button.disabled=false;
@@ -387,12 +423,65 @@ function districtRecorder(canvas, getBus, button, clip, status, version) {
         } catch {
             cleanup();
             done();
-            clip.hidden=!url;
+            showResult(!!url);
             status.textContent=label('音声と録画の対応を確認してください','Audio or recording unavailable');
         }
         canvas.focus({preventScroll:true});
     });
     window.addEventListener('pagehide',stop);
+}
+
+// The hosted trial offers a manual check of the current in-memory recording.
+// Loading a decoder or changing the game mix requires a separate user gesture.
+function districtPreview(button, clip, getBus, label) {
+    const dialog=document.createElement('dialog');
+    button.type='button';
+    button.hidden=true;
+    button.textContent=label('再生','Review');
+    if (typeof dialog.showModal!=='function') return;
+    const video=document.createElement('video');
+    const information=document.createElement('span');
+    const close=document.createElement('button');
+    let gain=null, volume=0;
+    dialog.id='clip-review';
+    dialog.setAttribute('aria-label',label('録画の確認','Review recording'));
+    video.controls=true;
+    video.playsInline=true;
+    video.preload='metadata';
+    video.setAttribute('aria-label',label('今回の録画','Recorded gameplay'));
+    information.setAttribute('role','status');
+    close.type='button';
+    close.textContent=label('閉じる','Close');
+    dialog.append(video,information,close);
+    close.addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('close',()=>{
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        if (gain) gain.value=volume;
+        gain=null;
+    });
+    video.addEventListener('loadedmetadata',()=>{
+        information.textContent=video.videoWidth+' × '+video.videoHeight;
+    });
+    video.addEventListener('error',()=>{
+        information.textContent=label('このブラウザでは再生できません','Playback unavailable');
+    });
+    let mounted=false;
+    button.addEventListener('click',()=>{
+        if (clip.hidden || dialog.open || !clip.href.startsWith('blob:')) return;
+        if (!mounted) {
+            document.body.append(dialog);
+            mounted=true;
+        }
+        information.textContent=label('読み込み中','Loading');
+        dialog.showModal();
+        // Avoid hearing two mixes. Leave the system volume and video controls alone.
+        gain=getBus()?.gain;
+        if (gain) { volume=gain.value; gain.value=0; }
+        video.src=clip.href;
+    });
+    return button;
 }
 
 
@@ -408,21 +497,22 @@ function districtRecorder(canvas, getBus, button, clip, status, version) {
             const panel=document.createElement('section');
             const record=document.createElement('button');
             const link=document.createElement('a');
+            const preview=document.createElement('button');
             const status=document.createElement('span');
             panel.id='clips';
             panel.setAttribute('aria-label','ゲーム録画 / Gameplay recording');
             link.hidden=true;
             status.setAttribute('role','status');
-            panel.append(record,status,link);
+            panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.8.7');
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.8.8',preview);
         }
     };
 })();
 </script>
-<script src="engine-b59c1ce71c7aad18.js"></script>
+<script src="engine-dd3651165bb71b36.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15930124,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15931628,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');

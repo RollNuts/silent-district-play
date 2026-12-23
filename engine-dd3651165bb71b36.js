@@ -137,7 +137,7 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 	}
 
 	async function districtFetch(file) {
-        const resources = {"index.wasm":[["wasm-234ffd4a986269ca.bin"],39509339,"application/wasm"],"index.pck":[["pck-f93945e78809d008.bin","pck-be20e89e250b393f.bin"],15930124,"application/octet-stream"]};
+        const resources = {"index.wasm":[["wasm-234ffd4a986269ca.bin"],39509339,"application/wasm"],"index.pck":[["pck-1dbb6c96f7ac68a8.bin","pck-42502ab8aff401a1.bin"],15931628,"application/octet-stream"]};
         if (!Object.hasOwn(resources,file)) return fetch(file);
         if (typeof DecompressionStream !== 'function') {
             throw new Error('新しいブラウザで開いてください。 / A browser with gzip streaming is required.');
