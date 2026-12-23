@@ -1,4 +1,4 @@
-SILENT DISTRICT   /   RollNuts   /   Web playtest 0.8.2
+SILENT DISTRICT   /   RollNuts   /   Web playtest 0.8.3
 
 Original character Tia. DR01 armor and speaker derived from a Tripo Studio generation.
 Music: After the Last Train. Original synthetic score and game sound effects.

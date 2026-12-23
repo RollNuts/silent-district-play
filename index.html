@@ -43,6 +43,36 @@ progress::-moz-progress-bar{background:#9ae7ff}
 #rotate{display:none;position:fixed;pointer-events:none;bottom:calc(var(--bottom) + var(--safe-h) * .08);width:var(--safe-w);text-align:center;font-size:.87rem;color:#b9dfef}
 @media(orientation:portrait) and (pointer:coarse){#rotate{display:block}}
 @media(max-height:460px){.word{margin-bottom:.44rem}#note,progress{margin-top:.65rem}}
+/* Native-sized thumb controls, independent of the WebGL render resolution. */
+#canvas,#district-pad,#district-pad *{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
+#district-pad[hidden]{display:none}
+#district-pad{position:fixed;inset:var(--top) var(--right) var(--bottom) var(--left);z-index:3;pointer-events:none;color:#daffff;
+  --pad-size:clamp(102px,30vmin,132px);--cut-size:clamp(65px,18vmin,81px);--key-size:clamp(47px,13.7vmin,60px);
+  --edge:clamp(12px,3.6vmin,24px);--lift:clamp(12px,4.6vmin,26px);font:600 13px system-ui,sans-serif}
+#district-pad button,#district-pad [role=group]{box-sizing:border-box;position:absolute;pointer-events:auto;margin:0;padding:0;cursor:pointer;
+  background:radial-gradient(circle at 45% 35%,#142d47bd,#04132bd9);border:1px solid #c5e7fbb0;border-radius:50%;color:inherit;
+  box-shadow:0 4px 18px #0209154d,inset 0 0 0 3px #07182a80;text-shadow:0 1px 3px #020c1d;outline-offset:2px}
+#district-pad button{display:grid;place-items:center;font:inherit;letter-spacing:.035em;width:var(--key-size);height:var(--key-size);appearance:none}
+#district-pad button:focus-visible{outline:2px solid #fff4c7}
+#district-pad #walk{left:var(--edge);bottom:var(--lift);width:var(--pad-size);height:var(--pad-size);
+  background:radial-gradient(circle,#79e7ff1c 23%,#0c223392 24%,#112941b0 68%,#041327d9)}
+#walk i{position:absolute;width:11%;height:11%;left:44.5%;top:44.5%;pointer-events:none;transform:rotate(var(--angle)) translateY(calc(-.353 * var(--pad-size))) rotate(-45deg);
+  border-top:3px solid #d8fbff;border-right:3px solid #d8fbff;filter:drop-shadow(0 0 2px #07182b)}
+#walk i[data-on]{border-color:#ffda9d}
+#walk span{position:absolute;pointer-events:none;display:grid;place-items:center;left:30%;top:30%;width:40%;height:40%;background:#77c6d760;
+  border:1.5px solid #c2f4fe;border-radius:50%;box-shadow:0 2px 9px #08192d80;font-size:12px}
+#walk[data-on] span{color:#071320;background:#a6f1fc;text-shadow:none;border-color:#efffff}
+#district-pad #cut{right:var(--edge);bottom:var(--lift);height:var(--cut-size);width:var(--cut-size);color:#baf5ff;
+  background:radial-gradient(circle at 42% 40%,#266a81e8,#061a31e0 90%);border:1.5px solid #a0edff;font-size:16px}
+#district-pad #evade{right:calc(var(--edge) + var(--cut-size) + 10px);bottom:calc(var(--lift) + 2px)}
+#district-pad #jump{right:calc(var(--edge) + 3px);bottom:calc(var(--lift) + var(--cut-size) + 10px)}
+#district-pad button[data-on],#district-pad #cut[data-on]{color:#142d3d;text-shadow:none;background:#ffdf9f;border-color:#fff2cf}
+@media(orientation:portrait){
+  #district-pad{--pad-size:clamp(104px,32vw,140px);--edge:clamp(10px,4vw,32px);--lift:clamp(14px,6vh,50px)}
+  body:has(#district-pad:not([hidden])) #rotate{display:none}
+  body:has(#district-pad:not([hidden])) #canvas{transform:translateY(min(0px,max(-8vh,calc((var(--safe-w)*9/16 - var(--safe-h))/2 + 6px))))}
+}
+@media(max-height:320px){#district-pad{--pad-size:94px;--key-size:44px;--cut-size:60px;--lift:8px}}
 </style>
 
 <meta name="description" content="ティアと夜の街を駆け、斬り上げから空中を渡る。3分20秒のスコアアタック。">
@@ -59,6 +89,15 @@ progress::-moz-progress-bar{background:#9ae7ff}
 <body>
 <canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="無音街区 / Silent District"></canvas>
 <p id="rotate">横向きでプレイできます　/　Rotate to landscape</p>
+<div id="district-pad" hidden>
+  <div id="walk" role="group" aria-label="移動">
+    <i style="--angle:0deg"></i><i style="--angle:90deg"></i><i style="--angle:180deg"></i><i style="--angle:270deg"></i>
+    <span id="knob">移動</span>
+  </div>
+  <button type="button" id="jump" tabindex="-1">跳躍</button>
+  <button type="button" id="evade" tabindex="-1">回避</button>
+  <button type="button" id="cut" tabindex="-1">斬撃</button>
+</div>
 <div id="loading">
 <main>
 <small>CHAPTER 00</small>
@@ -75,12 +114,110 @@ progress::-moz-progress-bar{background:#9ae7ff}
 <span id="percent" aria-hidden="true"></span>
 <button type="button" id="retry" aria-describedby="note" hidden>再読み込み</button>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.8.2</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.8.3</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
-<script src="engine-8d6793beb297af41.js"></script>
+<script id="district-input">
+(() => {
+    const panel = document.getElementById('district-pad');
+    const walk = document.getElementById('walk');
+    const knob = document.getElementById('knob');
+    const arrows = walk.querySelectorAll('i');
+    const controls = [[walk,'move'],[document.getElementById('cut'),'attack'],
+        [document.getElementById('evade'),'evade'],[document.getElementById('jump'),'jump']];
+    const held = new Map();
+    const mode = new URLSearchParams(location.search).get('pad');
+    const mobile = mode==='1' || (mode!=='0' && (navigator.maxTouchPoints>0 || matchMedia('(pointer:coarse)').matches));
+    let send;
+    function place(x,y) {
+        knob.style.transform = 'translate(' + 73*x + '%,' + 73*y + '%)';
+        [-y,x,y,-x].forEach((amount,i)=>arrows[i].toggleAttribute('data-on',amount>.35));
+    }
+    function direct(e) {
+        const rect=walk.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        let x=2*(e.clientX-rect.left)/rect.width-1, y=2*(e.clientY-rect.top)/rect.height-1;
+        const len=Math.hypot(x,y);
+        const scale=len<=.12 ? 0 : Math.min(1,(len-.12)/.48)/len;
+        x*=scale; y*=scale;
+        // Broad cardinal sectors make long straight bridge crossings comfortable.
+        if (Math.abs(x)<Math.abs(y)*.28) x=0;
+        if (Math.abs(y)<Math.abs(x)*.28) y=0;
+        place(x,y);
+        send('move',x,y);
+    }
+    function release(el,key,aborted) {
+        if(!held.has(key)) return;
+        const id=held.get(key);
+        held.delete(key);
+        el.removeAttribute('data-on');
+        if (el.hasPointerCapture(id)) el.releasePointerCapture(id);
+        if(key==='move') { place(0,0); send(key,0,0); }
+        else send(key,0,aborted?1:0);
+    }
+    function stop() {
+        if (!held.size) return;
+        for (const [el,key] of controls) release(el,key,true);
+        send('cancel',0,0);
+    }
+    function listen(el,key) {
+        el.addEventListener('contextmenu',e=>e.preventDefault());
+        el.addEventListener('pointerdown',e=>{
+            if(panel.hidden || (e.pointerType==='mouse' && e.button!==0)) return;
+            e.preventDefault();
+            if(held.has(key)) return;
+            held.set(key,e.pointerId);
+            el.toggleAttribute('data-on',true);
+            try { el.setPointerCapture(e.pointerId); } catch { /* window listeners still release */ }
+            if(key==='move') direct(e); else send(key,1,0);
+        });
+        el.addEventListener('lostpointercapture',e=>{
+            if (held.get(key)===e.pointerId) release(el,key,true);
+        });
+    }
+    function end(e) {
+        for (const [el,key] of controls) {
+            if(held.get(key)===e.pointerId) release(el,key,e.type!=='pointerup');
+        }
+    }
+    window.DistrictPad = {
+        connectPad(call) {
+            if (!mobile || !window.PointerEvent || !walk.setPointerCapture) return false;
+            if (!send) {
+                controls.forEach(([el,key])=>listen(el,key));
+                window.addEventListener('pointermove',e=>{
+                    if(held.get('move')===e.pointerId) direct(e);
+                },true);
+                window.addEventListener('pointerup',end,true);
+                window.addEventListener('pointercancel',end,true);
+                window.addEventListener('blur',stop);
+                window.addEventListener('pagehide',stop);
+                window.addEventListener('resize',stop);
+                document.addEventListener('visibilitychange',()=>{ if(document.hidden) stop(); });
+            }
+            send=call;
+            return true;
+        },
+        showPad(active,japanese) {
+            panel.hidden=!active;
+            if(!active) {
+                // The engine cleared the held keys when it left the play phase.
+                held.clear();
+                for (const [el] of controls) el.removeAttribute('data-on');
+                place(0,0);
+                return;
+            }
+            const words=japanese?['移動','斬撃','回避','跳躍']:['Move','CUT','Dodge','Jump'];
+            walk.setAttribute('aria-label',words[0]);
+            knob.textContent=words[0];
+            for(let i=1;i<controls.length;i++) controls[i][0].textContent=words[i];
+        }
+    };
+})();
+</script>
+<script src="engine-f2adcdfce3919c3a.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15638016,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15640208,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
