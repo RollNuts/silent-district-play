@@ -22,6 +22,7 @@ html,body{height:100%;margin:0;background:#030711;color:#e7f4ff;overflow:hidden;
 body{display:grid;place-items:center;height:var(--view-h);padding:var(--top) var(--right) var(--bottom) var(--left)}
 #canvas:focus-visible{outline:1px solid #6ecad4;outline-offset:-1px}
 #canvas{display:block;border:0;touch-action:none;width:min(var(--safe-w),calc(var(--safe-h) * 16 / 9));height:min(var(--safe-h),calc(var(--safe-w) * 9 / 16))}
+#canvas[data-wide]{width:min(var(--safe-w),calc(var(--safe-h) * 20 / 9))}
 #loading{position:fixed;inset:0;height:var(--view-h);padding:var(--top) var(--right) var(--bottom) var(--left);display:flex;overflow:auto;text-align:center;isolation:isolate;background:radial-gradient(ellipse at 50% 65%,#173455 0,#0b152e 40%,#030814 87%)}
 #loading::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(108deg,transparent 32%,#79bded09 46%,transparent 46.1%),linear-gradient(108deg,transparent 60%,#79bded08 75%,transparent 75.1%)}
 main{position:relative;margin:auto;width:min(90%,48rem);padding:.75rem 0;overflow-wrap:anywhere}
@@ -55,7 +56,7 @@ progress::-moz-progress-bar{background:#9ae7ff}
   box-shadow:0 4px 18px #0209154d,inset 0 0 0 3px #07182a80;text-shadow:0 1px 3px #020c1d;outline-offset:2px}
 #district-pad button{display:grid;place-items:center;font:inherit;letter-spacing:.035em;width:var(--key-size);height:var(--key-size);appearance:none}
 #district-pad button:focus-visible{outline:2px solid #fff4c7}
-/* The edge of the glass is often outside the 16:9 canvas. Keep the top
+/* The edge of the glass may be outside the play area. Keep the top
    strip free for pause and audio, including on a tall phone. */
 #zone{position:absolute;pointer-events:auto;left:0;bottom:0;width:50%;height:min(76%,calc(50% + var(--safe-w) * .18))}
 #district-pad #walk{left:var(--edge);bottom:var(--lift);width:var(--pad-size);height:var(--pad-size);
@@ -142,7 +143,7 @@ progress::-moz-progress-bar{background:#9ae7ff}
 <span id="percent" aria-hidden="true"></span>
 <button type="button" id="retry" aria-describedby="note" hidden>再読み込み</button>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.8.19</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.8.20</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-input">
@@ -505,14 +506,14 @@ function districtPreview(button, clip, getBus, label) {
             status.setAttribute('role','status');
             panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.8.19',preview);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.8.20',preview);
         }
     };
 })();
 </script>
-<script src="engine-dd170e26502feaa6.js"></script>
+<script src="engine-8bd31212d1057907.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16257276,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16263388,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -525,7 +526,7 @@ const local = (j, e) => ja ? j : e;
 document.documentElement.lang = ja ? 'ja' : 'en';
 message.textContent = local('街の音を読み込んでいます', 'Loading the district');
 screenCanvas.addEventListener('contextmenu', event => event.preventDefault());
-let failed=false, timer;
+let failed=false, timer, fieldObserver;
 retry.textContent = local('再読み込み', 'Reload');
 retry.addEventListener('click', () => { if (failed) location.reload(); });
 screenCanvas.addEventListener('webglcontextlost', () => {
@@ -537,6 +538,7 @@ function fail(err, lost=false) {
     // arrive after a failure. Only a deliberate reload starts another run.
     if (failed) return;
     failed=true;
+    if (fieldObserver) fieldObserver.disconnect();
     clearTimeout(timer);
     if (!loader.isConnected) document.body.append(loader);
     screenCanvas.blur();
@@ -554,6 +556,30 @@ function setStatusMode(mode) {
     loader.remove();
     screenCanvas.focus({preventScroll:true});
 }
+// Canvas Resize Policy is None. A wider backing buffer gives Godot an
+// actual horizontal field of view. Never scale up the number of pixels.
+// The two capture paths must stay at 16:9 even if the device rotates.
+function fitDistrict() {
+    if (GODOT_CONFIG.args?.length || typeof ResizeObserver!=='function') return;
+    const baseWidth=screenCanvas.width, baseHeight=screenCanvas.height;
+    const budget=baseWidth*baseHeight;
+    function fit(rect) {
+        if (failed || !(rect.width>0 && rect.height>0)) return;
+        let w=baseWidth, h=baseHeight;
+        if (rect.width>rect.height*16/9+1) {
+            const aspect=Math.min(20/9,rect.width/rect.height);
+            h=Math.floor(Math.sqrt(budget/aspect));
+            w=Math.min(Math.round(h*aspect),Math.floor(budget/h));
+        }
+        // Even a redundant write discards the WebGL drawing buffer.
+        if (screenCanvas.width!==w) screenCanvas.width=w;
+        if (screenCanvas.height!==h) screenCanvas.height=h;
+    }
+    screenCanvas.dataset.wide='1';
+    fit(screenCanvas.getBoundingClientRect());
+    fieldObserver=new ResizeObserver(entries=>fit(entries[0].contentRect));
+    fieldObserver.observe(screenCanvas);
+}
 function boot() {
     if (typeof Engine !== 'function') {
         fail(local('ZIPを展開し、Webサーバー経由で開いてください。','Unzip the entire game and serve it over HTTP.'));
@@ -567,6 +593,7 @@ function boot() {
     }
     if (globalThis.DistrictClip) GODOT_CONFIG.args.push('--','--clip');
     const engine = new Engine(GODOT_CONFIG);
+    fitDistrict();
     const sink = GODOT_CONFIG.onPrint;
     let ready=false;
     function reveal() {
