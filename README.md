@@ -7,7 +7,7 @@
 ## 遊び方
 
 - 表題で「出撃」を選び、斬撃ボタンを押し続けます。敵の上に出る印が、次に飛び込む相手です。
-- 空中で進みたい方向を押します。そちらに敵がいなければ近くに着地します。三体以上をまとめて倒せそうな時は、着地先の路面に青い弧が現れます。
+- 空中で進みたい方向を押します。そちらに敵がいなければ近くに着地します。青い弧が着地の範囲です。銀の印が三つ並ぶと、三体以上をまとめて倒せるチャンスです。
 - 地面の琥珀色の帯は突進の予告。横に回避しましょう。
 - 「探索」を選ぶと橋の向こうへ寄り道できます。右の宝箱で飛剣を手に入れ、左の鐘守に挑んでみてください。
 
@@ -30,7 +30,7 @@
 
 RollNuts が制作中のブラウザ試遊版の配信先です。ゲームは開発中のため、調整に伴い動きや難易度が変わることがあります。
 
-**English**　Hold J to attack. Steer with WASD in midair to chain between targets. A blue arc on the street signals a chance to defeat three or more enemies together. On phones, hold an arrow on the left and hold CUT on the right. Dodge across amber lanes with Space. Press L at the title to switch languages. A round lasts 3 minutes and 20 seconds.
+**English**　Hold J to attack. Steer with WASD in midair to chain between targets. The blue arc marks your landing area. Three silver marks signal a chance to defeat three or more enemies together. On phones, hold an arrow on the left and hold CUT on the right. Dodge across amber lanes with Space. Press L at the title to switch languages. A round lasts 3 minutes and 20 seconds.
 
 ## 制作
 
