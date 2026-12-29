@@ -1739,7 +1739,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
  <p id="one-trip-note"></p>
 </div>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.73.101</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.73.102</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-board">
@@ -2488,6 +2488,8 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
     const bearing = document.getElementById('bearing');
     const zone = document.getElementById('zone');
     let origin=null;
+    let fieldDrag=false;
+    let opening=null;
     const arrows = walk.querySelectorAll('i');
     // Clip the recovery stroke to an exact twelfth. At 60% radius
     // each chord clears the entire rim, even on a small phone.
@@ -2551,16 +2553,29 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
             // A near miss counts as a press on the rim. Farther away,
             // the finger starts at rest wherever it touched the left field.
             const fixed=Math.hypot(e.clientX-x,e.clientY-y)<=r+16;
-            origin=fixed ? {x,y,r} : {x:e.clientX,y:e.clientY,r};
+            origin={x:fixed?x:e.clientX,y:fixed?y:e.clientY,r,fixed,surface:walk};
+            fieldDrag=false;
             bearing.hidden=fixed;
             if (!fixed) bearing.style.transform='translate('+origin.x+'px,'+origin.y+'px) translate(-50%,-50%)';
         }
         if (!origin) return;
+        // A rail ride can hide the pad. Track this finger only. Do not
+        // steer the ride or replay the other hand's last action.
+        origin.clientX=e.clientX;
+        origin.clientY=e.clientY;
+        if (panel.hidden) return;
         window.DistrictBoard?.palm(e);
         let x=(e.clientX-origin.x)/origin.r, y=(e.clientY-origin.y)/origin.r;
         const len=Math.hypot(x,y);
-        const scale=len<=.12 ? 0 : Math.min(1,(len-.12)/.48)/len;
+        // About 7 CSS px to start walking and 30 px to run on a 390 px phone.
+        const scale=len<=.08 ? 0 : Math.min(1,(len-.08)/.40)/len;
         x*=scale; y*=scale;
+        const moving=Math.hypot(x,y)>.08;
+        if (!moving) x=y=0;
+        if (slide && moving) restSlide(false);
+        if (slide && origin.moving && !moving) rebaseSlide();
+        origin.moving=moving;
+        if (slide?.active) return;
         steer(x,y);
     }
     function steer(x,y,source='move') {
@@ -2576,13 +2591,18 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
         if (!slide || !slide.active) return;
         slide.active=false;
         slide.el.removeAttribute('data-aim');
-        if (notify && !held.has('move')) steer(0,0);
+        if (notify && !origin?.moving && !fieldDrag) steer(0,0);
+    }
+    function rebaseSlide() {
+        slide.x=slide.lastX;
+        slide.y=slide.lastY;
     }
     function glide(e) {
         if (!slide || !Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
+        slide.sampled=true;
         slide.lastX=e.clientX;
         slide.lastY=e.clientY;
-        if (held.has('move')) return;
+        if (origin?.moving || fieldDrag) return;
         const dx=e.clientX-slide.x, dy=e.clientY-slide.y;
         const distance=Math.hypot(dx,dy);
         // Smaller release radius avoids toggling near the edge of the dead zone.
@@ -2603,12 +2623,14 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
         const id=held.get(key);
         held.delete(key);
         el.removeAttribute('data-on');
-        if (el.hasPointerCapture(id)) el.releasePointerCapture(id);
+        const surface=key==='move' && origin ? origin.surface : el;
+        if (surface.hasPointerCapture(id)) surface.releasePointerCapture(id);
         if (key==='move') {
             origin=null;
             bearing.hidden=true;
             window.DistrictBoard?.palm(null);
-            if (slide) { slide.x=slide.lastX; slide.y=slide.lastY; }
+            if (slide?.active) return;
+            if (slide) rebaseSlide();
             steer(0,0);
         } else {
             if (key==='evade') turnOrigin=null;
@@ -2650,9 +2672,26 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
     }
     function stop() {
         finishGlass();
-        if (!held.size) return;
+        if (!held.size && !fieldDrag) return;
+        if (fieldDrag) {
+            fieldDrag=false;
+            walk.removeAttribute('data-on');
+            place(0,0);
+        }
         for (const [el,key] of controls) release(el,key,true);
         send('cancel',0,0);
+    }
+    let viewportWidth=window.innerWidth, viewportHeight=window.innerHeight;
+    function resize() {
+        // Safari's toolbar changes viewport height during play. A rotation
+        // or a genuinely new layout still cancels all held controls.
+        const w=window.innerWidth,h=window.innerHeight;
+        const toolbar=w>0 && w===viewportWidth && (w>h)===(w>viewportHeight)
+            && Math.abs(h-viewportHeight)<=Math.min(180,viewportHeight*.30);
+        viewportWidth=w;
+        viewportHeight=h;
+        if (!toolbar) stop();
+        if (opening) window.DistrictPad.bellWindow(...opening);
     }
     function listen(el,key) {
         el.addEventListener('contextmenu',e=>e.preventDefault());
@@ -2670,7 +2709,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
             } else {
                 if ((key==='attack' && !held.has('jump')) || key==='jump') {
                     restSlide(true);
-                    slide={key,el,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,
+                    slide={key,el,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,started:e.timeStamp,
                            width:Math.max(60,el.getBoundingClientRect().width),active:false};
                 }
                 if ((flightMode || tideMode) && key==='evade' && !held.has('move')) {
@@ -2687,12 +2726,16 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
             zone.addEventListener('contextmenu',e=>e.preventDefault());
         }
         el.addEventListener('lostpointercapture',e=>{
+            if (key==='move' && origin?.surface===glass) return;
             if (held.get(key)===e.pointerId) release(el,key,true);
         });
     }
     function end(e) {
         finishGlass(e);
         if (e.type==='pointerup' && held.get('evade')===e.pointerId) turn(e);
+        // A quick flick can arrive as just down/up on a slow frame.
+        if (e.type==='pointerup' && slide && !slide.sampled && held.get(slide.key)===e.pointerId
+                && e.timeStamp-slide.started<150) glide(e);
         for (const [el,key] of controls) {
             if(held.get(key)===e.pointerId) release(el,key,e.type!=='pointerup');
         }
@@ -2714,7 +2757,10 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
             if (!send) {
                 controls.forEach(([el,key])=>listen(el,key));
                 glass.addEventListener('pointerdown',startGlass);
-                glass.addEventListener('lostpointercapture',finishGlass);
+                glass.addEventListener('lostpointercapture',e=>{
+                    if (origin?.surface===glass && held.get('move')===e.pointerId) release(walk,'move',true);
+                    finishGlass(e);
+                });
                 window.addEventListener('pointermove',e=>{
                     if (contact!==null && contact===e.pointerId) {
                         const p=position(e);
@@ -2729,15 +2775,31 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
                 window.addEventListener('pointercancel',end,true);
                 window.addEventListener('blur',stop);
                 window.addEventListener('pagehide',stop);
-                window.addEventListener('resize',stop);
+                window.addEventListener('resize',resize);
                 document.addEventListener('visibilitychange',()=>{ if(document.hidden) stop(); });
             }
             send=call;
             return true;
         },
+        // The engine has already tried the visible targets behind the
+        // strip. Only a drag on empty glass may borrow the left stick.
+        fieldRange() {
+            if (panel.hidden || held.has('move')) return 0;
+            const width=glass.getBoundingClientRect().width;
+            return width>0 ? walk.getBoundingClientRect().width*.24/width : 0;
+        },
+        fieldStick(x,y) {
+            if (panel.hidden || held.has('move')) return;
+            if (fieldDrag && !x && !y && slide) rebaseSlide();
+            fieldDrag=!!(x||y);
+            if (fieldDrag) restSlide(false);
+            walk.toggleAttribute('data-on',fieldDrag);
+            place(x,y);
+        },
         // The drag strip can cover the left bell or a wing. Let
         // presses there reach the canvas, even on a notched screen.
         bellWindow(left,right,bottom) {
+            opening=bottom ? [left,right,bottom] : null;
             zone.style.clipPath='';
             if (!bottom || panel.hidden) return;
             const field=document.getElementById('canvas').getBoundingClientRect();
@@ -2748,7 +2810,15 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
             if (!(b>a && y>0)) return;
             zone.style.clipPath=`polygon(0 0,${a}px 0,${a}px ${y}px,${b}px ${y}px,${b}px 0,100% 0,100% 100%,0 100%)`;
         },
-        showPad(active,japanese,mode=0,cue=0,lead=-1,rest=0,fox=-1,aim=0,garden=0) {
+        showPad(active,japanese,mode=0,cue=0,lead=-1,rest=0,fox=-1,aim=0,garden=0,travel=false) {
+            const changed=panel.hidden===active || (flightMode !== (active && mode===3));
+            const resume=active && panel.hidden && origin && held.has('move');
+            const carry=travel && !active && origin && held.has('move');
+            if (carry && origin.surface===walk) {
+                // Keep pointer capture on a surface that stays in the tree
+                // while the buttons disappear. The window is the fallback.
+                try { glass.setPointerCapture(held.get('move')); origin.surface=glass; } catch {}
+            }
             panel.hidden=!active;
             const shark=active && mode===3 && lead===14;
             if(shark) lead=1;
@@ -2805,17 +2875,31 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
             cut.toggleAttribute('data-fox',pounce);
             if(pounce) walk.style.setProperty('--fox-angle',(fox*45)+'deg');
             if(!active) {
-                // The engine cleared the held keys when it left the play phase.
                 clearGlass();
                 restSlide(false);
                 slide=null;
-                origin=null;
+                fieldDrag=false;
                 bearing.hidden=true;
                 window.DistrictBoard?.palm(null);
-                held.clear();
-                for (const [el] of controls) el.removeAttribute('data-on');
+                for (const [el,key] of controls) {
+                    el.removeAttribute('data-on');
+                    if (carry && key==='move') continue;
+                    const surface=key==='move' && origin ? origin.surface : el;
+                    const id=held.get(key);
+                    held.delete(key);
+                    if (id!==undefined && surface.hasPointerCapture(id)) surface.releasePointerCapture(id);
+                }
+                if (!carry) origin=null;
                 place(0,0);
                 return;
+            }
+            if (changed && opening) window.DistrictPad.bellWindow(...opening);
+            if (resume) {
+                walk.toggleAttribute('data-on',true);
+                bearing.hidden=origin.fixed;
+                const live=origin;
+                // Return from showPad before entering the engine callback.
+                Promise.resolve().then(()=>{ if (origin===live && !panel.hidden) direct(live); });
             }
             panel.lang=japanese?'ja':'en';
             const words=japanese?['移動','斬撃','回避','跳躍']:['Move','CUT','Dodge','Jump'];
@@ -3168,14 +3252,14 @@ function districtPreview(button, clip, getBus, label) {
             status.setAttribute('role','status');
             panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.73.101',preview);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.73.102',preview);
         }
     };
 })();
 </script>
-<script src="engine-bd331f97fa8eb8a0.js"></script>
+<script src="engine-9c776bc625286c48.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":33799468,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":34557232,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -3303,7 +3387,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-e40196193a19bbb0.bin", "pck-eda225bbfecdac20.bin", "pck-0e6a4aab56e72c81.bin", "pck-05f956802c9e81ef.bin"]) {
+    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-4a08d664a42d64c6.bin", "pck-4deaac3a0279afcb.bin", "pck-a13de264dc8d5d67.bin", "pck-c321c322cddff81d.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
