@@ -1729,7 +1729,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
  <p id="one-trip-note"></p>
 </div>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.71.101</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.71.102</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-board">
@@ -3095,14 +3095,14 @@ function districtPreview(button, clip, getBus, label) {
             status.setAttribute('role','status');
             panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.71.101',preview);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.71.102',preview);
         }
     };
 })();
 </script>
-<script src="engine-6a0153f47e852943.js"></script>
+<script src="engine-a72be2cb0dd03d5c.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":33229004,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":33230720,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -3136,6 +3136,11 @@ screenCanvas.addEventListener('webglcontextlost', event => {
     event.stopImmediatePropagation();
     if (graphicsLost) return;
     graphicsLost=true;
+    const point = service.dataset.stop;
+    if (loader.isConnected && point!==undefined) {
+        // No telemetry. Keep the last visible step for the local developer console.
+        console.warn('Silent District: rendering stopped at '+point+' ('+percent.textContent+')');
+    }
     if (!failed) {
         if (!lightFrame && !GODOT_CONFIG.args?.length)
             retry.textContent=local('軽量版で再読み込み','Retry with lighter graphics');
@@ -3224,7 +3229,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["wasm-234ffd4a986269ca.bin", "pck-42617ac0ab5931a5.bin", "pck-8ad401aaf21fe12e.bin", "pck-43882fa07c25e931.bin", "pck-1704b0274754705a.bin"]) {
+    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-062a96a570797e08.bin", "pck-8b70a33d1d9ce9bf.bin", "pck-11dab7e778682c7e.bin", "pck-f89d0e671943932d.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
@@ -3293,6 +3298,20 @@ function boot() {
             if (globalThis.DistrictClip) globalThis.DistrictClip.ready();
         });
     }
+    let paintCount=-1, paintTotal=0;
+    function colour(done,total) {
+        if (failed || ready || phase || !Number.isInteger(done) || !Number.isInteger(total) ||
+                total<1 || (paintTotal && total!==paintTotal) || done<0 || done>total || done<=paintCount) return;
+        if (!paintTotal) {
+            paintTotal=total;
+            service.dataset.stop='0';
+            message.textContent=local('街に色をつけています','Painting the district');
+            bar.value=1;
+        }
+        paintCount=done;
+        percent.textContent=done+' / '+total;
+        watchdog();
+    }
     function stopAt(step) {
         if (failed || ready || !Number.isInteger(step) || step<=phase || step>preparing.length) return;
         phase=step;
@@ -3303,7 +3322,7 @@ function boot() {
     }
     // A release host can silence stdout. The engine also signals the
     // same transitions directly after mounting its first scene.
-    globalThis.DistrictOpening={stopAt,arrived:reveal};
+    globalThis.DistrictOpening={colour,stopAt,arrived:reveal};
     const options = {
         canvas:screenCanvas,
         onPrint(...args) {
