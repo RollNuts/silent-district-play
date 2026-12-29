@@ -35,7 +35,7 @@ article{min-width:0}
 .lead{gap:13px;color:var(--gold);font:12px Georgia,serif;letter-spacing:.18em}.lead::before{content:'';width:32px;height:1px;background:var(--gold)}
 h2{font:clamp(25px,2.6vw,36px)/1.55 var(--min);letter-spacing:.09em;margin:10px 0 12px}
 .intro{color:var(--silver);font-size:14px;line-height:1.92}
-.controls{gap:12px;margin:20px 0 10px}.slot{display:grid;grid-template-columns:auto 1fr;flex:1;min-width:0;text-align:left;padding:11px 15px;border:1px solid var(--rule);background:linear-gradient(170deg,#112e47,#08192d);gap:1px 10px;transition:.15s}
+.controls{gap:12px;margin:20px 0 10px;align-items:stretch}.slot{display:grid;grid-template-columns:auto 1fr;flex:1;min-width:0;text-align:left;padding:11px 15px;border:1px solid var(--rule);background:linear-gradient(170deg,#112e47,#08192d);gap:1px 10px;transition:.15s}
 .slot:hover,.slot.over{border-color:var(--frost);background:#12334c}.slot span{font-size:13px;color:var(--silver)}
 .slot i{font:24px var(--min);color:var(--gold);grid-row:span 2;align-self:center}
 .slot b{color:var(--frost);font-size:14px;font-weight:500;letter-spacing:.06em}
@@ -58,6 +58,18 @@ footer span:last-child{font:11px Georgia,serif;letter-spacing:.13em}body.drag ma
 @media(max-width:745px){header small,footer span:last-child{display:none}.modes{gap:4px}.modes button{padding:7px 10px}.slot i{font-size:21px}.slot{gap:3px 8px;padding:9px}.status{gap:6px}.lead{font-size:11px}section{grid-template-columns:1fr 1.45fr}#side{font-size:13px;padding:4px}}
 @media(max-width:640px) and (orientation:portrait),(max-width:556px){main{padding-left:max(5%,env(safe-area-inset-left));padding-right:max(5%,env(safe-area-inset-right))}header{gap:11px;padding-bottom:13px}header svg{width:31px}header span{font-size:13px;letter-spacing:.12em;padding-left:11px}section{display:block;padding-top:24px}figure{gap:10px;margin-bottom:18px}.orbit{width:91%}#plate{width:min(65vw,36svh,306px)}.lead{display:none}h2{font-size:25px;margin-bottom:7px}.controls{margin-top:15px}#code{font-size:19px}.slot b{font-size:13px}.slot span{font-size:12px}footer{padding-bottom:env(safe-area-inset-bottom)}}
 @media(max-height:540px) and (orientation:landscape){main{padding-top:13px}header{padding-bottom:10px}header svg{width:29px}header h1{font-size:21px}header span{font-size:14px}section{padding-top:20px;align-items:start;grid-template-columns:4fr 6fr}figure{position:sticky;top:14px;gap:9px}.lead{display:none}h2{font-size:23px;margin:0 0 8px}#plate{width:min(81%,52svh)}.intro{font-size:13px}.controls{margin:12px 0 6px}.modes span{font-size:16px}.slot{gap:2px 6px;padding:8px}.slot i{font-size:18px}.slot b,.slot span{font-size:12px}.slot span{display:none}.modes button{padding-inline:8px}#pdf{height:46px}#instructions{margin:6px 0 8px;font-size:12px;min-height:0}hr{margin:7px 0 4px}#hint{font-size:12px}.status{font-size:12px}#code{font-size:17px}}
+#front[data-imprint] span{color:var(--gold)}
+#front[data-imprint] span,#front[data-imprint]~#back span{display:block}
+@media(max-width:375px){
+ h2{font-size:6.55vw}
+ .intro{font-size:13px;line-height:1.85}
+ .intro br{display:none}
+ header{gap:8px}
+ header h1{letter-spacing:.1em}
+ header span{padding-left:8px;letter-spacing:.09em}
+ .slot{column-gap:4px;padding-inline:5px}
+ .slot i{font-size:18px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -94,7 +106,7 @@ footer span:last-child{font:11px Georgia,serif;letter-spacing:.13em}body.drag ma
 <article>
 <div class="lead">TICKET PRESS</div>
 <h2>あの朝を、手のひらに。</h2>
-<p class="intro">ゲームで保存した切符と星図を選んでください。<br>二枚をまとめてドロップできます。「鯨の二重奏」は裏面に。</p>
+<p class="intro">保存した切符と星図を選んでください。<br>二枚まとめてドロップもできます。裏は「鯨の二重奏」でも。</p>
 <div class="controls">
 <button class="slot" type="button" id="front" aria-pressed="false"><i>表</i><span>写真入りの切符</span><b>PNG を選ぶ</b></button>
 <button class="slot" type="button" id="back" aria-pressed="false"><i>裏</i><span>鯨の星図</span><b>PNG を選ぶ</b></button>
@@ -246,13 +258,35 @@ async function loadPng(url){
 let ticket=null,mode='both',version=0,busy=false,problem=false
 // Match game filenames, native save counters and browser copies.
 const filename=/^(?:Silent-District|0[1-4])-([A-HJ-NP-Z2-9]{4})(?:-with-[A-HJ-NP-Z2-9]{4})?-(?:([1-4])-(?:((?:Story-)?(?:Pearl|Heron|Fox|Hare|Moonray|Whale|Quintet|Honey|Echo|Arrow|Bow|Swift|Shark)|Story(?:-Ring|-Blade)?)-)?Ticket|Star-Chart)(?:-[0-9]+| ?\([0-9]+\))*\.png$/i
-// Only the zero-padded release on the two white stones belongs to the
-// design. A native copy count has no leading zero. Browser copies can
-// also end in "(2)". Keep the first number when stripping those copies.
-function whiteStone(name){
+// Game copies have no leading zero. A station window or a white
+// stone does. Check the photograph too, so a copy number cannot
+// invent a different view. The old unnumbered prints still fit.
+function printDetail(name){
+ const pane=/-([1-4])-Story-Ticket-(0[1-6])(?:-\d+| ?\(\d+\))*\.png$/i.exec(name)
+ if(pane&&+pane[1]===Math.min(4,+pane[2]))return '-'+pane[2]
  const stone=/-(Swift|Shark)-Ticket-(0\d\d)(?:-\d+| ?\(\d+\))*\.png$/i.exec(name)
  if(!stone||+stone[2]===0||+stone[2]>(/^Swift$/i.test(stone[1])?73:82))return ''
  return '-'+stone[2]
+}
+// Short face labels for the two self-contained pages. Only pass a
+// recognised design. A carriage cannot be inferred from the trip code.
+function engraving(design,english=false){
+ const [kind,number]=design.toLowerCase().replace(/^story-/,'').split('-')
+ const names={
+  '01':['始発の灯','First light'],'02':['橋の上','On the bridge'],'03':['光のあと','Afterglow'],
+  '04':['改札兎','Ticket hare'],'05':['鈴狐','Bell fox'],'06':['梟の小箱','Owl’s box'],
+  ring:['紙の鳥と金の輪','Golden ring'],blade:['紙の鳥と白い刃','White blade'],
+  pearl:['鐘亀の宝珠','Bellback pearl'],heron:['宵鷺の羽','Heron feather'],
+  fox:['鈴狐の足あと','Fox tracks'],hare:['改札兎の印','Hare seal'],
+  moonray:['月エイの翼','Moonray wings'],whale:['空鯨','Sky whale'],
+  quintet:['五重奏の弦','Five strings'],honey:['灯蜂の花','Lantern bee'],
+  echo:['こだまの胸飾り','Echo pendant'],arrow:['銀の矢羽','Silver arrow'],
+  bow:['金の弓','Golden bow'],swift:['雨燕','Swift'],shark:['空鮫','Shark']
+ }
+ const label=names[kind]?.[Number(english)]
+ if(!label)return ''
+ if(/^0[1-6]$/.test(kind))return kind+'　'+label
+ return number?label+'　'+number:label
 }
 function parse(f){
   const joined=/^Silent-District-([A-HJ-NP-Z2-9]{4})-([A-HJ-NP-Z2-9]{4})-Duet(?:-[0-9]+| ?\([0-9]+\))*\.png$/i.exec(f.name)
@@ -263,7 +297,7 @@ function parse(f){
   }
   const s=f.name.match(filename)
   if(!s)throw Error(/Invitation/i.test(f.name)?'それは招待状です。Ticket と Star-Chart を選んでください。':'保存したときのファイル名のまま、Ticket と Star-Chart の PNG を選んでください。')
-  return {code:s[1].toUpperCase(),codes:[s[1].toUpperCase()],face:s[2]?'front':'back',design:(s[3]||'')+whiteStone(f.name),file:f}
+  return {code:s[1].toUpperCase(),codes:[s[1].toUpperCase()],face:s[2]?'front':'back',design:(s[3]||'')+printDetail(f.name),file:f}
 }
 async function fromFile(f){
   if(f.size>10*1024*1024||f.size<40)throw Error('ゲームから保存した PNG をそのまま選んでください。')
@@ -320,6 +354,10 @@ function display(pair,side){
     $(key).setAttribute('aria-pressed',String(!!ok))
     $(key).querySelector('b').textContent=ok?'選び直す':'PNG を選ぶ'
   }
+  const mark=engraving(pair.front?.design||'')
+  $('front').querySelector('span').textContent=mark||'写真入りの切符'
+  $('front').toggleAttribute('data-imprint',!!mark)
+  $('photo').alt='始発乗車券の表面'+(mark?'　'+mark:'')
   $('reset').disabled=!pair.front&&!pair.back
   $('code').textContent=pair.code
   turn(side==='back')

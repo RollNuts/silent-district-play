@@ -51,6 +51,8 @@ h2{font-size:clamp(28px,3.25vw,52px);letter-spacing:.115em;line-height:1.45;marg
 .names>span{color:var(--blue);display:inline-flex;align-items:center;gap:.7em;font-size:14px}
 .names>span[data-side="0"]{color:var(--pink)}
 .names strong{font:25px Georgia,serif;letter-spacing:.13em}
+.names .imprint{color:var(--gold);letter-spacing:.045em;line-height:1.5}
+.imprint:before{content:"";width:.4em;height:.4em;border:1px solid;transform:rotate(45deg);margin:0 .45em}
 .names i{width:20px;height:1px;background:var(--line);flex-shrink:1}
 #score{position:relative;margin:clamp(20px,4vh,48px) auto 10px;color:var(--gold)}
 #road{display:block;width:100%;height:auto;overflow:visible}
@@ -623,15 +625,39 @@ function labelPrint(item,source){
  const invite=!!face[4],mark=face[3]?'-'+face[3]:'';
  item.kind=!face[2]?'chart':invite?'invite':/^-Story(?:-|$)/i.test(mark)?'story':'train';
  const side=face[2]?face[2]+(invite?'-Invitation':mark+'-Ticket'):'Star-Chart';
- item.print='Silent-District-'+code+'-'+side+whiteStone(source);
+ const detail=printDetail(source);
+ item.print='Silent-District-'+code+'-'+side+detail;
+ if(face[3])item.design=face[3]+detail;
 }
-// Only the zero-padded release on the two white stones belongs to the
-// design. A native copy count has no leading zero. Browser copies can
-// also end in "(2)". Keep the first number when stripping those copies.
-function whiteStone(name){
+// Game copies have no leading zero. A station window or a white
+// stone does. Check the photograph too, so a copy number cannot
+// invent a different view. The old unnumbered prints still fit.
+function printDetail(name){
+ const pane=/-([1-4])-Story-Ticket-(0[1-6])(?:-\d+| ?\(\d+\))*\.png$/i.exec(name)
+ if(pane&&+pane[1]===Math.min(4,+pane[2]))return '-'+pane[2]
  const stone=/-(Swift|Shark)-Ticket-(0\d\d)(?:-\d+| ?\(\d+\))*\.png$/i.exec(name)
  if(!stone||+stone[2]===0||+stone[2]>(/^Swift$/i.test(stone[1])?73:82))return ''
  return '-'+stone[2]
+}
+// Short face labels for the two self-contained pages. Only pass a
+// recognised design. A carriage cannot be inferred from the trip code.
+function engraving(design,english=false){
+ const [kind,number]=design.toLowerCase().replace(/^story-/,'').split('-')
+ const names={
+  '01':['始発の灯','First light'],'02':['橋の上','On the bridge'],'03':['光のあと','Afterglow'],
+  '04':['改札兎','Ticket hare'],'05':['鈴狐','Bell fox'],'06':['梟の小箱','Owl’s box'],
+  ring:['紙の鳥と金の輪','Golden ring'],blade:['紙の鳥と白い刃','White blade'],
+  pearl:['鐘亀の宝珠','Bellback pearl'],heron:['宵鷺の羽','Heron feather'],
+  fox:['鈴狐の足あと','Fox tracks'],hare:['改札兎の印','Hare seal'],
+  moonray:['月エイの翼','Moonray wings'],whale:['空鯨','Sky whale'],
+  quintet:['五重奏の弦','Five strings'],honey:['灯蜂の花','Lantern bee'],
+  echo:['こだまの胸飾り','Echo pendant'],arrow:['銀の矢羽','Silver arrow'],
+  bow:['金の弓','Golden bow'],swift:['雨燕','Swift'],shark:['空鮫','Shark']
+ }
+ const label=names[kind]?.[Number(english)]
+ if(!label)return ''
+ if(/^0[1-6]$/.test(kind))return kind+'　'+label
+ return number?label+'　'+number:label
 }
 function nameOf(item){
  if(item.kind)return item.kind;
@@ -662,7 +688,13 @@ function localize(){
    tag.textContent=t(row.side?'e':'w');
    number.textContent=row.code;tag.append(number);$('names').append(tag);
   }
-  $('plate').alt=$('large').alt=$('name').textContent+' '+current.parts.map(row=>row.code).join(' / ');
+  const mark=current.audio&&current.design?engraving(current.design,english):'';
+  if(mark){
+   const caption=document.createElement('span');
+   caption.className='imprint';caption.textContent=mark;
+   $('names').append(caption);
+  }
+  $('plate').alt=$('large').alt=[$('name').textContent,mark,current.parts.map(row=>row.code).join(' / ')].filter(Boolean).join(' · ');
   if(current.audio){staff();transport()}
  }
  for(const [i,el] of Array.from($('examples').querySelectorAll('button')).entries()){
