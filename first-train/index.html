@@ -1739,7 +1739,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
  <p id="one-trip-note"></p>
 </div>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.71.113</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.72.103</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-board">
@@ -2098,7 +2098,10 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
             const whale=line==='whale' && (state==='play' || state==='pause' || state==='photo' || state==='clean');
             card.toggleAttribute('data-rescue',state==='play' && whale);
             const signal=state==='play' && (whale || watch || roof || swift || line==='garden' || line==='explore' || (line==='train' && (leg===0 || leg===1) && beat));
-            card.dataset.beat=(state==='notes' && !tune) || signal || answered!==null ? beat : '';
+            // The second seal has a beat before the owl's staff opens.
+            // Match the ring and the button across the wait, koi and guard.
+            const second=state==='play' && line==='train' && leg===2 && count===1;
+            card.dataset.beat=(state==='notes' && !tune) || signal || second || answered!==null ? beat : '';
             card.toggleAttribute('data-still',!motion);
             card.toggleAttribute('data-warn',message==='今だ　回避'||message==='Dodge now!');
             const alternate=line!=='train';
@@ -3161,14 +3164,14 @@ function districtPreview(button, clip, getBus, label) {
             status.setAttribute('role','status');
             panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.71.113',preview);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.72.103',preview);
         }
     };
 })();
 </script>
-<script src="engine-6c65a7e7ff276031.js"></script>
+<script src="engine-617dedd707010eb1.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":33713208,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":33727492,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -3296,7 +3299,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-0fa6b4345f1b6748.bin", "pck-eda225bbfecdac20.bin", "pck-8b07d7dfce2c41f3.bin", "pck-0c393e5913047fff.bin"]) {
+    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-15a7958e06d0b20f.bin", "pck-6a012362dc271873.bin", "pck-cb31ea11149e405a.bin", "pck-c395a452a5390ad4.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
