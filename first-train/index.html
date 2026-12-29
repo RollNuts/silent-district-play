@@ -409,6 +409,11 @@ progress::-moz-progress-bar{background:linear-gradient(90deg,#53b6b5,#ffedc6)}
 #walk[data-home]:not([data-fox])::before{
   inset:0;border-radius:50%;border:3px solid #ffd896;clip-path:polygon(50% 50%,110% 26%,110% 74%);
   box-shadow:0 0 0 2px #071933,inset 0 0 0 2px #071933;transform:rotate(var(--home-angle))}
+/* The matching points sit on opposite sides of a resting thumb.
+   The pad and the central needle keep their original size and position. */
+#walk[data-home][data-flanks]:not([data-fox])::before{
+  inset:-8.197%;border:0;border-radius:0;box-shadow:none;clip-path:none;
+  background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-142 -142 284 284'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M54 -105A118 118 0 0 1 54 105' stroke='%23071933' stroke-width='10'/%3E%3Cpath d='M54 -105A118 118 0 0 1 54 105' stroke='%23ffd896' stroke-width='4.5'/%3E%3Cpath d='M95 -54A109 109 0 0 1 95 54' stroke='%23ffdfab' stroke-width='2.5'/%3E%3C/g%3E%3Cpath d='M44 -117 72 -105 44 -93 51 -105Z M44 117 72 105 44 93 51 105Z' fill='%23fff7df' stroke='%23071933' stroke-width='6.2' stroke-linejoin='round' paint-order='stroke'/%3E%3Cpath d='M44 -117 72 -105 51 -105Z M44 117 72 105 51 105Z' fill='%23ffbd54'/%3E%3C/svg%3E")}
 #walk[data-home]:not([data-fox])::after{
   left:43.5%;top:41%;width:13%;height:18%;
   background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 24'%3E%3Cpath d='M1 1L17 12 1 23 5 12Z' fill='%23fff9e3'/%3E%3Cpath d='M5 12H17L1 23Z' fill='%23ffce82'/%3E%3Cpath d='M1 1L17 12 1 23 5 12Z' fill='none' stroke='%23071933' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -1724,7 +1729,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
  <p id="one-trip-note"></p>
 </div>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.70.102</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.71.101</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-board">
@@ -1761,7 +1766,8 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
         take_stamps:['持ち帰る','Keep stamps'],fold:['夜行線へ','Night line'],exhibit:['動きを見る','See it move'],wav:['保存','WAV'],ticket:['切符','Ticket'],
         mail:['夜行郵便','Mail'],enlarge:['物語','Story'],deliver:['届ける','Depart'],unread:['次の便','Unsent'],home:['終着駅','Last'],scenery:['車窓','Views'],case:['月の栞','Seals'],fit:['使う','Fit'],onward:['道順','Route'],
         atlas:['星図帳','Charts'],flip:['星図','Chart'],other_chart:['東西を切替','Switch'],join:['重ねる','Pair'],
-        designs:['絵柄帳','Book'],available:['今朝の印','Mine'],use_die:['使う','Use'],
+        designs:['絵柄帳','Book'],picture:['絵で見る','Pictures'],available:['今朝の印','Mine'],use_die:['使う','Use'],
+        illustrate:['絵切符','Ticket'],save_picture:['PNG 保存','Save PNG'],
         plate:['絵柄','Style'],wallpaper:['壁紙','Wall'],wallet:['切符入れ','Wallet'],chime:['聴く','Play'],keep:['しまう','Keep'],replace:['入替','Replace'],
         roll:['回避','Dodge'],pace:['寸前','Timing'],
         lesson:['操作','Try it'],tower:['塔の封印','Seals'],crossing:['坂と空鮫','Slope'],again:['もう一度','Again'],
@@ -1932,6 +1938,38 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
     // Coarse zones suffice to steer the label around a finger. Do not
     // poll layout or cross the engine boundary on every pointermove.
     let lifting=false,contact=null,zone=-1,frame=null;
+    const compass=document.getElementById('walk');
+    let bezel=null,home=-1;
+    function measureDial(){
+        if(!lifting)return;
+        const r=compass.getBoundingClientRect();
+        if(!r.width){bezel=null;return;}
+        const pad=document.getElementById('district-pad').getBoundingClientRect();
+        // Match the inset needle on a short phone. Reserve its entire
+        // 13% by 18% rectangle around a 32 CSS px fingertip.
+        const margin=Math.min(r.left-pad.left,pad.bottom-r.bottom);
+        bezel={x:r.left+r.width*.5,y:r.top+r.height*.5,
+            reach:Math.min(.505*r.width,.435*r.width+margin-4.3),
+            near:32+Math.hypot(.065,.09)*r.width};
+    }
+    // Add two parallel points only while a finger can cover the needle.
+    // A narrow release band avoids flashing along its edge. The marks
+    // never handle input, move a pad or send an extra command.
+    function showFlanks(){
+        let show=false;
+        const on=compass.hasAttribute('data-flanks');
+        if(lifting && home>=0 && contact && bezel){
+            const a=home*Math.PI*.25;
+            const u=contact.x-bezel.x-bezel.reach*Math.cos(a);
+            const v=contact.y-bezel.y-bezel.reach*Math.sin(a);
+            show=Math.hypot(u,v)<Math.min(bezel.reach-1,bezel.near+(on?6:0));
+        }
+        if(show!==on)compass.toggleAttribute('data-flanks',show);
+    }
+    if(typeof ResizeObserver!=='undefined'){
+        new ResizeObserver(()=>{measureDial();showFlanks();}).observe(compass);
+    }
+    window.addEventListener('resize',()=>{measureDial();showFlanks();});
     function placeGuide(){
         if (!lifting || !send)return;
         const x=contact ? (contact.x-frame.left)/frame.width : -1;
@@ -1944,6 +1982,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
     window.DistrictBoard={
         palm(e){
             contact=e ? {x:e.clientX,y:e.clientY} : null;
+            showFlanks();
             placeGuide();
         },
         lift(active,sector=-1){
@@ -1951,8 +1990,12 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
             const dial=document.getElementById('walk');
             dial.toggleAttribute('data-home',active && sector>=0);
             if (active && sector>=0)dial.style.setProperty('--home-angle',sector*45+'deg');
-            if (lifting===active)return;
+            home=active?sector:-1;
+            if (lifting===active){showFlanks();return;}
             lifting=active;
+            if(active)measureDial();
+            else bezel=null;
+            showFlanks();
             zone=-1;
             frame=active ? field.getBoundingClientRect() : null;
             placeGuide();
@@ -2054,7 +2097,8 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
             const poster=state==='wallpaper';
             const drawer=state==='designs';
             card.toggleAttribute('data-designs',drawer);
-            const designLabel=line==='study'?pick('次の旅に','Next ride'):pick('絵柄帳','Designs');
+            const proof=drawer && line==='proof';
+            const designLabel=proof?pick('絵切符','Picture ticket'):line==='study'?pick('次の旅に','Next ride'):pick('絵柄帳','Designs');
             const receipt=drawer || poster || pocket || state==='chart' || state==='atlas' || state==='invite';
             const east=pick('東の鐘','East bell'), west=pick('西の鐘','West bell');
             const ticketLine=line==='joined'?pick(['西回り','東回り','空の鯨','二重奏'],['West','East','Whales','Duet']):
@@ -2136,7 +2180,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
             if(receipt){
                 const edition=document.createElement('b');
                 edition.className='edition';
-                edition.textContent=drawer?designLabel:
+                edition.textContent=drawer?designLabel+(!proof && leg>0?'    '+leg+' / 3':''):
                     poster?pick('始発の壁紙','Window seat'):mornings?pick('ふたつの朝','Two Mornings'):
                     pocket?pick(beat==='east'?'東の切符入れ':'西の切符入れ',beat==='east'?'East wallet':'West wallet'):
                     line==='joined'?pick('鯨の二重奏','Whale duet'):
@@ -2227,7 +2271,8 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
                 pocket ? ['return',line==='keep'||line==='replace'?line:line==='remove'?'confirm_removal':null] :
                 state==='atlas' ? ['return','print',...(count?['other_chart','join']:[]),'wallet','chime'] :
                 state==='chart' ? ['return','print','flip','edition',...(count?['join']:[]),'chime'] :
-                drawer ? ['return','previous','next',line==='study'?'available':'use_die','chime'] :
+                proof ? ['return','save_picture','chime'] :
+                drawer ? ['return','previous','next',line==='study'?'available':leg?'illustrate':'use_die','chime','picture'] :
                 state==='invite' ? ['return','print','moment','edition',...(invitation?[]:['plate','flip','wallet','wallpaper']),'chime',...(invitation?[]:['designs'])] :
                 album ? ['return','print','mount','moment'] : silencer ? ['return','inspect','horn','dragon','next'] :
                 sky ? ['return','inspect','moon','next'] :
@@ -2324,6 +2369,8 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
                         pick('音つき PNG で保存','Save PNG with sound'));
                 }
                 if(actions[i]==='designs')option.setAttribute('aria-label',pick('絵柄帳を開く','Open the design book'));
+                if(actions[i]==='illustrate')option.setAttribute('aria-label',pick('今朝の絵切符を見る','Preview picture ticket'));
+                if(actions[i]==='save_picture')option.setAttribute('aria-label',pick('絵切符を音つき PNG で保存','Save picture ticket with sound as PNG'));
                 if(actions[i]==='use_die')option.setAttribute('aria-label',pick('この絵柄を切符に使う','Use this design on the ticket'));
                 if(actions[i]==='available')option.setAttribute('aria-label',pick('今朝の印を見る','See an earned design'));
                 if(actions[i]==='plate')option.setAttribute('aria-label',pick('次の絵柄に替える','Next ticket design'));
@@ -2356,6 +2403,12 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
                     if(action==='depart')option.textContent=pick('決闘へ','Duel');
                 }
                 if(model && beat==='rehearse' && actions[i]==='depart')option.textContent=pick('再挑戦','Retry');
+                if(drawer && actions[i]==='picture'){
+                    option.textContent=leg===0?pick('絵で見る','Pictures'):leg===3?pick('印に戻る','Seal'):pick('次の絵','Turn');
+                    const label=leg===0?pick('三枚の絵で見る','View three pictures'):leg===3?
+                        pick('印に戻る','Back to seal'):pick('次の絵へ','Next picture');
+                    option.setAttribute('aria-label',label);
+                }
                 if(actions[i]==='chime'){
                     option.textContent=tune?pick('止める','Stop'):muted?pick('光を追う','Trace'):pick('聴く','Play');
                     option.setAttribute('aria-label',ticketFace?(tune?pick('切符の再生を止める','Stop the ticket'):
@@ -2393,7 +2446,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
                     option.setAttribute('aria-label',pick('東西を切り替える','Switch east and west'));
                 }
                 if(state==='dawn' && i===1)option.textContent=pick('この瞬間を撮る','Frame this moment');
-                option.toggleAttribute('data-primary',routes?actions[i]===(stationOpen?'station':'start'):drawer?i===3:model?actions[i]==='depart'&&(!arch||count===3):pocket && line==='remove'?i===0:i===1);
+                option.toggleAttribute('data-primary',routes?actions[i]===(stationOpen?'station':'start'):proof?i===1:drawer?i===3:model?actions[i]==='depart'&&(!arch||count===3):pocket && line==='remove'?i===0:i===1);
             });
         }
     };
@@ -3042,14 +3095,14 @@ function districtPreview(button, clip, getBus, label) {
             status.setAttribute('role','status');
             panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.70.102',preview);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.71.101',preview);
         }
     };
 })();
 </script>
-<script src="engine-87dbade56e9643eb.js"></script>
+<script src="engine-6a0153f47e852943.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":31903588,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":33229004,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -3171,7 +3224,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["wasm-234ffd4a986269ca.bin", "pck-7e18d9869f03a3b0.bin", "pck-8ad401aaf21fe12e.bin", "pck-969ea88527142207.bin"]) {
+    for (const url of ["wasm-234ffd4a986269ca.bin", "pck-42617ac0ab5931a5.bin", "pck-8ad401aaf21fe12e.bin", "pck-43882fa07c25e931.bin", "pck-1704b0274754705a.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});

@@ -342,7 +342,7 @@ const strings={
  local:['画像と音はこの端末だけで開きます。編集や圧縮で音が消えることがあります。','Your files stay on this device. Editing or compressing the PNG may remove its sound.'],
  limit:['一度に選べるのは十二枚までです。','Select up to twelve tickets at a time.'],
  choose:['切符を開く','Open ticket'],restart:['最初から','Play from the start'],loop:['繰り返す','Repeat'],play:['聴く','Listen'],pause:['一時停止','Pause'],again:['もう一度','Replay'],
- samples:['見本','Samples'],e:['東回り','East'],w:['西回り','West'],duet:['鯨の二重奏','Whale duet'],pair:['ふたつの朝','Two mornings'],wallpaper:['始発の壁紙','Window seat'],train:['始発の切符','First train ticket'],still:['切符の写真','Ticket image'],
+ samples:['見本','Samples'],e:['東回り','East'],w:['西回り','West'],duet:['鯨の二重奏','Whale duet'],pair:['ふたつの朝','Two mornings'],wallpaper:['始発の壁紙','Window seat'],train:['始発の切符','First train ticket'],story:['始発の絵切符','Picture ticket'],still:['切符の写真','Ticket image'],
  zoom:['切符を大きく見る','View full ticket'],close:['閉じる','Close'],prev:['前の一枚','Previous ticket'],next:['次の一枚','Next ticket'],seek:['再生位置','Playback position'],
  bells:['東西の鐘','Bells'],rings:['空の光輪','Sky rings'],owl:['梟への返事','Owl replies'],rest:['休符','Rest'],here:['ここから聴く','Play from here'],
  audio:['音を保存','Save audio'],art:['画像を保存','Save image'],stalled:['音を再生できません。WAV で保存して聴けます。','Playback unavailable. Save the WAV to listen.'],
@@ -616,14 +616,22 @@ function labelPrint(item,source){
  // over a conflicting name. Never guess a photo number or side.
  const pair=/^Silent-District-([A-HJ-NP-Z2-9]{4})-([A-HJ-NP-Z2-9]{4})-Duet$/.exec(stem);
  if(!a&&pair&&pair[1]!==pair[2]){item.print=stem;return}
- const face=/^(?:Silent-District|0[1-4])-([A-HJ-NP-Z2-9]{4})(?:-with-[A-HJ-NP-Z2-9]{4})?-(?:([1-4])-(?:(?:(Pearl|Heron|Fox|Hare|Moonray|Whale|Quintet|Honey|Echo|Arrow|Bow|Swift|Shark)-)?Ticket|(Invitation))|Star-Chart)$/i.exec(stem);
+ const face=/^(?:Silent-District|0[1-4])-([A-HJ-NP-Z2-9]{4})(?:-with-[A-HJ-NP-Z2-9]{4})?-(?:([1-4])-(?:(?:((?:Story-)?(?:Pearl|Heron|Fox|Hare|Moonray|Whale|Quintet|Honey|Echo|Arrow|Bow|Swift|Shark)|Story)-)?Ticket|(Invitation))|Star-Chart)$/i.exec(stem);
  if(!face)return;
  const code=face[1].toUpperCase();
  if(a&&a.code!==code)return;
  const invite=!!face[4],mark=face[3]?'-'+face[3]:'';
- item.kind=!face[2]?'chart':invite?'invite':'train';
+ item.kind=!face[2]?'chart':invite?'invite':/^-Story(?:-|$)/i.test(mark)?'story':'train';
  const side=face[2]?face[2]+(invite?'-Invitation':mark+'-Ticket'):'Star-Chart';
- item.print='Silent-District-'+code+'-'+side;
+ item.print='Silent-District-'+code+'-'+side+whiteStone(source);
+}
+// Only the zero-padded release on the two white stones belongs to the
+// design. A native copy count has no leading zero. Browser copies can
+// also end in "(2)". Keep the first number when stripping those copies.
+function whiteStone(name){
+ const stone=/-(Swift|Shark)-Ticket-(0\d\d)(?:-\d+| ?\(\d+\))*\.png$/i.exec(name)
+ if(!stone||+stone[2]===0||+stone[2]>(/^Swift$/i.test(stone[1])?73:82))return ''
+ return '-'+stone[2]
 }
 function nameOf(item){
  if(item.kind)return item.kind;

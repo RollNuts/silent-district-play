@@ -111,7 +111,7 @@ footer span:last-child{font:11px Georgia,serif;letter-spacing:.13em}body.drag ma
 <p id="hint" aria-live="polite"></p>
 <details><summary>切符と星図を保存するには</summary>
 <p>始発に着いたら、結果画面の半券か V で切符を開きます。好きな写真で「PNG 保存」、次に「裏の星図」か G でもう一度保存します。</p>
-<p>ファイル名にある4文字の乗車番号で表と裏を照合します。名前を変えずに、同じ乗車番号の Ticket と Star-Chart を選んでください。Invitation は招待状です。</p>
+<p>ファイル名にある4文字の乗車番号で表と裏を照合します。名前を変えずに、同じ乗車番号の Ticket と Star-Chart を選んでください。絵切符は Story のつく Ticket です。Invitation は招待状です。</p>
 <p>星図が東西そろったら、星図帳で P を押して二重奏も保存できます。Duet のファイル名に並ぶ二つの番号のどちらかと同じ切符を選んでください。画像は一度に2枚までドロップできます。</p>
 <p>印刷は「実際のサイズ」または 100% で。大きい切符は 101.6 × 127 mm、小さい切符は 50.8 × 63.5 mm です。外側の細い線に沿って切り取れます。</p>
 </details>
@@ -245,7 +245,15 @@ async function loadPng(url){
 }
 let ticket=null,mode='both',version=0,busy=false,problem=false
 // Match game filenames, native save counters and browser copies.
-const filename=/^(?:Silent-District|0[1-4])-([A-HJ-NP-Z2-9]{4})(?:-with-[A-HJ-NP-Z2-9]{4})?-(?:([1-4])-(?:(Pearl|Heron|Fox|Hare|Moonray|Whale|Quintet|Honey|Echo|Arrow|Bow|Swift|Shark)-)?Ticket|Star-Chart)(?:-[0-9]+| ?\([0-9]+\))*\.png$/i
+const filename=/^(?:Silent-District|0[1-4])-([A-HJ-NP-Z2-9]{4})(?:-with-[A-HJ-NP-Z2-9]{4})?-(?:([1-4])-(?:((?:Story-)?(?:Pearl|Heron|Fox|Hare|Moonray|Whale|Quintet|Honey|Echo|Arrow|Bow|Swift|Shark)|Story)-)?Ticket|Star-Chart)(?:-[0-9]+| ?\([0-9]+\))*\.png$/i
+// Only the zero-padded release on the two white stones belongs to the
+// design. A native copy count has no leading zero. Browser copies can
+// also end in "(2)". Keep the first number when stripping those copies.
+function whiteStone(name){
+ const stone=/-(Swift|Shark)-Ticket-(0\d\d)(?:-\d+| ?\(\d+\))*\.png$/i.exec(name)
+ if(!stone||+stone[2]===0||+stone[2]>(/^Swift$/i.test(stone[1])?73:82))return ''
+ return '-'+stone[2]
+}
 function parse(f){
   const joined=/^Silent-District-([A-HJ-NP-Z2-9]{4})-([A-HJ-NP-Z2-9]{4})-Duet(?:-[0-9]+| ?\([0-9]+\))*\.png$/i.exec(f.name)
   if(joined){
@@ -255,7 +263,7 @@ function parse(f){
   }
   const s=f.name.match(filename)
   if(!s)throw Error(/Invitation/i.test(f.name)?'それは招待状です。Ticket と Star-Chart を選んでください。':'保存したときのファイル名のまま、Ticket と Star-Chart の PNG を選んでください。')
-  return {code:s[1].toUpperCase(),codes:[s[1].toUpperCase()],face:s[2]?'front':'back',design:s[3]||'',file:f}
+  return {code:s[1].toUpperCase(),codes:[s[1].toUpperCase()],face:s[2]?'front':'back',design:(s[3]||'')+whiteStone(f.name),file:f}
 }
 async function fromFile(f){
   if(f.size>10*1024*1024||f.size<40)throw Error('ゲームから保存した PNG をそのまま選んでください。')
