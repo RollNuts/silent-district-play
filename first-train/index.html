@@ -3062,15 +3062,37 @@ const ja = navigator.language.toLowerCase().startsWith('ja');
 const local = (j, e) => ja ? j : e;
 message.textContent = local('街の音を読み込んでいます', 'Loading the district');
 screenCanvas.addEventListener('contextmenu', event => event.preventDefault());
-let failed=false, timer, fieldObserver;
+let failed=false, timer, fieldObserver, resident;
+let graphicsLost=false;
+// An explicit retry can reduce the WebGL drawing buffer for this visit.
+// Capture modes keep their fixed resolution, and no preference is stored.
+const lightFrame=!GODOT_CONFIG.args?.length && new URLSearchParams(location.search).get('lite')==='1';
 retry.textContent = local('再読み込み', 'Reload');
 retry.addEventListener('click', () => {
-    if (failed || (loader.isConnected && !retry.hidden)) location.reload();
+    if (!failed && (!loader.isConnected || retry.hidden)) return;
+    if (graphicsLost && !lightFrame && !GODOT_CONFIG.args?.length) {
+        const next=new URL(location.href);
+        next.searchParams.set('lite','1');
+        location.replace(next.href);
+    } else location.reload();
 });
-screenCanvas.addEventListener('webglcontextlost', () => {
-    fail(local('グラフィックの接続が切れました。再読み込みすると表題に戻ります。',
-        'Graphics context lost. Reload to return to the title.'), true);
-});
+screenCanvas.addEventListener('webglcontextlost', event => {
+    // Godot 4.7 installs a blocking alert on this canvas after startup.
+    // Let our accessible retry button handle the same loss exactly once.
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (graphicsLost) return;
+    graphicsLost=true;
+    if (!failed) {
+        if (!lightFrame && !GODOT_CONFIG.args?.length)
+            retry.textContent=local('軽量版で再読み込み','Retry with lighter graphics');
+        fail(local('グラフィックの接続が切れました。再読み込みすると表題に戻ります。',
+            'Graphics context lost. Reload to return to the title.'), true);
+    }
+    // Stop rendering into a lost context. A failed startup may not have
+    // mounted a runtime yet. The manual retry remains usable either way.
+    try { resident?.requestQuit?.(); } catch { /* early startup */ }
+}, true);
 function fail(err, lost=false) {
     districtCancel();
     // Progress, the title marker and an already scheduled paint can all
@@ -3174,12 +3196,16 @@ function boot() {
     districtPrime();
     const missing = Engine.getMissingFeatures({threads:GODOT_THREADS_ENABLED});
     if (missing.length) { fail(missing.map(remedy).join('\n')); return; }
-    if (matchMedia('(pointer:coarse)').matches) {
+    if (lightFrame) {
+        screenCanvas.width = 768;
+        screenCanvas.height = 432;
+    } else if (matchMedia('(pointer:coarse)').matches) {
         screenCanvas.width = 960;
         screenCanvas.height = 540;
     }
     if (globalThis.DistrictClip) GODOT_CONFIG.args.push('--','--clip');
     const engine = new Engine(GODOT_CONFIG);
+    resident=engine;
     fitDistrict();
     const sink = GODOT_CONFIG.onPrint;
     let ready=false, phase=0;
@@ -3246,6 +3272,7 @@ function boot() {
         }
     };
     openStation(save => {
+        if (failed) return;
         if (!save) options.persistentPaths = [];
         engine.startGame(options).then(() => {
             if (!phase) watchdog();
