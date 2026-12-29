@@ -245,7 +245,7 @@ async function loadPng(url){
 }
 let ticket=null,mode='both',version=0,busy=false,problem=false
 // Match game filenames, native save counters and browser copies.
-const filename=/^(?:Silent-District|0[1-4])-([A-HJ-NP-Z2-9]{4})(?:-with-[A-HJ-NP-Z2-9]{4})?-(?:([1-4])-(?:((?:Story-)?(?:Pearl|Heron|Fox|Hare|Moonray|Whale|Quintet|Honey|Echo|Arrow|Bow|Swift|Shark)|Story)-)?Ticket|Star-Chart)(?:-[0-9]+| ?\([0-9]+\))*\.png$/i
+const filename=/^(?:Silent-District|0[1-4])-([A-HJ-NP-Z2-9]{4})(?:-with-[A-HJ-NP-Z2-9]{4})?-(?:([1-4])-(?:((?:Story-)?(?:Pearl|Heron|Fox|Hare|Moonray|Whale|Quintet|Honey|Echo|Arrow|Bow|Swift|Shark)|Story(?:-Ring|-Blade)?)-)?Ticket|Star-Chart)(?:-[0-9]+| ?\([0-9]+\))*\.png$/i
 // Only the zero-padded release on the two white stones belongs to the
 // design. A native copy count has no leading zero. Browser copies can
 // also end in "(2)". Keep the first number when stripping those copies.

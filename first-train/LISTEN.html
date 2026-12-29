@@ -616,7 +616,7 @@ function labelPrint(item,source){
  // over a conflicting name. Never guess a photo number or side.
  const pair=/^Silent-District-([A-HJ-NP-Z2-9]{4})-([A-HJ-NP-Z2-9]{4})-Duet$/.exec(stem);
  if(!a&&pair&&pair[1]!==pair[2]){item.print=stem;return}
- const face=/^(?:Silent-District|0[1-4])-([A-HJ-NP-Z2-9]{4})(?:-with-[A-HJ-NP-Z2-9]{4})?-(?:([1-4])-(?:(?:((?:Story-)?(?:Pearl|Heron|Fox|Hare|Moonray|Whale|Quintet|Honey|Echo|Arrow|Bow|Swift|Shark)|Story)-)?Ticket|(Invitation))|Star-Chart)$/i.exec(stem);
+ const face=/^(?:Silent-District|0[1-4])-([A-HJ-NP-Z2-9]{4})(?:-with-[A-HJ-NP-Z2-9]{4})?-(?:([1-4])-(?:(?:((?:Story-)?(?:Pearl|Heron|Fox|Hare|Moonray|Whale|Quintet|Honey|Echo|Arrow|Bow|Swift|Shark)|Story(?:-Ring|-Blade)?)-)?Ticket|(Invitation))|Star-Chart)$/i.exec(stem);
  if(!face)return;
  const code=face[1].toUpperCase();
  if(a&&a.code!==code)return;
