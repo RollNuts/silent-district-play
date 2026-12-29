@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; form-action 'none'; base-uri 'none'">
+<title>無音街区　｜　始発の印刷室</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#071425;--cream:#fff2d7;--frost:#a6ebef;--gold:#f3ce90;--silver:#bfd1de;--rule:#cfa97562;--min:'Yu Mincho','Hiragino Mincho ProN','Noto Serif CJK JP',serif}
+body{margin:0;color:var(--cream);font:15px/1.75 -apple-system,'Hiragino Sans','Yu Gothic Medium','Noto Sans CJK JP',sans-serif;background:radial-gradient(ellipse at 29% 48%,#15415d66,transparent 53%),linear-gradient(156deg,#071727,#091a32 55%,#040f21);min-height:100vh}
+main{width:min(1180px,100%);margin:auto;padding:clamp(15px,4vh,44px) max(5%,env(safe-area-inset-right)) 25px max(5%,env(safe-area-inset-left))}
+p,h1,h2,figure{margin:0}button,a{appearance:none;font:inherit;cursor:pointer;color:inherit;background:none;border:0;border-radius:0;text-decoration:none;padding:0;touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--frost);outline-offset:4px}
+header,.lead,.status,footer,.modes,.controls,#side,.slot,#pdf{display:flex;align-items:center}
+header{gap:18px;border-bottom:1px solid var(--rule);padding-bottom:19px}
+header svg{width:41px;flex:none}header h1{font:clamp(1.45rem,2.6vw,2rem)/1.3 var(--min);letter-spacing:.18em}
+header span{letter-spacing:.2em;color:var(--gold);font:16px var(--min);padding-left:18px;border-left:1px solid var(--rule)}
+header small{margin-left:auto;font:12px Georgia,serif;letter-spacing:.18em;color:var(--silver)}
+section{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(25px,6vw,90px);padding:clamp(27px,5vh,61px) 0 34px;align-items:center}
+figure{min-width:0;display:flex;flex-direction:column;align-items:center;gap:18px}
+.display{width:100%;min-height:0;display:grid;place-items:center;perspective:1200px;position:relative}
+.orbit{width:110%;height:110%;position:absolute;z-index:-1;pointer-events:none;color:#bfedff;opacity:.42}
+#plate{display:block;position:relative;aspect-ratio:4/5;width:min(365px,85%,max(288px,52vh));transform-style:preserve-3d;box-shadow:3px 21px 28px #0009;transition:transform .6s cubic-bezier(.32,.03,.25,1)}
+#plate[aria-pressed=true]{transform:rotateY(180deg)}.face{display:block;position:absolute;inset:0;backface-visibility:hidden;transform:translateZ(.3px);background:#09162c;outline:1px solid #e4bd7766;outline-offset:-1px}
+.face.b{transform:rotateY(180deg) translateZ(.3px)}
+.face img{width:100%;height:100%;position:absolute;inset:0;z-index:2;background:#07172e}
+.empty{display:flex;flex-direction:column;gap:12px;color:var(--silver);justify-content:center;align-items:center;position:absolute;inset:4%;border:1px dashed var(--rule);font:15px var(--min)}
+.empty{background:radial-gradient(ellipse at 50% 45%,#183c53,#06162a);color:#bddce5;letter-spacing:.08em}.empty span{font:clamp(16px,2.25vw,25px) var(--min);color:var(--gold);letter-spacing:.28em}
+#side{gap:14px;justify-content:center;color:var(--gold);letter-spacing:.13em;padding:6px 14px;font-size:14px;min-height:44px}
+#side:hover{color:var(--frost)}
+#side svg,#pdf svg{width:22px;height:22px}
+article{min-width:0}
+.lead{gap:13px;color:var(--gold);font:12px Georgia,serif;letter-spacing:.18em}.lead::before{content:'';width:32px;height:1px;background:var(--gold)}
+h2{font:clamp(25px,2.6vw,36px)/1.55 var(--min);letter-spacing:.09em;margin:10px 0 12px}
+.intro{color:var(--silver);font-size:14px;line-height:1.92}
+.controls{gap:12px;margin:20px 0 10px}.slot{display:grid;grid-template-columns:auto 1fr;flex:1;min-width:0;text-align:left;padding:11px 15px;border:1px solid var(--rule);background:linear-gradient(170deg,#112e47,#08192d);gap:1px 10px;transition:.15s}
+.slot:hover,.slot.over{border-color:var(--frost);background:#12334c}.slot span{font-size:13px;color:var(--silver)}
+.slot i{font:24px var(--min);color:var(--gold);grid-row:span 2;align-self:center}
+.slot b{color:var(--frost);font-size:14px;font-weight:500;letter-spacing:.06em}
+.slot[aria-pressed=false] b{color:var(--cream)}.status{gap:10px;min-height:30px;color:var(--silver);font-size:13px}
+#code{font:21px Georgia,serif;letter-spacing:.14em;color:var(--gold)}#kind{color:var(--frost)}
+#reset{margin-left:auto;min-height:44px;color:var(--silver)}#reset:hover{color:var(--gold)}#reset:disabled{opacity:.48;cursor:default}
+hr{height:1px;border:none;background:var(--rule);margin:15px auto 11px}
+.modes{gap:10px}.modes span{font:18px var(--min);margin-right:auto;letter-spacing:.08em}.modes button{font-size:14px;color:var(--silver);padding:7px 12px;border-bottom:1px solid transparent;min-height:44px}
+.modes button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:linear-gradient(#0000,#d7b7790d)}
+.modes button:hover{color:var(--cream)}
+#instructions,#hint{font-size:13px;color:var(--silver);line-height:1.8}#instructions{min-height:48px;margin:13px 0}#hint{margin:10px 0 0;color:var(--frost);text-align:center}
+#hint.bad{color:#ffbdad;text-align:left}#hint:empty{display:none}
+#pdf{color:#102338;background:linear-gradient(90deg,#efd196,#fff0d0 46%,#f8dfa9);height:55px;justify-content:center;gap:12px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);font:17px var(--min);letter-spacing:.11em;cursor:pointer}
+#pdf:hover{background:var(--cream)}#pdf:focus-visible{box-shadow:inset 0 0 0 4px #49a3aa}
+#pdf[aria-disabled=true]{background:#20344c;cursor:default;color:#c1d6de}
+details{margin-top:15px;color:var(--silver);font-size:13px}summary{cursor:pointer;color:var(--gold);padding:7px 0}details p{padding:6px 0}
+footer{border-top:1px solid var(--rule);padding-top:17px;gap:12px;justify-content:space-between;color:var(--silver);font-size:12px;letter-spacing:.03em}
+footer span:last-child{font:11px Georgia,serif;letter-spacing:.13em}body.drag main{outline:2px dashed var(--gold);outline-offset:-8px}
+@media(max-width:975px){main{padding-left:4%;padding-right:4%}section{grid-template-columns:.92fr 1.18fr;gap:4%}.slot{padding:9px 10px;gap:2px 8px}.controls{gap:9px}}
+@media(max-width:745px){header small,footer span:last-child{display:none}.modes{gap:4px}.modes button{padding:7px 10px}.slot i{font-size:21px}.slot{gap:3px 8px;padding:9px}.status{gap:6px}.lead{font-size:11px}section{grid-template-columns:1fr 1.45fr}#side{font-size:13px;padding:4px}}
+@media(max-width:640px) and (orientation:portrait),(max-width:556px){main{padding-left:max(5%,env(safe-area-inset-left));padding-right:max(5%,env(safe-area-inset-right))}header{gap:11px;padding-bottom:13px}header svg{width:31px}header span{font-size:13px;letter-spacing:.12em;padding-left:11px}section{display:block;padding-top:24px}figure{gap:10px;margin-bottom:18px}.orbit{width:91%}#plate{width:min(65vw,36svh,306px)}.lead{display:none}h2{font-size:25px;margin-bottom:7px}.controls{margin-top:15px}#code{font-size:19px}.slot b{font-size:13px}.slot span{font-size:12px}footer{padding-bottom:env(safe-area-inset-bottom)}}
+@media(max-height:540px) and (orientation:landscape){main{padding-top:13px}header{padding-bottom:10px}header svg{width:29px}header h1{font-size:21px}header span{font-size:14px}section{padding-top:20px;align-items:start;grid-template-columns:4fr 6fr}figure{position:sticky;top:14px;gap:9px}.lead{display:none}h2{font-size:23px;margin:0 0 8px}#plate{width:min(81%,52svh)}.intro{font-size:13px}.controls{margin:12px 0 6px}.modes span{font-size:16px}.slot{gap:2px 6px;padding:8px}.slot i{font-size:18px}.slot b,.slot span{font-size:12px}.slot span{display:none}.modes button{padding-inline:8px}#pdf{height:46px}#instructions{margin:6px 0 8px;font-size:12px;min-height:0}hr{margin:7px 0 4px}#hint{font-size:12px}.status{font-size:12px}#code{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 48 54" fill="none" stroke="#f3ce90" aria-hidden="true"><path d="M24 2l19 13v24L24 52 5 39V15Z"/><circle cx="24" cy="27" r="15"/><path d="M9 27h30M24 9v36m-9-27 18 18m0-18L15 36" stroke-opacity=".55"/><path d="M24 13l4 10 7 4-7 4-4 10-4-10-7-4 7-4z" fill="#9be2de"/><path d="M24 19l2 8-2 8-2-8z" fill="#08172d" stroke="none"/></svg>
+<h1>無音街区</h1><span>始発の印刷室</span><small>FIRST LIGHT　/　PRINT ROOM</small>
+</header>
+<section>
+<figure>
+<div class="display">
+<svg class="orbit" aria-hidden="true" viewBox="0 0 520 520" fill="none" stroke="currentColor"><circle cx="260" cy="260" r="245" stroke-width=".7"/><circle cx="260" cy="260" r="239" stroke-width=".7" stroke-dasharray="1 13"/><path d="M2 260h516M260 2v516" opacity=".5"/><g fill="#ffde99" stroke="none"><path id="north" d="M260 1l3 11 6 3-6 3-3 11-3-11-6-3 6-3z"/><use href="#north" transform="rotate(90,260,260)"/><use href="#north" transform="rotate(180,260,260)"/><use href="#north" transform="rotate(270,260,260)"/></g></svg>
+<button id="plate" type="button" aria-label="切符をめくる" aria-pressed="false">
+<span class="face"><span class="empty"><span>無 音 街 区</span>
+<svg viewBox="0 0 280 112" width="91%" fill="none" stroke="currentColor" aria-hidden="true">
+ <path d="M1 38H73L83 23h17l8 15h65l8-15h18l8 15h71M1 45h278M2 80h276M2 88h276" opacity=".75"/>
+ <g stroke="#e8c787">
+  <circle cx="140" cy="51" r="42"/><circle cx="140" cy="51" r="37" stroke-dasharray="1 5"/>
+  <path d="M117 45a23 23 0 1 1 46 0V80h-46ZM140 29v16l12-7M91 78V25M82 20h18l-9-16Zm108 58V25m-9-5h18l-9-16Z"/>
+ </g>
+ <path d="M18 45v35m27-35v35m27-35v35m136-35v35m27-35v35m27-35v35M0 111q23-38 46 0 23-38 46 0 23-38 46 0 23-38 46 0 23-38 46 0 23-38 46 0"/>
+ <path d="M33 20l1 4 5 2-5 1-1 5-2-5-4-1 4-2Zm207-9 2 7 6 2-6 2-2 7-2-7-6-2 6-2Z" fill="#f6deab" stroke="none"/>
+</svg>表　／　写真入りの切符</span><img id="photo" alt="始発乗車券の表面" hidden></span>
+<span class="face b"><span class="empty"><span>始 発 の 星 図</span>
+<svg viewBox="0 0 280 124" width="91%" fill="none" stroke="currentColor" aria-hidden="true">
+ <circle cx="140" cy="62" r="46"/><circle cx="140" cy="62" r="55" stroke-dasharray="2 6"/>
+ <path d="M139 30a31 31 0 1 0 31 35q-33 0-31-35Z" fill="#ffdf9d" stroke="none"/>
+ <path d="M0 62h93m94 0h93M57 52l10 10-10 10-10-10ZM223 52l10 10-10 10-10-10Z" stroke="#e8c787"/>
+</svg>裏　／　鯨の星図</span><img id="whale" alt="始発乗車券の裏面" hidden></span>
+</button></div>
+<button type="button" id="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 8V3h12v5M6 16v5h12v-5M8 7C5 7 1 9 1 12s5 4 11 4 11-1 11-4c0-1-1-3-4-4M16 5l-1 4 4 1"/></svg><span>裏の星図を見る</span></button>
+</figure>
+<article>
+<div class="lead">TICKET PRESS</div>
+<h2>あの朝を、手のひらに。</h2>
+<p class="intro">ゲームで保存した切符と星図を選んでください。<br>二枚をまとめてドロップできます。「鯨の二重奏」は裏面に。</p>
+<div class="controls">
+<button class="slot" type="button" id="front" aria-pressed="false"><i>表</i><span>写真入りの切符</span><b>PNG を選ぶ</b></button>
+<button class="slot" type="button" id="back" aria-pressed="false"><i>裏</i><span>鯨の星図</span><b>PNG を選ぶ</b></button>
+<input type="file" hidden multiple accept=".png,image/png" id="pick">
+</div>
+<div class="status"><span id="kind">乗車番号</span><strong id="code">—</strong>
+<button type="button" id="reset" disabled>選択をクリア</button></div>
+<hr>
+<div class="modes" role="group" aria-label="印刷方法"><span>A4 縦</span>
+<button type="button" id="both" aria-pressed="true">両面印刷</button>
+<button type="button" id="glue" aria-pressed="false">片面で貼る</button></div>
+<p id="instructions"></p>
+<a id="pdf" aria-disabled="true" download="" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 2v14M6 10l6 6 6-6M3 16v5h18v-5"/></svg><span>表と裏を選んでください</span></a>
+<p id="hint" aria-live="polite"></p>
+<details><summary>切符と星図を保存するには</summary>
+<p>始発に着いたら、結果画面の半券か V で切符を開きます。好きな写真で「PNG 保存」、次に「裏の星図」か G でもう一度保存します。</p>
+<p>ファイル名にある4文字の乗車番号で表と裏を照合します。名前を変えずに、同じ乗車番号の Ticket と Star-Chart を選んでください。Invitation は招待状です。</p>
+<p>星図が東西そろったら、星図帳で P を押して二重奏も保存できます。Duet のファイル名に並ぶ二つの番号のどちらかと同じ切符を選んでください。画像は一度に2枚までドロップできます。</p>
+<p>印刷は「実際のサイズ」または 100% で。大きい切符は 101.6 × 127 mm、小さい切符は 50.8 × 63.5 mm です。外側の細い線に沿って切り取れます。</p>
+</details>
+</article>
+</section>
+<footer><span>画像はこの画面の中だけで扱います。通信は不要です。</span><span>1200 × 1500　 /　 300 + 600 DPI</span></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const enc=new TextEncoder(),text=s=>enc.encode(s),num=n=>String(+n.toFixed(4))
+// One A4 sheet or two pages mirrored for the long edge. Both sizes
+// share a pair of original RGB streams without resampling or a server.
+function buildPDF(pair,mode){
+  const out=[text('%PDF-1.7\n%'),new Uint8Array([208,212,213,216,10])],off=[0]
+  let total=out[0].length+5
+  const add=b=>{if(typeof b==='string')b=text(b);out.push(b);total+=b.length}
+  const obj=(i,head,bytes)=>{
+    off[i]=total;add(i+' 0 obj\n')
+    if(bytes){add('<< '+head+' /Length '+bytes.length+' >>\nstream\n');add(bytes);add('\nendstream')}
+    else add(head)
+    add('\nendobj\n')
+  }
+  const glue=mode==='glue',count=glue?1:2,code=pair.code
+  obj(1,'<< /Type /Catalog /Pages 2 0 R /PageLayout /SinglePage /ViewerPreferences << /PrintScaling /None /Duplex '+(glue?'/Simplex':'/DuplexFlipLongEdge')+' >> >>')
+  obj(2,'<< /Type /Pages /Kids ['+(glue?'7 0 R':'7 0 R 9 0 R')+'] /Count '+count+' >>')
+  obj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>')
+  obj(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>')
+  for(const [i,objname] of [[5,'front'],[6,'back']]){
+    const d=pair[objname]
+    obj(i,'/Type /XObject /Subtype /Image /ColorSpace /DeviceRGB /Width 1200 /Height 1500 /BitsPerComponent 8 /Interpolate false '+(d.zip?'/Filter /FlateDecode':''),d.pixels)
+  }
+  const mm=v=>num(72*v/25.4),top=v=>mm(297-v)
+  for(let k=0;k<count;k++){
+    const id=7+k*2
+    let stream=''
+    const ink='.045 .127 .213',brass='.53 .34 .145',mist='.245 .326 .398'
+    function font(s,x,y,pt=10,col=ink,roman=false,tracking=0){
+      stream+=col+' rg BT /'+(roman?'Serif':'Sans')+' '+pt+' Tf '+tracking+' Tc '+mm(x)+' '+top(y)+' Td ('+s+') Tj ET\n'
+    }
+    function line(x1,y1,x2,y2,col=mist,w=.4){
+      stream+=col+' RG '+w+' w '+mm(x1)+' '+top(y1)+' m '+mm(x2)+' '+top(y2)+' l S\n'
+    }
+    function jewel(x,y,r){
+      stream+=brass+' rg '+mm(x)+' '+top(y-r)+' m '+mm(x+.68*r)+' '+top(y)+' l '+mm(x)+' '+top(y+r)+' l '+mm(x-.68*r)+' '+top(y)+' l h f\n'
+    }
+    function ruler(x,y){
+      line(x,y,x+50,y)
+      for(let k=0;k<=10;k++)line(x+k*5,y,x+k*5,y+(k%5===0?2.3:1))
+      font('50 mm   /   100%',x+12,y+5.7,8,mist,false,.45)
+    }
+    function place(name,x,y,w){
+      const h=w*1.25
+      stream+='q '+mm(w)+' 0 0 '+mm(h)+' '+mm(x)+' '+top(y+h)+' cm /'+name+' Do Q\n'
+      for(const xx of [-1,1])for(const yy of [-1,1]){
+        const a=x+(xx<0?0:w),b=y+(yy<0?0:h)
+        line(a+xx*1.1,b,a+xx*4.5,b)
+        line(a,b+yy*1.1,a,b+yy*4.5)
+      }
+    }
+    if(glue){
+      for(let i=0;i<2;i++){
+        const y=16+138*i,s=i?'Back':'Front'
+        place(s,19,y,101.6)
+        place(s,140.2,y+31.75,50.8)
+        font('SILENT DISTRICT',140.2,y+6,10,ink,true,1.18)
+        line(140.2,y+10,191,y+10,brass)
+        font(code,140.2,y+19,15,brass,true,1.1)
+        font(i?'REVERSE':'FRONT',168.4,y+18.6,8,ink,false,.55)
+      }
+      font('CUT  /  PAIR  /  PASTE',140.2,121,8,brass,false,1.02)
+      font('101.6 x 127 mm    +    50.8 x 63.5 mm',140.2,127,7.6,ink)
+      font('A4   /   ACTUAL SIZE',140.2,133,8,mist,false,.57)
+      ruler(140.6,265)
+    }else{
+      const name=k?'Back':'Front'
+      font('SILENT DISTRICT',16,20,17,ink,true,1.85)
+      font('FIRST LIGHT',106,19.5,9,brass,false,1.2)
+      font(k?'REVERSE   /   02':'FRONT       /   01',162,19.5,9,mist,false,.55)
+      line(16,26.3,103.1,26.3,brass)
+      jewel(105,26.3,1.12)
+      line(106.9,26.3,194,26.3,brass)
+      place(name,54.2,43,101.6)
+      place(name,79.6,192,50.8)
+      font('TICKET NO.',16,56,8.2,brass,false,.8)
+      font(code,16,65,17,ink,true,1.13)
+      font('01',16,95,15,ink,true,.62)
+      line(16,99,43,99,brass)
+      font('FIRST LIGHT',16,106,7.5,mist,false,.69)
+      font('101.6 x 127 mm',16,112,8,mist)
+      font('300 dpi',16,118,8,mist)
+      font('02',16,209,15,ink,true,.62)
+      line(16,213,43,213,brass)
+      font('POCKET',16,220,7.5,mist,false,.69)
+      font('50.8 x 63.5 mm',16,226,8,mist)
+      font('600 dpi',16,232,8,mist)
+      line(16,268,194,268,brass)
+      font('A4     /     100%     /     LONG EDGE',16,279.8,8.3,ink,false,1.04)
+      ruler(144,276)
+    }
+    obj(id,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+mm(210)+' '+mm(297)+'] /Resources << /XObject << /Front 5 0 R /Back 6 0 R >> /Font << /Serif 3 0 R /Sans 4 0 R >> >> /Contents '+(id+1)+' 0 R >>')
+    obj(id+1,'',text(stream))
+  }
+  const start=total
+  add('xref\n0 '+off.length+'\n0000000000 65535 f \n')
+  for(let i=1;i<off.length;i++)add(String(off[i]).padStart(10,'0')+' 00000 n \n')
+  add('trailer\n<< /Size '+off.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n')
+  return new Blob(out,{type:'application/pdf'})
+}
+async function loadPng(url){
+  const img=new Image()
+  img.src=url
+  await img.decode()
+  if(img.naturalWidth!==1200||img.naturalHeight!==1500)throw Error('ゲームから保存した 1200 × 1500 の PNG を選んでください。')
+  const c=document.createElement('canvas')
+  c.width=1200;c.height=1500
+  const ctx=c.getContext('2d',{willReadFrequently:true})
+  ctx.drawImage(img,0,0)
+  const raw=ctx.getImageData(0,0,c.width,c.height).data
+  const rgb=new Uint8Array(c.width*c.height*3)
+  for(let i=0,n=0;i<raw.length;i+=4){
+    if(raw[i+3]!==255)throw Error('透明な部分があります。元の切符と星図を選んでください。')
+    rgb[n++]=raw[i];rgb[n++]=raw[i+1];rgb[n++]=raw[i+2]
+  }
+  c.width=c.height=1
+  if(window.CompressionStream)try{
+    const data=new Blob([rgb]).stream().pipeThrough(new CompressionStream('deflate'))
+    return {url,pixels:new Uint8Array(await new Response(data).arrayBuffer()),zip:true}
+  }catch(e){/* Older engines can print the original RGB stream. */}
+  return {url,pixels:rgb,zip:false}
+}
+let ticket=null,mode='both',version=0,busy=false,problem=false
+// Match game filenames, native save counters and browser copies.
+const filename=/^(?:Silent-District|0[1-4])-([A-HJ-NP-Z2-9]{4})(?:-with-[A-HJ-NP-Z2-9]{4})?-(?:([1-4])-(?:(Pearl|Heron|Fox|Hare|Moonray|Whale|Quintet|Honey|Echo|Arrow|Bow|Swift|Shark)-)?Ticket|Star-Chart)(?:-[0-9]+| ?\([0-9]+\))*\.png$/i
+function parse(f){
+  const joined=/^Silent-District-([A-HJ-NP-Z2-9]{4})-([A-HJ-NP-Z2-9]{4})-Duet(?:-[0-9]+| ?\([0-9]+\))*\.png$/i.exec(f.name)
+  if(joined){
+    const codes=joined.slice(1).map(v=>v.toUpperCase())
+    if(codes[0]===codes[1])throw Error('東と西の切符から作った二重奏を選んでください。')
+    return {code:codes[0],codes,face:'back',file:f}
+  }
+  const s=f.name.match(filename)
+  if(!s)throw Error(/Invitation/i.test(f.name)?'それは招待状です。Ticket と Star-Chart を選んでください。':'保存したときのファイル名のまま、Ticket と Star-Chart の PNG を選んでください。')
+  return {code:s[1].toUpperCase(),codes:[s[1].toUpperCase()],face:s[2]?'front':'back',design:s[3]||'',file:f}
+}
+async function fromFile(f){
+  if(f.size>10*1024*1024||f.size<40)throw Error('ゲームから保存した PNG をそのまま選んでください。')
+  const buf=await f.slice(0,33).arrayBuffer()
+  const d=new DataView(buf)
+  if(d.getUint32(0)!==0x89504e47||d.getUint32(4)!==0x0d0a1a0a||d.getUint32(8)!==13||d.getUint32(12)!==0x49484452||d.getUint32(16)!==1200||d.getUint32(20)!==1500||d.getUint8(24)!==8||![2,6].includes(d.getUint8(25)))throw Error('ゲームで保存した 1200 × 1500 の PNG を選んでください。')
+  const url=URL.createObjectURL(f)
+  try{return await loadPng(url)}catch(e){URL.revokeObjectURL(url);throw e}
+}
+function turn(back){
+  $('plate').setAttribute('aria-pressed',String(back))
+  $('side').querySelector('span').textContent=back?'表の写真を見る':'裏の星図を見る'
+}
+function hint(msg,error=false){$('hint').className=error?'bad':'';$('hint').textContent=msg}
+function closePDF(msg){
+  const a=$('pdf')
+  if(a.hasAttribute('href'))URL.revokeObjectURL(a.href)
+  a.removeAttribute('href');a.setAttribute('aria-disabled','true')
+  a.querySelector('span').textContent=msg
+}
+function make(){
+  const glue=mode==='glue'
+  for(const key of ['glue','both'])$(key).setAttribute('aria-pressed',String(mode===key))
+  $('instructions').textContent=glue?'A4 1枚に表と裏を並べます。倍率100%で印刷して、同じ大きさの2枚を背中合わせに貼ります。':'A4 の表と裏に、大きな切符と財布用の小さな切符を1枚ずつ。長辺とじ・倍率100%で印刷します。'
+  if(busy||problem||!ticket)return
+  closePDF('もう片面を選んでください')
+  if(!ticket.front||!ticket.back){
+    if(ticket.back?.codes?.length===2)hint(ticket.back.codes.join(' と ')+' のどちらかの切符を選んでください。')
+    else hint(ticket.front?'同じ番号の裏の星図を選んでください。':'同じ番号の表の切符を選んでください。')
+    return
+  }
+  const a=$('pdf'),data=buildPDF(ticket,mode)
+  a.href=URL.createObjectURL(data)
+  const paired=ticket.back?.codes?.length===2
+  const mark=ticket.front.design
+  a.download='Silent-District-'+ticket.code+(mark?'-'+mark:'')+(paired?'-Duet':'')+'-'+(glue?'Single':'Duplex')+'.pdf'
+  a.setAttribute('aria-disabled','false')
+  a.querySelector('span').textContent='PDF を保存'
+  hint(paired?'二重奏の乗車番号と一致しました。':'表と裏のファイル名の乗車番号が一致しました。')
+}
+function release(old,fresh){
+  for(const key of ['front','back']){
+    const u=old?.[key]?.url
+    if(u?.startsWith('blob:')&&fresh?.[key]?.url!==u)URL.revokeObjectURL(u)
+  }
+}
+function display(pair,side){
+  release(ticket,pair)
+  ticket=pair
+  for(const [key,id] of [['front','photo'],['back','whale']]){
+    if(pair[key]){$(id).src=pair[key].url;$(id).hidden=false}
+    else{$(id).removeAttribute('src');$(id).hidden=true}
+    const ok=pair[key]
+    $(key).setAttribute('aria-pressed',String(!!ok))
+    $(key).querySelector('b').textContent=ok?'選び直す':'PNG を選ぶ'
+  }
+  $('reset').disabled=!pair.front&&!pair.back
+  $('code').textContent=pair.code
+  turn(side==='back')
+  busy=problem=false
+  make()
+}
+function start(){
+  busy=true;problem=false
+  $('reset').disabled=false
+  closePDF('用紙を準備中')
+  hint('')
+  return ++version
+}
+function error(e,n){
+  if(n!==version)return
+  busy=false;problem=true
+  $('reset').disabled=false
+  closePDF('画像を確認してください')
+  hint(e instanceof DOMException?'画像を開けません。もう一度、元の PNG を選んでください。':e.message,true)
+}
+async function select(files){
+  if(!files.length)return
+  const n=start(),fresh={}
+  try{
+    if(files.length>2)throw Error('写真入りの切符と裏の星図を、1枚ずつ選んでください。')
+    const parsed=files.map(parse)
+    if(parsed.length===2 && parsed[0].face===parsed[1].face)throw Error('同じ面が2枚あります。切符と星図を1枚ずつ選んでください。')
+    const prev=ticket
+    const first=parsed.find(v=>v.face==='front'),last=parsed.find(v=>v.face==='back')
+    const front=first||prev?.front,back=last||prev?.back
+    let code=first?.code||last.code,keep=false
+    if(front&&back){
+      if(back.codes.includes(front.code)){code=front.code;keep=true}
+      else if(parsed.length===2 || !prev?.[parsed[0].face]){
+        throw Error('乗車番号が違います。'+front.code+' の切符には、同じ番号の星図を合わせてください。')
+      }
+    }
+    for(const it of parsed){
+      fresh[it.face]=Object.assign(await fromFile(it.file),{code:it.code,codes:it.codes,design:it.design})
+      if(version!==n){release(fresh);return}
+    }
+    const pair=Object.assign({},keep?prev:{},{code},fresh)
+    display(pair,parsed.length===1?parsed[0].face:'front')
+  }catch(e){release(fresh);error(e,n)}
+}
+for(const key of ['front','back'])$(key).onclick=()=>$('pick').click()
+$('pick').onchange=e=>{const files=Array.from(e.target.files);e.target.value='';select(files)}
+$('reset').onclick=()=>{
+  ++version
+  display({code:'—'},'front')
+  ticket=null
+  closePDF('表と裏を選んでください')
+  hint('')
+}
+for(const key of ['glue','both'])$(key).onclick=()=>{mode=key;make()}
+$('side').onclick=$('plate').onclick=()=>turn($('plate').getAttribute('aria-pressed')!=='true')
+for(const ev of ['dragover','dragenter'])document.addEventListener(ev,e=>{e.preventDefault();document.body.classList.add('drag')})
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag')})
+document.addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drag');select(Array.from(e.dataTransfer.files))})
+make()
+</script>
+</body>
+</html>
