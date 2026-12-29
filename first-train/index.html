@@ -1739,7 +1739,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
  <p id="one-trip-note"></p>
 </div>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.71.112</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.71.113</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-board">
@@ -2613,7 +2613,40 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
             send(key,0,aborted?1:0);
         }
     }
+    // On a touch laptop the pad remains visible when a mouse takes aim.
+    // Real touches keep their native identifiers. Only one physical left
+    // button may borrow the finger path, never a compatibility click.
+    const glass=document.getElementById('canvas');
+    let contact=null;
+    function position(e) {
+        const r=glass.getBoundingClientRect();
+        if (!(r.width>0 && r.height>0 && Number.isFinite(e.clientX) && Number.isFinite(e.clientY))) return;
+        return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];
+    }
+    function startGlass(e) {
+        if (panel.hidden || held.size || contact!==null || e.pointerType!=='mouse' ||
+            e.button!==0 || !e.isPrimary || e.sourceCapabilities?.firesTouchEvents) return;
+        const p=position(e);
+        if (!p || p.some(n=>n<0 || n>1)) return;
+        e.preventDefault();
+        contact=e.pointerId;
+        try {glass.setPointerCapture(contact);} catch { /* window still handles release */ }
+        send('glass_down',...p);
+    }
+    function clearGlass() {
+        const id=contact;
+        contact=null;
+        if (id!==null && glass.hasPointerCapture?.(id)) glass.releasePointerCapture(id);
+    }
+    function finishGlass(e) {
+        if (contact===null || (e && contact!==e.pointerId)) return;
+        clearGlass();
+        const p=e?.type==='pointerup' && position(e);
+        if (p) send('glass_up',...p);
+        else send('glass_cancel',0,0);
+    }
     function stop() {
+        finishGlass();
         if (!held.size) return;
         for (const [el,key] of controls) release(el,key,true);
         send('cancel',0,0);
@@ -2655,6 +2688,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
         });
     }
     function end(e) {
+        finishGlass(e);
         if (e.type==='pointerup' && held.get('evade')===e.pointerId) turn(e);
         for (const [el,key] of controls) {
             if(held.get(key)===e.pointerId) release(el,key,e.type!=='pointerup');
@@ -2676,7 +2710,14 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
             if (!mobile || !window.PointerEvent || !walk.setPointerCapture) return false;
             if (!send) {
                 controls.forEach(([el,key])=>listen(el,key));
+                glass.addEventListener('pointerdown',startGlass);
+                glass.addEventListener('lostpointercapture',finishGlass);
                 window.addEventListener('pointermove',e=>{
+                    if (contact!==null && contact===e.pointerId) {
+                        const p=position(e);
+                        if (p) send('glass_move',...p);
+                        return;
+                    }
                     if(held.get('move')===e.pointerId) direct(e);
                     else if(held.get('evade')===e.pointerId) turn(e);
                     else if(slide && held.get(slide.key)===e.pointerId) glide(e);
@@ -2760,6 +2801,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
             if(pounce) walk.style.setProperty('--fox-angle',(fox*45)+'deg');
             if(!active) {
                 // The engine cleared the held keys when it left the play phase.
+                clearGlass();
                 restSlide(false);
                 slide=null;
                 origin=null;
@@ -3119,14 +3161,14 @@ function districtPreview(button, clip, getBus, label) {
             status.setAttribute('role','status');
             panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.71.112',preview);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.71.113',preview);
         }
     };
 })();
 </script>
-<script src="engine-e2416630325f86f0.js"></script>
+<script src="engine-6c65a7e7ff276031.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":33712296,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":33713208,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -3254,7 +3296,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-4204208cbf0ba9cb.bin", "pck-eda225bbfecdac20.bin", "pck-8b07d7dfce2c41f3.bin", "pck-150cc670f0a0576c.bin"]) {
+    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-0fa6b4345f1b6748.bin", "pck-eda225bbfecdac20.bin", "pck-8b07d7dfce2c41f3.bin", "pck-0c393e5913047fff.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
