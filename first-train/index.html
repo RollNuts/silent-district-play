@@ -698,7 +698,6 @@ body:has(#boarding:not([hidden])) #canvas{height:var(--field-h);transform:transl
 #boarding[data-platform] #board-choices button[data-command="start"]::after{
   content:"";width:15%;height:1px;background:linear-gradient(90deg,transparent,#98642d)}
 #boarding[data-platform] #board-choices button[data-command="start"]::after{transform:scaleX(-1)}
-#boarding[data-platform] #board-choices button[data-command="station"]:nth-child(5){grid-column:span 8}
 #boarding[data-platform] #board-choices button:focus-visible{outline:3px double #88f4ff;outline-offset:1px}
 
 /* Leave an entire key for the long title of the paired photo. Keep the
@@ -718,6 +717,17 @@ body:has(#boarding:not([hidden])) #canvas{height:var(--field-h);transform:transl
    the portrait board even when the chimes are playing. */
 #boarding[data-chimes="10"] #board-choices{grid-template-columns:repeat(5,minmax(0,1fr));width:min(96%,520px);gap:clamp(4px,1.4cqw,8px)}
 #boarding[data-chimes="10"] #board-choices button:nth-child(n){grid-column:span 1;padding-inline:0;font-size:clamp(11px,3.7cqw,17px);white-space:nowrap}
+/* A picture ticket is a preview, alongside the ordinary save. Keep it
+   on the far right, clear of Save on both sheets, even at 285 px. */
+#boarding[data-chimes="11"] #board-choices{
+  grid-template-columns:repeat(30,minmax(0,1fr));width:min(98%,565px);
+  row-gap:clamp(4px,1.4cqw,8px);column-gap:clamp(2px,calc(7cqw - 17px),8px)}
+#boarding[data-chimes="11"] #board-choices button:nth-child(n){
+  grid-column:span 6;padding-inline:0;font-size:clamp(11px,3.7cqw,17px);white-space:nowrap}
+#boarding[data-chimes="11"] #board-choices button:nth-child(n+6){
+  grid-column:span 5;font-size:clamp(11px,3.35cqw,16px)}
+#boarding[data-chimes="11"] #board-choices button[data-command="souvenir"]{
+  border-color:#90c7e6;color:#def5ff;background:linear-gradient(121deg,#214763,#123049 64%,#224561)}
 #boarding[data-post] #board-title{font-size:clamp(15px,5.2cqw,28px);letter-spacing:0}
 #boarding[data-post] #board-tip{color:#fff2d5}
 @container floor (height < 267px){
@@ -1097,7 +1107,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
       </svg>
     </button>
     <div id="board-punch" hidden></div>
-    <div id="board-choices"><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button></div>
+    <div id="board-choices"><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button></div>
     <p id="board-landscape"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" aria-hidden="true">
       <rect x="5" y="5" width="22" height="14" rx="2"/><path d="M8 10v4M1 12Q1 2 11 2L8 0m23 12q0 10-10 10l3 2"/>
     </svg><span></span></p>
@@ -1729,7 +1739,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
  <p id="one-trip-note"></p>
 </div>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.71.104</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.71.105</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-board">
@@ -1758,7 +1768,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
         notes:['return','inspect','next'],photo:['return','print','mount'],clean:['return','reveal']};
     const words={
         challenge:['決闘','Duel'],duel:['決闘','Duel'],drill:['稽古','Drill'],time:['本編へ','Main'],
-        station:['駅の窓口','Station'],start:['出撃','Begin'],explore:['探索','Explore'],notes:['手帳','Notes'],resume:['再開','Resume'],postcard:['絵はがき','Camera'],
+        station:['駅の窓口','Station'],practice:['稽古','Drill'],start:['出撃','Begin'],explore:['探索','Explore'],notes:['手帳','Notes'],resume:['再開','Resume'],postcard:['絵はがき','Camera'],
         menu:['表題','Title'],retry:['再挑戦','Retry'],listen:['始発を聴く','Play tune'],return:['戻る','Back'],inspect:['試す','Try it'],
         horn:['角笛','Horn'],dragon:['鐘竜','Dragon'],moon:['月エイ','Moonray'],next:['次へ','Next'],mount:['題字','Text'],print:['PNG 保存','Save PNG'],reveal:['操作を表示','Controls'],
         invite:['切符','Ticket'],edition:['招待状','Invite'],guest:['切符','Ticket'],erase:['一字戻す','Erase'],depart:['出撃','Go'],review:['試聴','Play'],
@@ -1767,11 +1777,11 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
         mail:['夜行郵便','Mail'],enlarge:['物語','Story'],deliver:['届ける','Depart'],unread:['次の便','Unsent'],home:['終着駅','Last'],scenery:['車窓','Views'],case:['月の栞','Seals'],fit:['使う','Fit'],onward:['道順','Route'],
         atlas:['星図帳','Charts'],flip:['星図','Chart'],other_chart:['東西を切替','Switch'],join:['重ねる','Pair'],
         designs:['絵柄帳','Book'],picture:['絵で見る','Pictures'],available:['今朝の印','Mine'],use_die:['使う','Use'],
-        illustrate:['絵切符','Ticket'],save_picture:['PNG 保存','Save PNG'],
+        souvenir:['絵切符','Art ticket'],illustrate:['絵切符','Ticket'],save_picture:['PNG 保存','Save PNG'],
         plate:['絵柄','Style'],wallpaper:['壁紙','Wall'],wallet:['切符入れ','Wallet'],chime:['聴く','Play'],keep:['しまう','Keep'],replace:['入替','Replace'],
         roll:['回避','Dodge'],pace:['寸前','Timing'],
         lesson:['操作','Try it'],tower:['塔の封印','Seals'],crossing:['坂と空鮫','Slope'],again:['もう一度','Again'],
-        sky:['空と梟','Sky'],street:['街の鐘','Street'],blade:['聴く','Listen'],
+        sky:['空と梟','Sky'],street:['街の鐘','Street'],blade:['聴く','Listen'],transfer:['次へ','Next'],
         remove:['外す','Remove'],confirm_removal:['外す','Remove'],
         moment:['次の場面','Next still'],pause:['一時停止','Pause']
     };
@@ -2113,7 +2123,9 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
             const terrace=model && line==='terrace';
             const crossing=model && line==='crossing';
             const missed=state==='result' && line==='train' && leg!==3 && guide==='missed';
-            const stations=arch ? ['01','02','03','04'] : crossing ? pick(['雨燕','空鮫','一拍','空へ'],['Swift','Shark','Rest','Sky']) :
+            const travel=model && leg===3 && ['to_sky','to_tower','to_owl'].includes(beat);
+            const stations=travel && beat==='to_tower' ? pick(['二つ目','四つ目','六つ目','三音'],['Ring 2','Ring 4','Ring 6','Three notes']) :
+                arch ? ['01','02','03','04'] : crossing ? pick(['雨燕','空鮫','一拍','空へ'],['Swift','Shark','Rest','Sky']) :
                 terrace ? pick(['橙の波','鏡蝶',guide==='open'?'核':'潮鯉','開通'],
                 ['Wave','Wings',guide==='open'?'Core':'Koi','Open']) : loft ? pick(['三つの音','時守の梟','最後の核','調和'],['Rings','Owl','Core','Harmony']) : model ? pick(['白い輪','東西の鐘','中央','始発'],['White','Bells','Centre','Train']) :
                 receipt ? ticketLine : whale ? pick(['鋏','波','双鋏','空鯨'],['Claw','Wave','Pair','Whale']) :
@@ -2242,6 +2254,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
             if(album)title.textContent+='   '+count+(line==='train'?' / 4':' / 3');
             const chapters=[loft?'street':'sky',terrace?'street':'tower',crossing?'street':'crossing'];
             if(crossing)chapters.push('pace');
+            if(travel)chapters.unshift('transfer');
             const carry=state==='pause' && guide==='carry';
             card.toggleAttribute('data-carry',carry);
             const actions=arch ? ['return','roll','blade','pace','next','again','depart'] :
@@ -2261,7 +2274,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
                 stamps ? ['return','inspect','previous','next','print','fold'] :
                 guest ? (writing ? ['return',guide?'erase':null] : ['return','depart','review','erase']) :
                 routes ? (stationOpen ?
-                    ['notes','guest','mail','marks',...(count?['atlas']:[]),'station'] :
+                    ['notes','guest','mail','marks',...(count?['atlas']:[]),'practice','station'] :
                     ['start','explore','lesson','station']) :
                 stills ? ['menu','retry','postcard','mail',canBind?'case':null] :
                 arrival ? ['retry','invite','connection','rescue','menu','postcard','listen','mail',(guide==='route'||guide==='together-route')?'onward':null] :
@@ -2273,7 +2286,8 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
                 state==='chart' ? ['return','print','flip','edition',...(count?['join']:[]),'chime'] :
                 proof ? ['return','save_picture','chime'] :
                 drawer ? ['return','previous','next',line==='study'?'available':leg?'illustrate':'use_die','chime','picture'] :
-                state==='invite' ? ['return','print','moment','edition',...(invitation?[]:['plate','flip','wallet','wallpaper']),'chime',...(invitation?[]:['designs'])] :
+                state==='invite' ? (invitation?['return','print','moment','edition','chime']:
+                    ['return','print','moment','wallet','souvenir','chime','flip','edition','wallpaper','plate','designs']) :
                 album ? ['return','print','mount','moment'] : silencer ? ['return','inspect','horn','dragon','next'] :
                 sky ? ['return','inspect','moon','next'] :
                 tune ? (beat==='solo'?['return','inspect','wav','next']:['return','inspect','ticket','wav','next']) :
@@ -2291,8 +2305,9 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
                 if(actions[i]==='station'){
                     option.setAttribute('aria-expanded',String(stationOpen));
                     if(stationOpen)option.textContent=pick('戻る','Back');
-                    else option.setAttribute('aria-label',pick('駅の窓口　手帳、切符、郵便、駅印帳','Station, notes, tickets, mail and stamps'));
+                    else option.setAttribute('aria-label',pick('駅の窓口　手帳、切符、郵便、駅印帳、稽古','Station, notes, tickets, mail, stamps and drill'));
                 }
+                if(routes && actions[i]==='practice')option.setAttribute('aria-label',pick('45秒の稽古','45-second drill'));
                 if(routes && actions[i]==='start')option.textContent=pick('出撃　3:20','Begin　3:20');
                 if(post && actions[i]==='print'){
                     option.textContent=pick('保存','Save');
@@ -2369,7 +2384,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
                         pick('音つき PNG で保存','Save PNG with sound'));
                 }
                 if(actions[i]==='designs')option.setAttribute('aria-label',pick('絵柄帳を開く','Open the design book'));
-                if(actions[i]==='illustrate')option.setAttribute('aria-label',pick('今朝の絵切符を見る','Preview picture ticket'));
+                if(actions[i]==='illustrate'||actions[i]==='souvenir')option.setAttribute('aria-label',pick('今朝の絵切符を見る','Preview picture ticket'));
                 if(actions[i]==='save_picture')option.setAttribute('aria-label',pick('絵切符を音つき PNG で保存','Save picture ticket with sound as PNG'));
                 if(actions[i]==='use_die')option.setAttribute('aria-label',pick('この絵柄を切符に使う','Use this design on the ticket'));
                 if(actions[i]==='available')option.setAttribute('aria-label',pick('今朝の印を見る','See an earned design'));
@@ -2401,6 +2416,15 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
                     }
                     if(action==='next')option.setAttribute('aria-label',pick('次の三手','Next three replies'));
                     if(action==='depart')option.textContent=pick('決闘へ','Duel');
+                }
+                if(loft && beat==='owl_again' && actions[i]==='again'){
+                    option.textContent=pick('梟を再演','Owl again');
+                    option.setAttribute('aria-label',pick('同じ三音で梟から試す','Retry the owl with the same three notes'));
+                }
+                if(travel && actions[i]==='transfer'){
+                    option.textContent=beat==='to_sky'?pick('次は空へ','To sky'):beat==='to_tower'?pick('次は塔へ','To tower'):pick('梟に返す','To owl');
+                    option.setAttribute('aria-label',beat==='to_sky'?pick('続けて空と塔と梟を試す','Continue to the sky, tower and owl'):
+                        beat==='to_tower'?pick('三音を持って塔へ','Carry your notes to the tower'):pick('空の三音を梟に返す','Answer the owl with your three notes'));
                 }
                 if(model && beat==='rehearse' && actions[i]==='depart')option.textContent=pick('再挑戦','Retry');
                 if(drawer && actions[i]==='picture'){
@@ -3095,14 +3119,14 @@ function districtPreview(button, clip, getBus, label) {
             status.setAttribute('role','status');
             panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.71.104',preview);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.71.105',preview);
         }
     };
 })();
 </script>
-<script src="engine-41dc48b62dd06e58.js"></script>
+<script src="engine-8ef1152788c71162.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":33399944,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":33629576,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -3230,7 +3254,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-97c648edc4f424a0.bin", "pck-dfa6cc694caa4ffc.bin", "pck-340425180b238d5d.bin", "pck-b2db55e102b6f1b7.bin"]) {
+    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-a4f1a1be74530127.bin", "pck-6a012362dc271873.bin", "pck-9ec38424575336f8.bin", "pck-22c73c13990b465a.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
