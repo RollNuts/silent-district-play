@@ -1750,7 +1750,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
  <p id="one-trip-note"></p>
 </div>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.73.106</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.73.107</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-board">
@@ -2659,10 +2659,15 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             window.DistrictBoard?.palm(null);
             if (slide?.active) return;
             if (slide) rebaseSlide();
+            if (aborted) send('drop_move',0,0);
             steer(0,0);
         } else {
             if (key==='evade') turnOrigin=null;
-            if (slide && slide.key===key) { restSlide(true); slide=null; }
+            if (slide && slide.key===key) {
+                if (aborted && slide.active && key==='attack' && !origin?.moving && !fieldDrag) send('drop_move',0,0);
+                restSlide(true);
+                slide=null;
+            }
             send(key,0,aborted?1:0);
         }
     }
@@ -3280,14 +3285,14 @@ function districtPreview(button, clip, getBus, label) {
             status.setAttribute('role','status');
             panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.73.106',preview);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.73.107',preview);
         }
     };
 })();
 </script>
-<script src="engine-b046bd01e18ecdb6.js"></script>
+<script src="engine-bbce4ee02184b956.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":34577092,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":34581268,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -3417,7 +3422,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-71f44efc2a8ae219.bin", "pck-4deaac3a0279afcb.bin", "pck-413d5feb696ab2c9.bin", "pck-fea713a462688aab.bin"]) {
+    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-c8202d6590561982.bin", "pck-4deaac3a0279afcb.bin", "pck-31b9a00f312d7e61.bin", "pck-6376516aafb0a493.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
