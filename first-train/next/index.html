@@ -471,6 +471,22 @@ progress::-moz-progress-bar{background:linear-gradient(90deg,#53b6b5,#ffedc6)}
 @media (orientation:landscape){
   #district-pad[data-pool] #evade{right:calc(var(--edge) + 3px);bottom:calc(var(--lift) + var(--cut-size) + var(--key-size) + 20px)}
 }
+/* The tower spends the first touch. Keep the approach cool, then
+   light a single hand and show how much of the real window is left.
+   Keep the contact area and button position fixed throughout. */
+#district-pad :is(#cut,#evade)[data-reply]{
+  --hand:#ffe2a0;outline:1px solid #061426;outline-offset:2px}
+#district-pad #cut[data-reply]{--hand:#bdffff}
+#district-pad :is(#cut,#evade)[data-reply]::before{
+  content:"";position:absolute;inset:-5px;width:auto;height:auto;pointer-events:none;
+  background:none;border-radius:50%;border:3px solid #afcbd9;
+  clip-path:var(--hand-arc);transform:none}
+#district-pad :is(#cut,#evade)[data-reply="wait"]:not([data-on]){
+  --inlay:#c8dce9;color:#e0edf3;box-shadow:0 0 0 4px #10243c}
+#district-pad :is(#cut,#evade)[data-reply="now"]::before{
+  border-color:var(--hand);border-width:4px;inset:-6px}
+#district-pad :is(#cut,#evade)[data-reply="now"]:not([data-on]){
+  outline:none;box-shadow:0 0 0 2px #10243c,0 0 0 6px #11263a,0 0 21px 6px var(--hand)}
 #district-pad button[data-on],#district-pad #cut[data-on]{--inlay:#0f5062;color:#142d3d;background:#d4fdf6;border-color:#f6fff9}
 @media(orientation:portrait){
   #zone{height:56%}
@@ -690,6 +706,17 @@ body:has(#boarding:not([hidden])) #canvas{height:var(--field-h);transform:transl
 #boarding[data-receipt]:not([data-more]) #board-choices button[data-command="wallet"]{flex-grow:1.24;white-space:nowrap}
 /* Keep three primary destinations on one row. Archive and mail
    use the second row, never the field or the platform clock. */
+/* A missed train offers one return straight to the missed gesture. */
+#boarding[data-retry-lesson] #board-choices button[data-command="lesson"]{
+  border-color:#8addda;color:#c8fcff;background:linear-gradient(120deg,#105263,#173347)}
+@container floor (height >= 213px){
+  #boarding[data-retry-lesson] #board-choices{
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:min(88%,455px)}
+  #boarding[data-retry-lesson] #board-choices button{grid-column:span 2}
+  #boarding[data-retry-lesson] #board-choices button:nth-child(-n+2){grid-column:span 3}
+  #boarding[data-retry-lesson] #board-choices button[data-command="lesson"]{grid-column:4/7;grid-row:1}
+  #boarding[data-retry-lesson] #board-choices button[data-command="menu"]{grid-column:span 2;grid-row:2}
+}
 #boarding[data-more] #board-base{gap:clamp(7px,2vh,22px)}
 #boarding[data-more] #board-choices{display:grid;grid-template-columns:repeat(12,1fr);width:min(92%,510px);gap:clamp(5px,1.7cqw,10px)}
 #boarding[data-more] #board-choices button{grid-column:span 4;min-width:0;padding-inline:2px;font-size:clamp(13px,4.15cqw,18px)}
@@ -1775,7 +1802,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
  <p id="one-trip-note"></p>
 </div>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.89.123</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.89.125</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-board">
@@ -2169,6 +2196,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             const terrace=model && line==='terrace';
             const crossing=model && line==='crossing';
             const missed=state==='result' && line==='train' && leg!==3 && guide==='missed';
+            card.toggleAttribute('data-retry-lesson',missed && !watchEntry);
             const travel=model && leg===3 && ['to_sky','to_tower','to_owl'].includes(beat);
             const stations=travel && beat==='to_tower' ? pick(['二つ目','四つ目','六つ目','三音'],['Ring 2','Ring 4','Ring 6','Three notes']) :
                 arch ? ['01','02','03','04'] : crossing ? pick(['雨燕','空鮫','一拍','空へ'],['Swift','Shark','Rest','Sky']) :
@@ -2450,8 +2478,11 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                         option.setAttribute('aria-label',pick('次の写真','Next photo'));
                     }
                 }
-                if(actions[i]==='lesson')option.setAttribute('aria-label',missed?
-                    pick('止まったところを模型で試す','Practise the missed section'):pick('模型で操作を試す','Try the controls'));
+                if(missed && actions[i]==='lesson'){
+                    option.textContent=pick('練習','Practise');
+                    option.setAttribute('aria-label',pick('ここを練習','Practise here'));
+                }
+                else if(actions[i]==='lesson')option.setAttribute('aria-label',pick('模型で操作を試す','Try the controls'));
                 if(watchEntry && actions[i]==='lesson'){
                     option.textContent=pick('三手','Try');
                     option.setAttribute('aria-label',pick('決闘の三手を試す','Rehearse three replies'));
@@ -2930,6 +2961,21 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             if (!(b>a && y>0)) return;
             zone.style.clipPath=`polygon(0 0,${a}px 0,${a}px ${y}px,${b}px ${y}px,${b}px 0,100% 0,100% 100%,0 100%)`;
         },
+        // Positive is CUT and negative is Dodge. The game, never a
+        // CSS transition or the browser clock, supplies each twelfth.
+        replyBeat(beat) {
+            for(const i of [1,2]) {
+                const el=controls[i][0];
+                if(!beat || (beat>0)!==(i===1)) {
+                    el.removeAttribute('data-reply');
+                    continue;
+                }
+                const n=Math.abs(beat);
+                const part=n>12?n-12:n;
+                el.setAttribute('data-reply',n>12?'now':'wait');
+                el.style.setProperty('--hand-arc',part===12?'none':sweep[part]);
+            }
+        },
         showPad(active,japanese,mode=0,cue=0,lead=-1,rest=0,fox=-1,aim=0,garden=0,travel=false) {
             const changed=panel.hidden===active || (flightMode !== (active && mode===3));
             const resume=active && panel.hidden && origin && held.has('move');
@@ -3382,14 +3428,14 @@ function districtPreview(button, clip, getBus, label) {
             status.setAttribute('role','status');
             panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.89.123',preview);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.89.125',preview);
         }
     };
 })();
 </script>
-<script src="engine-83e338a911fc4c10.js"></script>
+<script src="engine-5e58a545450e8446.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35504260,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35509652,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -3519,7 +3565,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-10d89fefd5bf5721.bin", "pck-d09be01ca52cc815.bin", "pck-36a15719615ed0c2.bin", "pck-b1afcefb3148b746.bin"]) {
+    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-20c8338b30de2473.bin", "pck-d09be01ca52cc815.bin", "pck-918a3539406b5e8a.bin", "pck-c458c43aeb52fa47.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
