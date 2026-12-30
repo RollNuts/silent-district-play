@@ -1,14 +1,14 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089130&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089130)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089131&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089131)**
 
-開発版 0.89.130　／　1人用　／　1回 3分20秒
+開発版 0.89.131　／　1人用　／　1回 3分20秒
 
 > 西の鐘と東の鐘、どちらへ飛ぶ？　ティアが空で拾った音と、最後の一太刀。帰りの切符を開くと、その旅が十二音の曲になる。
 
-**ティアで切り返す**　「稽古 0:45」→「飛翔連斬」。右へ回避した直後に、左を軽く弾いて斬撃。敵へ踏み込み始めたら、刃が届く前に跳んでみよう。縦画面では四つの印で試した操作を確認できます。
+**ティアで跳び斬り**　「稽古 0:45」→「飛翔連斬」。斬撃を押したまま、最初の一太刀が当たったところで跳躍。剣を振り抜きながら浮き、次は斬り上げにつながります。刃が届く前に跳べば、踏み込みを途中でやめられます。
 
-PC は T → 1 → Enter。D と Space で右へ回避、A から J で左へ一太刀。跳躍は K。
+PC は T → 1 → Enter。J を押したまま K で跳躍。WASD で動き、Space で回避。
 
 ## 最初の一戦
 
@@ -20,7 +20,7 @@ PC は T → 1 → Enter。D と Space で右へ回避、A から J で左へ一
 
 最後の梟は、金なら **回避**（Space）、白なら **斬撃**（J）。ボタンの縁が光ったら一度だけ押す。左右の針を直接タップしてもOK。ひと息つくなら一時停止（Esc）。
 
-**English**　Move with WASD or drag on the left. In the 45-second drill try D + Space, then A + J to cut back. K jumps. Hold CUT (J) on white, dodge (Space) on gold. Dodge can interrupt an ordinary attack, even in the air. When Tia spreads her wings, let go of CUT. Hold Dive (K), steer with the left stick or slide your finger on Dive. You can switch sides until you let go. Ring both bells, then head into the light at the centre of the square. At the tower, stop and tap the koi on gold. At the owl, press once as the rim lights up. Your flight through the rings shapes the music on your ticket.
+**English**　Move with WASD or drag on the left. In the 45-second flight drill, hold J and hit K as the first blow lands. Keep holding J for the rising cut. Hold CUT (J) on white, dodge (Space) on gold. Dodge can interrupt an ordinary attack, even in the air. When Tia spreads her wings, let go of CUT. Hold Dive (K), steer with the left stick or slide your finger on Dive. You can switch sides until you let go. Ring both bells, then head into the light at the centre of the square. At the tower, stop and tap the koi on gold. At the owl, press once as the rim lights up. Your flight through the rings shapes the music on your ticket.
 
 **広域一閃**　稽古でもう一つの技を試すなら、群れを引き寄せてから一振り。PC は T → 2 → Enter。画面の「稽古へ」で技選びに戻り、「本編へ」で街へ。
 
