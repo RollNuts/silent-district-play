@@ -1,10 +1,12 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089125&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089125)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089126&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089126)**
 
-開発版 0.89.125　／　1人用　／　1回 3分20秒
+開発版 0.89.126　／　1人用　／　1回 3分20秒
 
 > 西の鐘と東の鐘、どちらへ飛ぶ？　ティアが空で拾った音と、最後の一太刀。帰りの切符を開くと、その旅が十二音の曲になる。
+
+**ティアをすぐ動かすなら**　「稽古 0:45」から「飛翔連斬」を選ぶ。走りながら斬撃を押したまま、次の敵へ。左手を反対に払って回避すると、踏み出した後から剣がついてくる。PC は T → 1 → Enter、移動は WASD、斬撃は J、回避は Space。
 
 ## 最初の一戦
 
@@ -16,7 +18,7 @@
 
 **English**　Move with WASD or drag on the left. Hold CUT (J) on white, dodge (Space) on gold. When Tia spreads her wings, let go of CUT. Hold Dive (K), steer with the left stick or slide your finger on Dive. You can switch sides until you let go. Ring both bells, then head into the light at the centre of the square. At the owl, press once as the rim lights up. Your flight through the rings shapes the music on your ticket.
 
-**45秒の稽古**　スマホは「稽古 0:45」から技を選ぶとすぐに開始。PC は T → 1 か 2 → Enter。飛翔連斬なら敵から敵へ空中で渡れます。広域一閃なら一太刀で群れをまとめて払えます。
+**広域一閃**　稽古でもう一つの技を試すなら、群れを引き寄せてから一振り。PC は T → 2 → Enter。画面の「稽古へ」で技選びに戻り、「本編へ」で街へ。
 
 **風鈴返し**　出撃後、その場で最初の白い合図を待って斬撃を素早く3回。風鈴トンボが左右に開いたら、いったん手を離す。戻ってきたら金で回避、白で迎撃。
 

@@ -160,6 +160,9 @@ small{display:block;color:#efc888;font-size:clamp(.68rem,1.56vmin,.9rem);letter-
 #service[data-stop="3"] i:nth-of-type(3),#service[data-stop="4"] i:nth-of-type(4){
   border-color:var(--live);background:var(--live);box-shadow:0 0 0 2px #124350,0 0 0 3px #91e1d9,0 0 14px 4px #80e6e388}
 @media(prefers-reduced-motion:no-preference){
+  /* The train approaches the first lamp as the actual scripts arrive.
+     With reduced motion the whole train waits at the first station. */
+  #service[data-stop="0"] #line-up{--next:max(26px,var(--arrival,10%))}
   #approach{transition:transform 1.2s cubic-bezier(.34,.01,.21,1)}
   #headlamp{animation:lit 2.3s ease-in-out infinite alternate}
 }
@@ -1802,7 +1805,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
  <p id="one-trip-note"></p>
 </div>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.89.125</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.89.126</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-board">
@@ -2440,6 +2443,10 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                 if(stills && i===2)option.textContent=pick('絵はがき','Photos');
                 if(company && actions[i]==='postcard')option.textContent=pick('記念写真','Photos');
                 if(whale && actions[i]==='menu')option.textContent=pick('車内へ','Train');
+                if((state==='result'||state==='pause') && (practice||duel) && actions[i]==='menu'){
+                    option.textContent=pick('稽古へ','Drills');
+                    option.setAttribute('aria-label',pick('稽古の技を選ぶ画面へ','Back to drill selection'));
+                }
                 if(arrival && actions[i]==='rescue'){
                     const again=guide==='together'||guide==='together-route';
                     option.textContent=again?pick('再び空へ','Fly again'):pick('空鯨へ','Whale');
@@ -3428,14 +3435,14 @@ function districtPreview(button, clip, getBus, label) {
             status.setAttribute('role','status');
             panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.89.125',preview);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.89.126',preview);
         }
     };
 })();
 </script>
-<script src="engine-5e58a545450e8446.js"></script>
+<script src="engine-62bc4de409c3ddd1.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35509652,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35516028,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -3565,7 +3572,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-20c8338b30de2473.bin", "pck-d09be01ca52cc815.bin", "pck-918a3539406b5e8a.bin", "pck-c458c43aeb52fa47.bin"]) {
+    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-e545e6721f768b47.bin", "pck-d09be01ca52cc815.bin", "pck-2769115b8169a391.bin", "pck-6160d265b0d43f1d.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
@@ -3648,6 +3655,26 @@ function boot() {
         percent.textContent=done+' / '+total;
         watchdog();
     }
+    let complete=0, expected=0;
+    function boarding(done,total) {
+        if (failed || ready || phase || paintTotal || !Number.isSafeInteger(done) || !Number.isSafeInteger(total)
+                || done<=complete || done>total || (expected && expected!==total)) return;
+        if (!expected) {
+            expected=total;
+            // Some hosts cannot supply a download size. Reaching the
+            // first script is also proof that the transfer is complete.
+            finishDownload();
+        }
+        complete=done;
+        service.style.setProperty('--arrival',(10+12*done/total)+'%');
+        watchdog();
+    }
+    function finishDownload() {
+        bar.value=1;
+        service.dataset.stop='0';
+        message.textContent=local('街の灯りと音を準備しています','Lighting the streets and tuning the bells');
+        percent.textContent='◇';
+    }
     function stopAt(step) {
         if (failed || ready || !Number.isInteger(step) || step<=phase || step>preparing.length) return;
         currentPaint='';
@@ -3665,7 +3692,7 @@ function boot() {
         currentPaint=typeof label==='string' && /^[a-zA-Z0-9_+-]{1,80}$/.test(label)?label:'';
         watchdog();
     }
-    globalThis.DistrictOpening={colour,stopAt,paint,arrived:reveal};
+    globalThis.DistrictOpening={boarding,colour,stopAt,paint,arrived:reveal};
     const options = {
         canvas:screenCanvas,
         onPrint(...args) {
@@ -3679,11 +3706,7 @@ function boot() {
             if (failed || ready || phase || bar.value===1 || !(total>0 && current>0)) return;
             bar.value = Math.min(1,current/total);
             percent.textContent = Math.floor(100*bar.value)+'%';
-            if (bar.value===1) {
-                service.dataset.stop='0';
-                message.textContent=local('街の灯りと音を準備しています','Lighting the streets and tuning the bells');
-                percent.textContent='◇';
-            }
+            if (bar.value===1) finishDownload();
         }
     };
     openStation(save => {
