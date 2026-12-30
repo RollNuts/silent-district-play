@@ -1,14 +1,14 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089129&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089129)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089130&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089130)**
 
-開発版 0.89.129　／　1人用　／　1回 3分20秒
+開発版 0.89.130　／　1人用　／　1回 3分20秒
 
 > 西の鐘と東の鐘、どちらへ飛ぶ？　ティアが空で拾った音と、最後の一太刀。帰りの切符を開くと、その旅が十二音の曲になる。
 
-**ティアをすぐ動かすなら**　「稽古 0:45」→「飛翔連斬」。右へ回避したら、すぐに左へ戻して斬撃。回避の終わり際に跳ぶのも試せます。縦画面ではティアが動くたび、試した技の印が水色に変わります。
+**ティアで切り返す**　「稽古 0:45」→「飛翔連斬」。右へ回避した直後に、左を軽く弾いて斬撃。敵へ踏み込み始めたら、刃が届く前に跳んでみよう。縦画面では四つの印で試した操作を確認できます。
 
-PC は T → 1 → Enter。D と Space で右へ回避、A と J で左へ切り返します。跳躍は K。
+PC は T → 1 → Enter。D と Space で右へ回避、A から J で左へ一太刀。跳躍は K。
 
 ## 最初の一戦
 
