@@ -1805,7 +1805,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
  <p id="one-trip-note"></p>
 </div>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.89.126</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.89.127</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-board">
@@ -3086,7 +3086,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             const flight=mode===3;
             jump.hidden=flight;
             jump.toggleAttribute('data-ready',mode===1 || mode===2);
-            if (mode===1 && (!leap || bird || wave)) words[3]=japanese?'星落とし':'Dive';
+            if (mode===-1 || (mode===1 && (!leap || bird || wave))) words[3]=japanese?'星落とし':'Dive';
             if (mode===2) words[3]=japanese?'離す':'Drop';
             if (focus===1 || focus===9 || focus===11 || focus===13) words[3]=japanese?'待つ':'Hold';
             if (focus===3) words[3]=japanese?'閉じた':'Shut';
@@ -3117,6 +3117,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                 : focus===10 ? (japanese?'今離して珠返し':'Release now for Pearl Turn.')
                 : focus===8 ? (japanese?'灯蜂を捉えた。離して花渡り':'Lantern bees in sight. Release to dive and fly again.')
                 : focus===7 ? (japanese?'押したままで翼を残す。離すと足元へ':'Keep holding to save Dive. Release to strike below.')
+                : mode===-1 ? (japanese?'星落とし。金で回避して封印を開く':'Starfall. Dodge on gold to open the seal.')
                 : mode===1 || mode===2
                 ? (japanese?'星落とし。押したまま狙い、離して着地':'Starfall. Drag to aim, release to dive.')
                 : words[3];
@@ -3435,14 +3436,14 @@ function districtPreview(button, clip, getBus, label) {
             status.setAttribute('role','status');
             panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.89.126',preview);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.89.127',preview);
         }
     };
 })();
 </script>
-<script src="engine-62bc4de409c3ddd1.js"></script>
+<script src="engine-74129d7177ae8e73.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35516028,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35517516,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -3572,7 +3573,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-e545e6721f768b47.bin", "pck-d09be01ca52cc815.bin", "pck-2769115b8169a391.bin", "pck-6160d265b0d43f1d.bin"]) {
+    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-86c8d9cf58aab4bb.bin", "pck-d09be01ca52cc815.bin", "pck-2769115b8169a391.bin", "pck-daca407855d513cd.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
