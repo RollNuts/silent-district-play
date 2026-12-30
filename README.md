@@ -1,8 +1,8 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/next/?v=086120&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/next/?v=086120)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/next/?v=087121&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/next/?v=087121)**
 
-開発版 0.86.120　／　1人用　／　1回 3分20秒
+開発版 0.87.121　／　1人用　／　1回 3分20秒
 
 > 西の鐘と東の鐘、どちらへ飛ぶ？　ティアが空で拾った音と、最後の一太刀。帰りの切符を開くと、その旅が十二音の曲になる。
 
@@ -10,11 +10,11 @@
 
 1. **走る。** 左下の矢印を押すか、画面左の空いたところから指を滑らせる。PC は **WASD**。
 2. **斬る。** 最初の敵の足元が白くなったら、斬撃を長押しして連撃。PC は **J**。左へ払ってすぐ「回避」で、その方向へ抜けられる。
-3. **鐘へ飛ぶ。** 翼が開いたら斬撃を離す。「星落とし」から行きたい方へ指を滑らせ、鐘の名前が出たら離す。PC は **K** を押しながら **A** か **D**。二つの鐘が響いたら、広場の中央の光へ。
+3. **鐘へ飛ぶ。** 翼が開いたら斬撃を離す。「星落とし」を押したまま、左手のパッドか右手のスライドで鐘を選ぶ。PC は **K** と **A / D**。途中で選び直せる。鐘の名前が出たら離そう。二つの鐘が響いたら、広場の中央の光へ。
 
 敵の合図が金なら **回避**（Space）。白なら **斬撃**（J）。梟にはティアの左右に出る針を直接タップしてもいい。ひと息つくなら一時停止（Esc）。
 
-**English**　Move with WASD or drag on the left. Hold CUT (J) on white, dodge (Space) on gold. When Tia spreads her wings, let go of CUT. Hold Dive (K), aim left or right and release when your bell is selected. Ring both bells, then head into the light at the centre of the square. Your flight through the rings shapes the music on your ticket.
+**English**　Move with WASD or drag on the left. Hold CUT (J) on white, dodge (Space) on gold. When Tia spreads her wings, let go of CUT. Hold Dive (K), steer with the left stick or slide your finger on Dive. You can switch sides until you let go. Ring both bells, then head into the light at the centre of the square. Your flight through the rings shapes the music on your ticket.
 
 光の点滅とカメラの動きがあります。スマホ向けは画面パッド付きの軽量表示です。どちらも表題にいるティアがそのまま戦闘に参加します。
 
