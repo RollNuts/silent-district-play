@@ -1,4 +1,29 @@
-# 無音街区　Silent District
+# 無音街区　夜明けの始発　／　Silent District
+
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/next/?v=085118-2&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/next/?v=085118-2)**
+
+開発版 0.85.118　操作改訂 2　／　1人用　／　1回 3分20秒
+
+> 西の鐘と東の鐘、どちらへ飛ぶ？　ティアが空で拾った音と、最後の一太刀。帰りの切符を開くと、その旅が十二音の曲になる。
+
+## 最初の一戦
+
+1. **走る。** 左下の矢印を押すか、画面左の空いたところから指を滑らせる。PC は **WASD**。
+2. **斬る。** 最初に突っ込んでくる敵の足元が白くなったら、斬撃を一度。PC は **J**。押し続けると連撃。走りながらでも斬れる。
+3. **鐘へ飛ぶ。** 翼が開いたら「星落とし」を押したまま行きたい方に滑らせて、金色で離す。PC は **K** を押しながら **A** か **D**。二つの鐘が響いたら、広場の中央の光へ。
+
+敵の合図が金なら **回避**（Space）。白なら **斬撃**（J）。梟にはティアの左右に出る針を直接タップしてもいい。ひと息つくなら一時停止（Esc）。
+
+**English**　Move with WASD or drag on the left. Tap CUT (J) on white, dodge (Space) on gold. When Tia spreads her wings, hold Dive (K), aim left or right and release on gold. Ring both bells, then head into the light at the centre of the square. Your flight through the rings shapes the music on your ticket.
+
+光の点滅とカメラの動きがあります。スマホ向けは画面パッド付きの軽量表示です。どちらも表題にいるティアがそのまま戦闘に参加します。
+
+RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/next/NOTICE.txt)
+
+---
+
+<details>
+<summary>以前の試遊版 0.8.8 と遊び方　／　Earlier prototype</summary>
 
 [ブラウザで遊ぶ　／　Play in browser](https://rollnuts.github.io/silent-district-play/)　·　試遊版 0.8.8　·　初回通信 約26 MB
 
@@ -38,3 +63,5 @@ RollNuts が制作中のブラウザ試遊版の配信先です。ゲームは�
 - RollNuts が制作したオリジナルキャラクター「ティア」。モデルの制作過程では Tripo Studio も利用しました。消音ドローンと放送塔の形状に Tripo Studio を使用。3体以上をまとめて斬ると街に和音が響き、放送塔が応えます。
 - 音楽「After the Last Train」と効果音は、このゲームのために合成しています。ゲームは Godot 4 製。開発に Codex を使っています。
 - [エンジン、フォント、ライブラリの権利表示](NOTICE.txt) を同梱しています。キャラクター、楽曲、ゲームデータの再配布許諾は含みません。
+
+</details>
