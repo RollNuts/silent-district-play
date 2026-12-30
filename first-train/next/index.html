@@ -487,6 +487,10 @@ progress::-moz-progress-bar{background:linear-gradient(90deg,#53b6b5,#ffedc6)}
 body{--field-h:calc(var(--safe-w)*.5625)}
 body:has(#canvas[data-wide]){
   --field-h:clamp(calc(var(--safe-w)*.5625),calc(var(--safe-h) - 400px),calc(var(--safe-w)*.75))}
+/* Only the live stage gets a taller lens. Keep menus, postcards and
+   prints on their original 4:3 plate. Reserve the hint and both thumbs. */
+body:has(#canvas[data-wide]):has(#boarding[data-playing]:not([hidden])){
+  --field-h:clamp(calc(var(--safe-w)*.5625),calc(var(--safe-h) - 352px),calc(var(--safe-w)*1.2))}
 body:has(#boarding:not([hidden])) #canvas{height:var(--field-h);transform:translateY(calc((var(--field-h) - var(--safe-h))*.1))}
 #board-sky,#board-base{position:absolute;left:0;width:100%;overflow:hidden;container-type:size}
 #board-sky{top:0;height:calc((var(--safe-h) - var(--field-h))*.4);container-name:sky;background:#08152b;
@@ -762,9 +766,9 @@ body:has(#boarding:not([hidden])) #canvas{height:var(--field-h);transform:transl
 }
 #boarding[data-playing] #board-base{justify-content:flex-start;gap:0}
 /* The upper button sits 201px from the bottom at full size and
-   128px on the compact pad. Leave room for two separate instructions. */
+   155px on the portrait pad. Leave room for two separate instructions. */
 #boarding[data-playing] #board-copy{height:calc(100% - 211px);align-content:center;min-height:46px}
-#boarding[data-playing][data-snug] #board-copy{height:calc(100% - 137px)}
+#boarding[data-playing][data-snug] #board-copy{height:calc(100% - 160px)}
 #boarding[data-playing] :is(#board-choices,#board-landscape){display:none}
 #boarding[data-warn] #board-tip{color:#ffda8e;font-weight:650}
 /* The portrait book shares the colour, instant and shape of the
@@ -814,6 +818,13 @@ body:has(#boarding:not([hidden])) #canvas{height:var(--field-h);transform:transl
   #board-landscape{font-size:11.5px}
 }
 body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cut-size:61px;--key-size:45px;--lift:12px}
+body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
+  --pad-size:clamp(105px,33vw,132px);--cut-size:clamp(61px,19.5vw,76px);--key-size:clamp(46px,14vw,55px);--lift:14px}
+@media (max-height:585px){
+  #boarding[data-playing][data-snug] #board-copy{height:calc(100% - 135px)}
+  body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
+    --pad-size:104px;--cut-size:61px;--key-size:45px;--lift:12px}
+}
 #boarding #board-stop[hidden],body:has(#loading) #boarding{display:none}
 /* Thumb-sized seal on the night train. The whole lower strip is a
    second touch surface. The count comes from the fixed game clock. */
@@ -1739,7 +1750,7 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
  <p id="one-trip-note"></p>
 </div>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.73.102</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.73.103</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-board">
@@ -1801,7 +1812,10 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
         const height=innerHeight-parseFloat(style.top)-parseFloat(style.bottom);
         const width=innerWidth-parseFloat(style.left)-parseFloat(style.right);
         const enabled=width>=285 && width/height<=.8 && height-width*.5625>=294;
-        const fieldHeight=field.hasAttribute('data-wide')?Math.max(width*.5625,Math.min(height-400,width*.75)):width*.5625;
+        const playing=card.hasAttribute('data-playing');
+        const room=playing?352:400;
+        const maxHeight=width*(playing?1.2:.75);
+        const fieldHeight=field.hasAttribute('data-wide')?Math.max(width*.5625,Math.min(height-room,maxHeight)):width*.5625;
         card.toggleAttribute('data-snug',height-fieldHeight<455);
         card.toggleAttribute('data-wide',width>=383);
         if(visible===enabled)return;
@@ -2063,7 +2077,10 @@ body:has(#boarding[data-snug]:not([hidden])) #district-pad{--pad-size:102px;--cu
             card.hidden=false;
             card.dataset.leg=String(leg);
             const active=state==='play' || state==='dawn';
-            card.toggleAttribute('data-playing',state==='play');
+            if(card.hasAttribute('data-playing')!==(state==='play')){
+                card.toggleAttribute('data-playing',state==='play');
+                fit();
+            }
             card.toggleAttribute('data-dawn',state==='dawn');
             card.dataset.guide=guide;
             const post=state==='mail';
@@ -3252,14 +3269,14 @@ function districtPreview(button, clip, getBus, label) {
             status.setAttribute('role','status');
             panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.73.102',preview);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.73.103',preview);
         }
     };
 })();
 </script>
-<script src="engine-9c776bc625286c48.js"></script>
+<script src="engine-ed8e6cf9fc106578.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":34557232,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":34561492,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -3347,8 +3364,10 @@ function fitDistrict() {
         if (failed || !(rect.width>0 && rect.height>0)) return;
         let w=baseWidth, h=baseHeight;
         if (Math.abs(rect.width-rect.height*16/9)>1) {
-            const aspect=Math.min(20/9,Math.max(4/3,rect.width/rect.height));
-            // The full portrait field is 4:3. Keep that ratio exact all
+            const board=document.getElementById('boarding');
+            const playing=board && !board.hidden && board.hasAttribute?.('data-playing');
+            const aspect=Math.min(20/9,Math.max(playing?5/6:4/3,rect.width/rect.height));
+            // The menu / album field is 4:3. Keep that ratio exact all
             // the way through the postcard print (1920 x 1440).
             if(Math.abs(aspect-4/3)<.0001){
                 const unit=Math.floor(Math.sqrt(budget/12));
@@ -3387,7 +3406,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-4a08d664a42d64c6.bin", "pck-4deaac3a0279afcb.bin", "pck-a13de264dc8d5d67.bin", "pck-c321c322cddff81d.bin"]) {
+    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-234ebf72d8952d09.bin", "pck-4deaac3a0279afcb.bin", "pck-a13de264dc8d5d67.bin", "pck-807d944787e796d0.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
