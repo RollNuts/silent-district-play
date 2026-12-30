@@ -1805,7 +1805,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
  <p id="one-trip-note"></p>
 </div>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.89.128</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.89.129</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-board">
@@ -2217,6 +2217,9 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                 (garden || treasures) ? pick(['二つの宝','一の鈴','二の鈴','始発'],['Two relics','First bell','Last bell','First train']) :
                 alternate ? pick(['移動','斬撃','跳躍','回避'],['Move','Cut','Jump','Dodge']) :
                 pick(['駅前広場','空路','天空駅','始発'],['Plaza','Sky line','Station','First train']);
+            const practice=line==='practice',hunt=line==='explore';
+            const moves=practice && guide.startsWith('drill/') ? Number(guide.slice(6))&15 : -1;
+            const pending=moves<0 ? -1 : [1,2,4,8].findIndex(bit=>!(moves&bit));
             stops.forEach((node,i)=>{
                 if(portraitPage){
                     const visible=portraitPage===2 || (portraitPage===1 ? i===1 || i===3 : i===2);
@@ -2235,6 +2238,13 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                     return;
                 }
                 node.firstElementChild.textContent=stations[i];
+                if(moves>=0){
+                    node.toggleAttribute('data-done',!!(moves & (1<<i)));
+                    node.removeAttribute('data-next');
+                    if(i===pending && state==='play')node.setAttribute('aria-current','step');
+                    else node.removeAttribute('aria-current');
+                    return;
+                }
                 // Hands stay on their physical sides. Either can be first.
                 const side=i===0?'ruby':'jade';
                 const done=i===1 ? count===3 : i<3 && (count>=2 || (count===1 && guide.startsWith(side)));
@@ -2244,7 +2254,10 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                 if(watch ? next && count>0 : (receipt?3:leg)===i)node.setAttribute('aria-current','step');
                 else node.removeAttribute('aria-current');
             });
-            const practice=line==='practice',hunt=line==='explore';
+            const drillTip=moves<0 ? pick('斬撃を押したまま、敵へ滑らせる','Hold CUT and drag toward an enemy.') :
+                pick(['左のパッドで移動','斬撃を長押しして連撃','跳躍で空へ','行きたい方向に倒して回避'],
+                     ['Slide the left pad to move.','Hold CUT for a combo.','Tap JUMP to take off.','Steer and tap DODGE.'])[pending]
+                || pick('回避から逆へ切り返して斬撃','Dodge, turn back and cut.');
             const service=practice?pick('稽古','Drill'):hunt?pick('探索','Explore'):pick('夜明けの始発','First light');
             const progress=duel ? pick('十二時の決闘　','Midnight Duel   ')+count+' / 12' : whale ? pick('鐘蟹　','Bell Crab   ')+count+' / 3  ·  '+pick('体力 ','Life ')+guide : watch?(count===3?pick('守り灯','Watch lantern'):pick('夜番の車掌','Night Conductor')):
                 swift?pick('雨燕','Rain Swift')+'　'+count+' / 3':
@@ -2291,7 +2304,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                 dawn:pick('始発が通ります。','The first train is arriving.'),
                 result:pick('もう一度、街の音を探しに。','Take another trip through the district.'),
                 play:hunt?pick('通りを探索して、宝箱を探そう。','Follow the street to a treasure chest.'):
-                    practice?pick('斬撃を押したまま、敵へ滑らせる','Hold CUT and drag toward an enemy.'):''
+                    practice?drillTip:''
             };
             const bearing={left:pick('次の輪は左','Next ring to the left'),
                 right:pick('次の輪は右','Next ring to the right'),
@@ -3436,14 +3449,14 @@ function districtPreview(button, clip, getBus, label) {
             status.setAttribute('role','status');
             panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.89.128',preview);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.89.129',preview);
         }
     };
 })();
 </script>
-<script src="engine-78d4ccf9dcb530d5.js"></script>
+<script src="engine-b0f298661e13c917.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35611408,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35614080,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -3573,7 +3586,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-526e02f4617cc549.bin", "pck-d09be01ca52cc815.bin", "pck-7446473b4bd23eb5.bin", "pck-0f8ced65d45f4913.bin"]) {
+    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-c21d5a66da09f02c.bin", "pck-d09be01ca52cc815.bin", "pck-6494c3ebfa685eab.bin", "pck-d48b7447fdbb7247.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});

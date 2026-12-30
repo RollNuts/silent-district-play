@@ -1,14 +1,14 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089128&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089128)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089129&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089129)**
 
-開発版 0.89.128　／　1人用　／　1回 3分20秒
+開発版 0.89.129　／　1人用　／　1回 3分20秒
 
 > 西の鐘と東の鐘、どちらへ飛ぶ？　ティアが空で拾った音と、最後の一太刀。帰りの切符を開くと、その旅が十二音の曲になる。
 
-**ティアをすぐ動かすなら**　「稽古 0:45」→「飛翔連斬」。左手で走りながら、右手で斬撃を長押し。空に上がったら逆方向に回避。PC は T → 1 → Enter、移動は WASD、斬撃は J、回避は Space。
+**ティアをすぐ動かすなら**　「稽古 0:45」→「飛翔連斬」。右へ回避したら、すぐに左へ戻して斬撃。回避の終わり際に跳ぶのも試せます。縦画面ではティアが動くたび、試した技の印が水色に変わります。
 
-今回は、振り向きざまに着地する足の踏み替えと、縦画面の稽古でティアと敵を追うカメラを調整しました。手前の銀の線が歩ける範囲の目印です。
+PC は T → 1 → Enter。D と Space で右へ回避、A と J で左へ切り返します。跳躍は K。
 
 ## 最初の一戦
 
@@ -16,11 +16,11 @@
 2. **斬る。** 最初の敵の足元が白くなったら、斬撃を長押しして連撃。PC は **J**。左へ払ってすぐ「回避」で、その方向へ抜けられる。
 3. **鐘へ飛ぶ。** 翼が開いたら斬撃を離す。「星落とし」を押したまま、左手のパッドか右手のスライドで鐘を選ぶ。PC は **K** と **A / D**。途中で選び直せる。鐘の名前が出たら離そう。二つの鐘が響いたら、広場の中央の光へ。
 
-**塔で潮鯉が現れたら**　足を止め、金に光った鯉を一度タップ。画面の「回避」を矢印の方向へ払っても、波を返せます。見送ったら、護衛が白くなった瞬間に斬撃。封印が開いたら「星落とし」を長押しして離します。
+**塔で潮鯉が現れたら**　足を止めて待ちます。金に光ったら鯉を一度タップ。回避ボタンを矢印の方向へ払っても波を返せます。見送ったら、護衛が白くなった瞬間に斬撃。封印が開いたら「星落とし」を長押しして離します。
 
 最後の梟は、金なら **回避**（Space）、白なら **斬撃**（J）。ボタンの縁が光ったら一度だけ押す。左右の針を直接タップしてもOK。ひと息つくなら一時停止（Esc）。
 
-**English**　Move with WASD or drag on the left. Hold CUT (J) on white, dodge (Space) on gold. Dodge can interrupt an ordinary attack, even in the air. When Tia spreads her wings, let go of CUT. Hold Dive (K), steer with the left stick or slide your finger on Dive. You can switch sides until you let go. Ring both bells, then head into the light at the centre of the square. At the tower, stop and tap the koi on gold. At the owl, press once as the rim lights up. Your flight through the rings shapes the music on your ticket.
+**English**　Move with WASD or drag on the left. In the 45-second drill try D + Space, then A + J to cut back. K jumps. Hold CUT (J) on white, dodge (Space) on gold. Dodge can interrupt an ordinary attack, even in the air. When Tia spreads her wings, let go of CUT. Hold Dive (K), steer with the left stick or slide your finger on Dive. You can switch sides until you let go. Ring both bells, then head into the light at the centre of the square. At the tower, stop and tap the koi on gold. At the owl, press once as the rim lights up. Your flight through the rings shapes the music on your ticket.
 
 **広域一閃**　稽古でもう一つの技を試すなら、群れを引き寄せてから一振り。PC は T → 2 → Enter。画面の「稽古へ」で技選びに戻り、「本編へ」で街へ。
 
