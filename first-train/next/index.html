@@ -1750,7 +1750,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
  <p id="one-trip-note"></p>
 </div>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.83.113</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.85.117</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-board">
@@ -3293,14 +3293,14 @@ function districtPreview(button, clip, getBus, label) {
             status.setAttribute('role','status');
             panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.83.113',preview);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.85.117',preview);
         }
     };
 })();
 </script>
-<script src="engine-03e2f01b6b4c64b8.js"></script>
+<script src="engine-c7f0741fffa265ac.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":34942596,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35124388,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -3430,7 +3430,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-6ef200f01e5eca43.bin", "pck-4712aeaf84dc3c4c.bin", "pck-09af21499836ba5c.bin", "pck-c72b911bd6e27df4.bin"]) {
+    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-73c73bc902cae854.bin", "pck-01f6a56e609c7251.bin", "pck-efab946cdcb0535f.bin", "pck-cd1724ecfecb8ff5.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
