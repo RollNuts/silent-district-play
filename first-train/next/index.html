@@ -1750,7 +1750,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
  <p id="one-trip-note"></p>
 </div>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.80.112</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.83.113</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-board">
@@ -2606,12 +2606,24 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
         if (slide?.active) return;
         steer(x,y);
     }
-    function steer(x,y,source='move') {
+    function steer(x,y,source='move',arrow=null) {
         if (!Number.isFinite(x) || !Number.isFinite(y)) return;
-        // Broad cardinal sectors make long straight bridge crossings comfortable.
-        const speed=Math.hypot(x,y);
-        if (Math.abs(x)<Math.abs(y)*.28) { x=0; y=Math.sign(y)*speed; }
-        else if (Math.abs(y)<Math.abs(x)*.28) { y=0; x=Math.sign(x)*speed; }
+        // A narrow straight lane, then a cubic tangent to free aim. Preserve
+        // the thumb's speed and respond on this event, even on a reversal.
+        // Keep the native right thumb in touch_controls.gd in sync.
+        const horizontal=Math.abs(x)>=Math.abs(y);
+        const major=horizontal?x:y, minor=horizontal?y:x;
+        if (Math.abs(minor)<.75*Math.abs(major)) {
+            const u=Math.max(0,(Math.abs(minor/major)-.18)/.57);
+            const slope=u*u*(.75*(3-2*u)+.57*(u-1));
+            const speed=arrow?1:Math.hypot(x,y);
+            const length=speed/Math.hypot(1,slope);
+            const along=Math.sign(major)*length;
+            const across=slope?Math.sign(minor)*length*slope:0;
+            x=horizontal?along:across;
+            y=horizontal?across:along;
+        }
+        if (arrow) arrow.style.setProperty('--bearing',Math.atan2(x,-y)+'rad');
         place(x,y);
         send(source,x,y);
     }
@@ -2640,11 +2652,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
         }
         slide.active=true;
         slide.el.toggleAttribute('data-aim',true);
-        const x=Math.abs(dx)<Math.abs(dy)*.28 ? 0 : dx;
-        const y=Math.abs(dy)<Math.abs(dx)*.28 ? 0 : dy;
-        slide.el.style.setProperty('--bearing',Math.atan2(x,-y)+'rad');
-        const norm=Math.hypot(x,y);
-        steer(x/norm,y/norm,slide.key==='jump'?'aim':'move');
+        steer(dx/distance,dy/distance,slide.key==='jump'?'aim':'move',slide.el);
     }
     function release(el,key,aborted) {
         if(!held.has(key)) return;
@@ -3285,14 +3293,14 @@ function districtPreview(button, clip, getBus, label) {
             status.setAttribute('role','status');
             panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.80.112',preview);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.83.113',preview);
         }
     };
 })();
 </script>
-<script src="engine-05a13a62c080a5c7.js"></script>
+<script src="engine-03e2f01b6b4c64b8.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":34722608,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":34942596,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -3422,7 +3430,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-ceb6e427f9806a7b.bin", "pck-4deaac3a0279afcb.bin", "pck-e53042a24f51a01f.bin", "pck-52ece44562f4b2a6.bin"]) {
+    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-6ef200f01e5eca43.bin", "pck-4712aeaf84dc3c4c.bin", "pck-09af21499836ba5c.bin", "pck-c72b911bd6e27df4.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
