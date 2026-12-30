@@ -1768,7 +1768,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
  <p id="one-trip-note"></p>
 </div>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.86.119</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.86.120</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-board">
@@ -2950,7 +2950,11 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             const vault=active && mode<2 && lead===15;
             jump.toggleAttribute('data-vault',vault);
             const impact=active && mode<2 && lead===16;
-            if(vault || impact) lead=2;
+            const bird=active && mode===1 && lead===17;
+            const wave=active && mode===1 && lead===18;
+            jump.toggleAttribute('data-bird',bird);
+            jump.toggleAttribute('data-wave',wave);
+            if(vault || impact || bird || wave) lead=2;
             const wire=active && mode<2 && lead>=2 && lead<=4;
             panel.toggleAttribute('data-pool',active && garden>=2);
             const gardenLeap=active && garden===2;
@@ -3017,7 +3021,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             const flight=mode===3;
             jump.hidden=flight;
             jump.toggleAttribute('data-ready',mode===1 || mode===2);
-            if (mode===1 && !leap) words[3]=japanese?'星落とし':'Dive';
+            if (mode===1 && (!leap || bird || wave)) words[3]=japanese?'星落とし':'Dive';
             if (mode===2) words[3]=japanese?'離す':'Drop';
             if (focus===1 || focus===9 || focus===11 || focus===13) words[3]=japanese?'待つ':'Hold';
             if (focus===3) words[3]=japanese?'閉じた':'Shut';
@@ -3051,7 +3055,9 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                 : mode===1 || mode===2
                 ? (japanese?'星落とし。押したまま狙い、離して着地':'Starfall. Drag to aim, release to dive.')
                 : words[3];
-            jump.setAttribute('aria-label',vault ? (japanese?'跳躍。長押しで角跳び、鐘を狙って離す':'Hold Jump to vault the ram. Release over the bell.')
+            jump.setAttribute('aria-label',bird ? (japanese?'星落とし。今長押しでカワセミを追い、金で離す':'Hold Dive now to follow the bird. Release on gold.')
+                : wave ? (japanese?'星落とし。今長押しで波を跳び、金で離す':'Hold Dive now to jump the wave. Release on gold.')
+                : vault ? (japanese?'跳躍。長押しで角跳び、鐘を狙って離す':'Hold Jump to vault the ram. Release over the bell.')
                 : impact ? (japanese?'跳躍。今タップして跳び越す':'Tap Jump now to leap over the attack.')
                 : gardenLeap ? (japanese?'跳躍。金の波を跳ぶ':'Jump over the golden wave.')
                 : garden===1 ? (japanese?'跳躍。長押しで月の庭へ':'Hold Jump for the Moon Garden.') : leap
@@ -3364,14 +3370,14 @@ function districtPreview(button, clip, getBus, label) {
             status.setAttribute('role','status');
             panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.86.119',preview);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.86.120',preview);
         }
     };
 })();
 </script>
-<script src="engine-d4b455a1100d2596.js"></script>
+<script src="engine-dbc94d0ebeee4a05.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35134308,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35458096,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -3501,7 +3507,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-8b38cb8cb319f5a6.bin", "pck-f3041acfd306ea0c.bin", "pck-208f8b6cce38f722.bin", "pck-6aabe48306cb47af.bin"]) {
+    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-4b9d46a48e8178f7.bin", "pck-d09be01ca52cc815.bin", "pck-6fee6faa7d2ffe1c.bin", "pck-0b6f9b637c6b5bed.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
