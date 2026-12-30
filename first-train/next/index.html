@@ -2506,6 +2506,14 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     const zone = document.getElementById('zone');
     let origin=null;
     let fieldDrag=false;
+    // A fast roll across two thumbs can straddle a physics sample.
+    // Keep only a firm, clean lift for two 30 Hz frames. No timer,
+    // extra walking step, held input or delayed action.
+    let roll=null, freeTurn=false;
+    function abandonRoll() {
+        roll=null;
+        if (origin) origin.canRoll=false;
+    }
     let opening=null;
     const arrows = walk.querySelectorAll('i');
     // Clip the recovery stroke to an exact twelfth. At 60% radius
@@ -2518,6 +2526,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     const controls = [[walk,'move'],[document.getElementById('cut'),'attack'],
         [document.getElementById('evade'),'evade'],[document.getElementById('jump'),'jump']];
     const jump = document.getElementById('jump');
+    const evadeButton = controls[2][0];
     const held = new Map();
     // A press anywhere on CUT starts at neutral. The active contact can
     // slide on the glass even if the player cannot reach the left arrows.
@@ -2570,7 +2579,9 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             // A near miss counts as a press on the rim. Farther away,
             // the finger starts at rest wherever it touched the left field.
             const fixed=Math.hypot(e.clientX-x,e.clientY-y)<=r+16;
-            origin={x:fixed?x:e.clientX,y:fixed?y:e.clientY,r,fixed,reach:1,surface:walk,started:e.timeStamp};
+            origin={x:fixed?x:e.clientX,y:fixed?y:e.clientY,r,fixed,reach:1,surface:walk,started:e.timeStamp,
+                canRoll:freeTurn && !fieldDrag && contact===null && (held.size===1
+                    || (held.size===2 && held.has('attack') && !slide?.engaged))};
             fieldDrag=false;
             bearing.hidden=fixed;
         }
@@ -2626,6 +2637,10 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             y=horizontal?across:along;
         }
         if (arrow) arrow.style.setProperty('--bearing',Math.atan2(x,-y)+'rad');
+        if (origin && origin.canRoll && !arrow) {
+            origin.dx=x;
+            origin.dy=y;
+        }
         place(x,y);
         send(source,x,y);
     }
@@ -2652,6 +2667,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             restSlide(true);
             return;
         }
+        abandonRoll();
         slide.engaged=true;
         slide.active=true;
         slide.el.toggleAttribute('data-aim',true);
@@ -2659,6 +2675,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     }
     function release(el,key,aborted) {
         if(!held.has(key)) return;
+        if (aborted) abandonRoll();
         const id=held.get(key);
         held.delete(key);
         el.removeAttribute('data-on');
@@ -2715,6 +2732,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
         else send('glass_cancel',0,0);
     }
     function stop() {
+        abandonRoll();
         finishGlass();
         if (!held.size && !fieldDrag) return;
         if (fieldDrag) {
@@ -2742,6 +2760,8 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
         const begin=e=>{
             if(panel.hidden || (e.pointerType==='mouse' && e.button!==0)) return;
             e.preventDefault();
+            const lift=roll;
+            abandonRoll();
             if(held.has(key)) return;
             held.set(key,e.pointerId);
             el.toggleAttribute('data-on',true);
@@ -2758,6 +2778,14 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                 }
                 if ((flightMode || tideMode) && key==='evade' && !held.has('move')) {
                     turnOrigin={x:e.clientX,y:e.clientY,width:Math.max(1,el.getBoundingClientRect().width)};
+                }
+                if (key==='evade' && freeTurn && lift && held.size===1 && !fieldDrag && contact===null
+                        && e.timeStamp>lift.at && e.timeStamp-lift.at<=67) {
+                    // Use the same on-press bearing as simultaneous fingers.
+                    // main._sample_step consumes it on the street only. Both
+                    // edges are synchronous and the stick is neutral on return.
+                    send('move',lift.x,lift.y);
+                    send('move',0,0);
                 }
                 // On press, tell the engine when even a centred stick
                 // owns the turn. On lift, the third value means cancel.
@@ -2776,6 +2804,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     }
     function end(e) {
         finishGlass(e);
+        if (e.type==='pointercancel') abandonRoll();
         if (e.type==='pointerup' && held.get('evade')===e.pointerId) turn(e);
         // A fast flick can cross the dead zone only on pointerup. Earlier
         // samples still inside it are not a choice of direction. Do not
@@ -2786,6 +2815,11 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             if (origin && !origin.engaged && !slide?.active && held.get('move')===e.pointerId
                     && e.timeStamp>=origin.started && e.timeStamp-origin.started<150
                     && Math.hypot(e.clientX-origin.x,e.clientY-origin.y)>=origin.r*.28) direct(e);
+            if (origin?.canRoll && held.get('move')===e.pointerId && origin.moving
+                    && e.timeStamp>=origin.started && e.timeStamp-origin.started<150
+                    && Math.hypot(origin.dx,origin.dy)>=.5-1e-6) {
+                roll={x:origin.dx,y:origin.dy,at:e.timeStamp};
+            }
         }
         for (const [el,key] of controls) {
             if(held.get(key)===e.pointerId) release(el,key,e.type!=='pointerup');
@@ -2807,6 +2841,10 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             if (!mobile || !window.PointerEvent || !walk.setPointerCapture) return false;
             if (!send) {
                 controls.forEach(([el,key])=>listen(el,key));
+                window.addEventListener('pointerdown',e=>{
+                    if (!evadeButton.contains(e.target)) abandonRoll();
+                },true);
+                window.addEventListener('keydown',abandonRoll,true);
                 glass.addEventListener('pointerdown',startGlass);
                 glass.addEventListener('lostpointercapture',e=>{
                     if (origin?.surface===glass && held.get('move')===e.pointerId) release(walk,'move',true);
@@ -2840,6 +2878,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             return width>0 ? walk.getBoundingClientRect().width*.24/width : 0;
         },
         fieldStick(x,y) {
+            abandonRoll();
             if (panel.hidden || held.has('move')) return;
             if (fieldDrag && !x && !y && slide) rebaseSlide();
             fieldDrag=!!(x||y);
@@ -2877,6 +2916,8 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             flightMode=active && mode===3 && !clock;
             // ThumbTurn.TIDE + the eight-way bearing of the current crest.
             tideMode=active && mode<2 && cue>=2 && rest===0 && Number.isInteger(lead) && lead>=5 && lead<13;
+            freeTurn=active && mode<2 && !tideMode && !garden && !travel;
+            if (!freeTurn) abandonRoll();
             if (!flightMode && !tideMode) turnOrigin=null;
             panel.toggleAttribute('data-flight',flightMode || clock);
             const evade=controls[2][0];
