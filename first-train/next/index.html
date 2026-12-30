@@ -2570,7 +2570,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             // A near miss counts as a press on the rim. Farther away,
             // the finger starts at rest wherever it touched the left field.
             const fixed=Math.hypot(e.clientX-x,e.clientY-y)<=r+16;
-            origin={x:fixed?x:e.clientX,y:fixed?y:e.clientY,r,fixed,reach:1,surface:walk};
+            origin={x:fixed?x:e.clientX,y:fixed?y:e.clientY,r,fixed,reach:1,surface:walk,started:e.timeStamp};
             fieldDrag=false;
             bearing.hidden=fixed;
         }
@@ -2602,6 +2602,8 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
         if (!moving) x=y=0;
         if (slide && moving) restSlide(false);
         if (slide && origin.moving && !moving) rebaseSlide();
+        // Half stick (.08 dead zone + .40 × .5) commits a dodge heading.
+        if (len>=.28) origin.engaged=true;
         origin.moving=moving;
         if (slide?.active) return;
         steer(x,y);
@@ -2634,12 +2636,12 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
         if (notify && !origin?.moving && !fieldDrag) steer(0,0);
     }
     function rebaseSlide() {
+        slide.engaged=true;
         slide.x=slide.lastX;
         slide.y=slide.lastY;
     }
     function glide(e) {
         if (!slide || !Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
-        slide.sampled=true;
         slide.lastX=e.clientX;
         slide.lastY=e.clientY;
         if (origin?.moving || fieldDrag) return;
@@ -2650,6 +2652,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             restSlide(true);
             return;
         }
+        slide.engaged=true;
         slide.active=true;
         slide.el.toggleAttribute('data-aim',true);
         steer(dx/distance,dy/distance,slide.key==='jump'?'aim':'move',slide.el);
@@ -2774,9 +2777,16 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     function end(e) {
         finishGlass(e);
         if (e.type==='pointerup' && held.get('evade')===e.pointerId) turn(e);
-        // A quick flick can arrive as just down/up on a slow frame.
-        if (e.type==='pointerup' && slide && !slide.sampled && held.get(slide.key)===e.pointerId
-                && e.timeStamp-slide.started<150) glide(e);
+        // A fast flick can cross the dead zone only on pointerup. Earlier
+        // samples still inside it are not a choice of direction. Do not
+        // reinterpret a real drag, a handover or an interrupted contact.
+        if (e.type==='pointerup' && !panel.hidden) {
+            if (slide && !slide.engaged && held.get(slide.key)===e.pointerId
+                    && e.timeStamp>=slide.started && e.timeStamp-slide.started<150) glide(e);
+            if (origin && !origin.engaged && !slide?.active && held.get('move')===e.pointerId
+                    && e.timeStamp>=origin.started && e.timeStamp-origin.started<150
+                    && Math.hypot(e.clientX-origin.x,e.clientY-origin.y)>=origin.r*.28) direct(e);
+        }
         for (const [el,key] of controls) {
             if(held.get(key)===e.pointerId) release(el,key,e.type!=='pointerup');
         }
