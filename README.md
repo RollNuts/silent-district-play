@@ -1,15 +1,15 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/next/?v=085118-3&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/next/?v=085118-3)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/next/?v=086119&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/next/?v=086119)**
 
-開発版 0.85.118　操作改訂 3　／　1人用　／　1回 3分20秒
+開発版 0.86.119　／　1人用　／　1回 3分20秒
 
 > 西の鐘と東の鐘、どちらへ飛ぶ？　ティアが空で拾った音と、最後の一太刀。帰りの切符を開くと、その旅が十二音の曲になる。
 
 ## 最初の一戦
 
 1. **走る。** 左下の矢印を押すか、画面左の空いたところから指を滑らせる。PC は **WASD**。
-2. **斬る。** 最初に突っ込んでくる敵の足元が白くなったら、斬撃を一度。PC は **J**。押し続けると連撃。走りながらでも斬れる。左を払ってすぐ「回避」を押すと、その方向へ抜けられる。
+2. **斬る。** 最初に突っ込んでくる敵の足元が白くなったら、斬撃を一度。PC は **J**。走ったまま長押しで連撃。左へ払ってすぐ「回避」で、その方向へ抜けられる。
 3. **鐘へ飛ぶ。** 翼が開いたら「星落とし」を押したまま行きたい方に滑らせて、金色で離す。PC は **K** を押しながら **A** か **D**。二つの鐘が響いたら、広場の中央の光へ。
 
 敵の合図が金なら **回避**（Space）。白なら **斬撃**（J）。梟にはティアの左右に出る針を直接タップしてもいい。ひと息つくなら一時停止（Esc）。

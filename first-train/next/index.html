@@ -430,7 +430,7 @@ progress::-moz-progress-bar{background:linear-gradient(90deg,#53b6b5,#ffedc6)}
 #district-pad #jump[data-ready][data-quintet],#district-pad #jump[data-ready][data-bell]{--inlay:#724327;background:#ffdb8e;color:#271d13;
   box-shadow:0 0 0 3px #ffe2ad,inset 0 0 0 2px #be8046}
 #district-pad #jump[data-ready][data-wait]{--inlay:#724327;background:#f2c681;color:#272039}
-#district-pad #jump[data-ready][data-knot],#district-pad #jump[data-ready][data-hive],#district-pad #jump[data-ready][data-wing]{--inlay:#174965;background:#fff;color:#13243b;border-color:#122838;
+#district-pad #jump[data-ready][data-plain],#district-pad #jump[data-ready][data-knot],#district-pad #jump[data-ready][data-hive],#district-pad #jump[data-ready][data-wing]{--inlay:#174965;background:#fff;color:#13243b;border-color:#122838;
   box-shadow:0 0 0 4px #fff,inset 0 0 0 2px #91dbda}
 #district-pad #jump[data-ready][data-sealed],#district-pad #jump[data-ready][data-shut]{--inlay:#612335;background:#ffa497;color:#321829}
 #district-pad #jump{--aim-size:var(--key-size)}
@@ -484,18 +484,21 @@ progress::-moz-progress-bar{background:linear-gradient(90deg,#53b6b5,#ffedc6)}
 #boarding[hidden],#boarding [hidden],body:has(#boarding:not([hidden])) #rotate{display:none}
 #boarding{position:fixed;inset:var(--top) var(--right) var(--bottom) var(--left);height:var(--safe-h);pointer-events:none;
   z-index:2;color:#f9f5e6;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-body{--field-h:calc(var(--safe-w)*.5625)}
+body{--field-h:calc(var(--safe-w)*.5625);--stage-shift:0px}
 body:has(#canvas[data-wide]){
   --field-h:clamp(calc(var(--safe-w)*.5625),calc(var(--safe-h) - 400px),calc(var(--safe-w)*.75))}
 /* Only the live stage gets a taller lens. Keep menus, postcards and
-   prints on their original 4:3 plate. Reserve the hint and both thumbs. */
+   prints on their original 4:3 plate. A short phone or browser toolbar
+   costs up to 48px of sky. Keep the same space below for the hint,
+   both thumbs and the OS home indicator. Never stretch the picture. */
 body:has(#canvas[data-wide]):has(#boarding[data-playing]:not([hidden])){
-  --field-h:clamp(calc(var(--safe-w)*.5625),calc(var(--safe-h) - 352px),calc(var(--safe-w)*1.2))}
-body:has(#boarding:not([hidden])) #canvas{height:var(--field-h);transform:translateY(calc((var(--field-h) - var(--safe-h))*.1))}
+  --field-h:clamp(calc(var(--safe-w)*.5625),calc(var(--safe-h) - 304px),calc(var(--safe-w)*1.2));
+  --stage-shift:clamp(0px,calc((352px - var(--safe-h) + var(--field-h))*.6),28.8px)}
+body:has(#boarding:not([hidden])) #canvas{height:var(--field-h);transform:translateY(calc((var(--field-h) - var(--safe-h))*.1 - var(--stage-shift)))}
 #board-sky,#board-base{position:absolute;left:0;width:100%;overflow:hidden;container-type:size}
-#board-sky{top:0;height:calc((var(--safe-h) - var(--field-h))*.4);container-name:sky;background:#08152b;
+#board-sky{top:0;height:calc((var(--safe-h) - var(--field-h))*.4 - var(--stage-shift));container-name:sky;background:#08152b;
   border-bottom:1px solid #f8ce88}
-#board-base{bottom:0;height:calc((var(--safe-h) - var(--field-h))*.6);container-name:floor;
+#board-base{bottom:0;height:calc((var(--safe-h) - var(--field-h))*.6 + var(--stage-shift));container-name:floor;
   background:radial-gradient(ellipse 82% 75% at 50% 6%,#15415b7a,transparent),
     linear-gradient(#0b1d32,#071427 72%,#101f33);border-top:1px solid #c5ac82;
   display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(12px,3.5vh,32px)}
@@ -770,6 +773,12 @@ body:has(#boarding:not([hidden])) #canvas{height:var(--field-h);transform:transl
 #boarding[data-playing] #board-copy{height:calc(100% - 211px);align-content:center;min-height:46px}
 #boarding[data-playing][data-snug] #board-copy{height:calc(100% - 160px)}
 #boarding[data-playing] :is(#board-choices,#board-landscape){display:none}
+/* A keyboard or controller can take over in portrait. Reclaim the
+   shelves reserved for the two thumb controls until they return. */
+body:has(#district-pad[hidden]) #boarding[data-playing]:not([data-express]) #board-base{
+  justify-content:center;gap:clamp(14px,3vh,32px)}
+body:has(#district-pad[hidden]) #boarding[data-playing]:not([data-express]) #board-copy{height:auto}
+body:has(#district-pad[hidden]) #boarding[data-playing]:not([data-express]) #board-landscape{display:flex}
 #boarding[data-warn] #board-tip{color:#ffda8e;font-weight:650}
 /* The portrait book shares the colour, instant and shape of the
    signal on the model. No CSS timer or delayed transition. */
@@ -801,6 +810,15 @@ body:has(#boarding:not([hidden])) #canvas{height:var(--field-h);transform:transl
   #board-track li{padding-top:24px}
   #tram{height:calc(100% - 38px)}
   #boarding #board-stop{top:2px}
+}
+@container sky (height < 116px){
+  #boarding[data-playing] #board-label{top:4px}
+  #boarding[data-playing] #board-title{margin-top:1px;line-height:1.25}
+  #boarding[data-playing] #board-track{height:40px;--rail:clamp(11.5px,3.3cqw,14px)}
+  #boarding[data-playing]:not([data-watch]) #board-track li{padding-top:19px}
+  #boarding[data-playing]:not([data-watch]) #board-track li::before,
+  #boarding[data-playing] #board-track li::after{top:10px}
+  #boarding[data-playing][data-watch] #board-track{--lamp:18px}
 }
 @container floor (height < 329px){
   #boarding[data-playing] #board-chime{display:none}
@@ -1750,7 +1768,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
  <p id="one-trip-note"></p>
 </div>
 <noscript>JavaScript is required to play.</noscript>
-<div id="credits"><span>RollNuts　/　PLAYTEST 0.85.118</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
+<div id="credits"><span>RollNuts　/　PLAYTEST 0.86.119</span><a href="NOTICE.txt" target="_blank" rel="noopener">Credits</a></div>
 </main>
 </div>
 <script id="district-board">
@@ -1813,7 +1831,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
         const width=innerWidth-parseFloat(style.left)-parseFloat(style.right);
         const enabled=width>=285 && width/height<=.8 && height-width*.5625>=294;
         const playing=card.hasAttribute('data-playing');
-        const room=playing?352:400;
+        const room=playing?304:400;
         const maxHeight=width*(playing?1.2:.75);
         const fieldHeight=field.hasAttribute('data-wide')?Math.max(width*.5625,Math.min(height-room,maxHeight)):width*.5625;
         card.toggleAttribute('data-snug',height-fieldHeight<455);
@@ -2953,6 +2971,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             jump.toggleAttribute('data-quintet',focus===12);
             jump.toggleAttribute('data-coil',focus===13);
             jump.toggleAttribute('data-knot',focus===14);
+            jump.toggleAttribute('data-plain',focus===15);
             jump.toggleAttribute('data-sealed',focus===6);
             jump.toggleAttribute('data-furl',focus===7);
             jump.toggleAttribute('data-hive',focus===8);
@@ -3024,6 +3043,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                 : focus===12 ? (japanese?'今離して五重奏。翼が戻る':'Release now for a Quintet to restore Dive.')
                 : focus===13 ? (japanese?'波結び。海馬の尾が白くなったら離す':'Tide Knot. Release when the tail turns white.')
                 : focus===14 ? (japanese?'今離して波結び':'Release now for Tide Knot.')
+                : focus===15 ? (japanese?'離して鐘を鳴らす':'Release to ring the bell.')
                 : focus===9 ? (japanese?'押し続けて、宝珠が金になったら離す':'Keep holding. Release when the pearl turns gold.')
                 : focus===10 ? (japanese?'今離して珠返し':'Release now for Pearl Turn.')
                 : focus===8 ? (japanese?'灯蜂を捉えた。離して花渡り':'Lantern bees in sight. Release to dive and fly again.')
@@ -3344,14 +3364,14 @@ function districtPreview(button, clip, getBus, label) {
             status.setAttribute('role','status');
             panel.append(record,status,link,preview);
             document.body.append(panel);
-            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.85.118',preview);
+            districtRecorder(document.getElementById('canvas'),()=>bus,record,link,status,'0.86.119',preview);
         }
     };
 })();
 </script>
-<script src="engine-a0605cf1004571b9.js"></script>
+<script src="engine-d4b455a1100d2596.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35129076,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35134308,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -3429,7 +3449,7 @@ function setStatusMode(mode) {
     screenCanvas.focus({preventScroll:true});
 }
 // Canvas Resize Policy is None. Match the drawing buffer to the actual
-// camera window, from 4:3 to 20:9, within the original pixel budget.
+// camera window, from 5:6 to 20:9, within the original pixel budget.
 // The two capture paths must stay at 16:9 even if the device rotates.
 function fitDistrict() {
     if (GODOT_CONFIG.args?.length || typeof ResizeObserver!=='function') return;
@@ -3481,7 +3501,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-691e4a0fc4e1c99c.bin", "pck-f3041acfd306ea0c.bin", "pck-48dc4cc61818860e.bin", "pck-85d72f05ec4402bd.bin"]) {
+    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-8b38cb8cb319f5a6.bin", "pck-f3041acfd306ea0c.bin", "pck-208f8b6cce38f722.bin", "pck-6aabe48306cb47af.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
