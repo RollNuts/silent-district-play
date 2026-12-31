@@ -2906,7 +2906,8 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             try { el.setPointerCapture(e.pointerId); } catch { /* window listeners still release */ }
             if (key==='move') {
                 turnOrigin=null;
-                restSlide(false);
+                // Landing at rest must not cancel a live Cut or Dive.
+                // direct() hands over on the first actual left step.
                 direct(e,true);
             } else {
                 if ((key==='attack' && !held.has('jump')) || key==='jump') {
