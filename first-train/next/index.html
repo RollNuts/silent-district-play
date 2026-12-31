@@ -2655,6 +2655,13 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     const jump = document.getElementById('jump');
     const evadeButton = controls[2][0];
     const held = new Map();
+    // A fresh Cut can overlap a still-held stick in either order.
+    // Keep a committed stride. A resting or lifted thumb has no intent.
+    // glide(), a cancellation and a third contact still disarm it.
+    function newContact(cut) {
+        if (cut && origin?.moving && origin.engaged && held.size===1 && held.has('move')) roll=null;
+        else abandonRoll();
+    }
     // A press anywhere on CUT starts at neutral. The active contact can
     // slide on the glass even if the player cannot reach the left arrows.
     let slide = null;
@@ -2918,7 +2925,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             if(panel.hidden || (e.pointerType==='mouse' && e.button!==0)) return;
             e.preventDefault();
             const lift=roll;
-            abandonRoll();
+            newContact(key==='attack');
             if(held.has(key)) return;
             held.set(key,e.pointerId);
             el.toggleAttribute('data-on',true);
@@ -3029,7 +3036,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             if (!send) {
                 controls.forEach(([el,key])=>listen(el,key));
                 window.addEventListener('pointerdown',e=>{
-                    if (!evadeButton.contains(e.target)) abandonRoll();
+                    if (!evadeButton.contains(e.target)) newContact(controls[1][0].contains(e.target));
                 },true);
                 window.addEventListener('keydown',abandonRoll,true);
                 glass.addEventListener('pointerdown',startGlass);
