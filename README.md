@@ -1,8 +1,8 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089150/?v=089150&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089150/?v=089150)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089151/?v=089151&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089151/?v=089151)**
 
-試遊版 0.89.150　／　二つの鐘を渡り、始発まで　／　1人用　／　1回 3分20秒
+試遊版 0.89.151　／　二つの鐘を渡り、始発まで　／　1人用　／　1回 3分20秒
 
 > 西の鐘と東の鐘、どちらへ飛ぶ？　ティアが空で拾った音と、最後の一太刀。帰りの切符を開くと、その旅が十二音の曲になる。
 
@@ -18,6 +18,8 @@
 2. **斬る。** 最初の敵の足元が白くなったら、斬撃を長押しして連撃。PC は **J**。左へ払ってすぐ「回避」で、その方向へ抜けられる。
 3. **鐘へ飛ぶ。** 翼が開いたら斬撃を離す。「星落とし」を押したまま、左手のパッドか右手のスライドで鐘を選ぶ。PC は **K** と **A / D**。途中で選び直せる。鐘の名前が出たら離そう。行き先が決まっていれば、星落としを左右に短く払っても飛べます。二つの鐘が響いたら、広場の中央の光へ。
 
+**七つの光輪**　行きたい輪をタップ。PC は左右と Space で旋回。白い点は今の位置、ひし形は手を離したときに輪を通る位置です。最初は加速せず、ティアが片膝を引いて曲がるところを見てみてください。
+
 **塔で潮鯉が現れたら**　斬撃を離し、足を止めます。「今だ」の金色で回避を一度だけ押すか、光った鯉をタップ。回避ボタンを矢印の方向へ払っても波を返せます。見送ったら、護衛が白くなった瞬間に斬撃。封印が開いたら「星落とし」を長押しして離します。
 
 最後の梟が現れたら、斬撃をいったん離す。金なら **回避**（Space）、白なら **斬撃**（J）。ボタンの縁が光ったら一度だけ押す。左右の針を直接タップしてもOK。ひと息つくなら一時停止（Esc）。
@@ -30,11 +32,11 @@
 
 光の点滅とカメラの動きがあります。スマホ向けは画面パッド付きの軽量表示です。どちらも表題にいるティアがそのまま戦闘に参加します。
 
-RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089150/NOTICE.txt)
+RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089151/NOTICE.txt)
 
 ---
 
-前の試遊版　[0.89.149](https://rollnuts.github.io/silent-district-play/first-train/089149/?v=089149)　／　[0.89.148](https://rollnuts.github.io/silent-district-play/first-train/089148/?v=089148)　／　[0.89.146](https://rollnuts.github.io/silent-district-play/first-train/089146/?v=089146)　／　[0.89.135](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089135&grip=9)
+前の試遊版　[0.89.150](https://rollnuts.github.io/silent-district-play/first-train/089150/?v=089150)　／　[0.89.149](https://rollnuts.github.io/silent-district-play/first-train/089149/?v=089149)　／　[0.89.148](https://rollnuts.github.io/silent-district-play/first-train/089148/?v=089148)　／　[0.89.146](https://rollnuts.github.io/silent-district-play/first-train/089146/?v=089146)　／　[0.89.135](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089135&grip=9)
 
 <details>
 <summary>以前の試遊版 0.8.8 と遊び方　／　Earlier prototype</summary>
