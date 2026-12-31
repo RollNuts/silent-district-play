@@ -1,10 +1,12 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089135&pad=1&lite=1&grip=9)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089135&grip=9)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089146/?v=089146&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089146/?v=089146)**
 
-開発版 0.89.135　／　斬り込んで、横へ抜ける　／　1人用　／　1回 3分20秒
+試遊版 0.89.146　／　駆け抜けて、振り向きざまに斬る　／　1人用　／　1回 3分20秒
 
 > 西の鐘と東の鐘、どちらへ飛ぶ？　ティアが空で拾った音と、最後の一太刀。帰りの切符を開くと、その旅が十二音の曲になる。
+
+**縦画面で路地を走る**　画面左の空いたところから指を横へ。走り続けると、進む方向が少し広く見えます。背後で琥珀色の輪が縮み始めたら、足を止めて斬り返すか、横に抜けるか。
 
 **走り斬りから回避**　左のパッドで前へ走り、右手で「斬撃」。左親指を横に払って離したら、すぐに「回避」。斬撃を先に押したときも、走り出してから押したときも、払った側に抜けられます。
 
@@ -32,9 +34,11 @@ PC は T → 1 → Enter。A で走り、離した直後に J で左へ一太刀
 
 光の点滅とカメラの動きがあります。スマホ向けは画面パッド付きの軽量表示です。どちらも表題にいるティアがそのまま戦闘に参加します。
 
-RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/next/NOTICE.txt)
+RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089146/NOTICE.txt)
 
 ---
+
+前の試遊版も[こちらで遊べます](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089135&grip=9)（0.89.135）。
 
 <details>
 <summary>以前の試遊版 0.8.8 と遊び方　／　Earlier prototype</summary>
