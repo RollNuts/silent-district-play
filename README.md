@@ -1,8 +1,8 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089151/?v=089151&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089151/?v=089151)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089152/?v=089152&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089152/?v=089152)**
 
-試遊版 0.89.151　／　二つの鐘を渡り、始発まで　／　1人用　／　1回 3分20秒
+試遊版 0.89.152　／　二つの鐘を渡り、始発まで　／　1人用　／　1回 3分20秒
 
 > 西の鐘と東の鐘、どちらへ飛ぶ？　ティアが空で拾った音と、最後の一太刀。帰りの切符を開くと、その旅が十二音の曲になる。
 
@@ -32,11 +32,11 @@
 
 光の点滅とカメラの動きがあります。スマホ向けは画面パッド付きの軽量表示です。どちらも表題にいるティアがそのまま戦闘に参加します。
 
-RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089151/NOTICE.txt)
+RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089152/NOTICE.txt)
 
 ---
 
-前の試遊版　[0.89.150](https://rollnuts.github.io/silent-district-play/first-train/089150/?v=089150)　／　[0.89.149](https://rollnuts.github.io/silent-district-play/first-train/089149/?v=089149)　／　[0.89.148](https://rollnuts.github.io/silent-district-play/first-train/089148/?v=089148)　／　[0.89.146](https://rollnuts.github.io/silent-district-play/first-train/089146/?v=089146)　／　[0.89.135](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089135&grip=9)
+前の試遊版　[0.89.151](https://rollnuts.github.io/silent-district-play/first-train/089151/?v=089151)　／　[0.89.150](https://rollnuts.github.io/silent-district-play/first-train/089150/?v=089150)　／　[0.89.149](https://rollnuts.github.io/silent-district-play/first-train/089149/?v=089149)　／　[0.89.148](https://rollnuts.github.io/silent-district-play/first-train/089148/?v=089148)　／　[0.89.146](https://rollnuts.github.io/silent-district-play/first-train/089146/?v=089146)　／　[0.89.135](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089135&grip=9)
 
 <details>
 <summary>以前の試遊版 0.8.8 と遊び方　／　Earlier prototype</summary>
