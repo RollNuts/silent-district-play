@@ -2636,6 +2636,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     // Keep only a firm, clean lift for two 30 Hz frames. No timer,
     // extra walking step, held input or delayed action.
     let roll=null, freeTurn=false, diveReady=false;
+    const rollWindow=67;
     function abandonRoll() {
         roll=null;
         if (origin) origin.canRoll=false;
@@ -2717,6 +2718,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
         if (!origin) return;
         // A rail ride can hide the pad. Track this finger only. Do not
         // steer the ride or replay the other hand's last action.
+        if (!begin && e.type==='pointermove') origin.sampleAt=e.timeStamp;
         origin.clientX=e.clientX;
         origin.clientY=e.clientY;
         if (panel.hidden) return;
@@ -2940,12 +2942,20 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                     turnOrigin={x:e.clientX,y:e.clientY,width:Math.max(1,el.getBoundingClientRect().width)};
                 }
                 if (key==='evade' && freeTurn && lift && held.size===1 && !fieldDrag && contact===null
-                        && e.timeStamp>lift.at && e.timeStamp-lift.at<=67) {
+                        && (e.timeStamp>lift.at || (lift.edge && e.timeStamp===lift.at))
+                        && e.timeStamp-lift.at<=rollWindow) {
                     // Use the same on-press bearing as simultaneous fingers.
                     // main._sample_step consumes it on the street only. Both
                     // edges are synchronous and the stick is neutral on return.
-                    send('move',lift.x,lift.y);
-                    send('move',0,0);
+                    if (lift.edge) {
+                        // The stick already came to rest. Only this Dodge
+                        // gets the unsampled turn, with normal axis assist.
+                        steer(lift.x,lift.y);
+                        steer(0,0);
+                    } else {
+                        send('move',lift.x,lift.y);
+                        send('move',0,0);
+                    }
                 }
                 // On press, tell the engine when even a centred stick
                 // owns the turn. On lift, the third value means cancel.
@@ -2975,7 +2985,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             if (slide && (!slide.engaged || liveDive) && held.get(slide.key)===e.pointerId
                     && e.timeStamp>=slide.started && e.timeStamp-slide.started<150) glide(e);
             if (origin && !slide?.active && held.get('move')===e.pointerId
-                    && e.timeStamp>=origin.started && e.timeStamp-origin.started<150) {
+                    && e.timeStamp>=origin.started) {
                 const dx=e.clientX-origin.x, dy=e.clientY-origin.y;
                 // The final turn can arrive only on lift. Accept a firm
                 // quarter turn (with a little room for thumb drift) as
@@ -2983,7 +2993,14 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                 const reach=Math.hypot(dx,dy);
                 const across=origin.canRoll && origin.moving &&
                     origin.dx*dx+origin.dy*dy<=.25*reach*Math.hypot(origin.dx,origin.dy);
-                if ((!origin.engaged || across) && reach>=origin.r*.28) direct(e);
+                if (e.timeStamp-origin.started<150) {
+                    if ((!origin.engaged || across) && reach>=origin.r*.28) direct(e);
+                } else if (across && reach>=origin.r*.28 && Math.hypot(origin.dx,origin.dy)>=.5-1e-6
+                        && e.timeStamp>=origin.sampleAt && e.timeStamp-origin.sampleAt<=rollWindow) {
+                    // A long run can end in a short flick. Don't step again
+                    // or retarget a held blade when the walking thumb lifts.
+                    roll={x:dx/reach,y:dy/reach,at:e.timeStamp,edge:true};
+                }
             }
             if (origin?.canRoll && held.get('move')===e.pointerId && origin.moving
                     && e.timeStamp>=origin.started && e.timeStamp-origin.started<150
