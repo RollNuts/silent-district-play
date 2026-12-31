@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; media-src blob:">
+<title>無音街区　｜　始発の蓄音機</title>
+<style>
+:root{--night:#061321;--navy:#0b2238;--milk:#fff3d9;--gold:#f7d496;--dim:#a9c5da;--line:#e5bd794d;--blue:#95eee9;--pink:#ffbfb7;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;--sans:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{min-height:100%;background:var(--night);color:var(--milk);font:15px/1.62 var(--sans);overflow-wrap:anywhere}
+body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 28% 48%,#1b5265b8,transparent 46%),radial-gradient(ellipse at 84% 25%,#252555aa,transparent 42%),linear-gradient(145deg,#0c213c,#091629 51%,#06111e);padding:max(18px,env(safe-area-inset-top)) max(26px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(26px,env(safe-area-inset-left));display:grid;place-items:center;position:relative;isolation:isolate}
+::selection{color:white;background:#39497d}
+a,button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:.055em;min-height:44px;text-decoration:none;padding:0 8px;display:inline-flex;justify-content:center;align-items:center;gap:.65em;touch-action:manipulation}
+button:not(:disabled):hover,a:hover{color:#fff;text-shadow:0 0 10px #b0fff982}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+button svg,a svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,p,figure{margin:0}
+h1,h2,.roman{font-family:var(--serif);font-weight:500}
+.wrap{width:min(100%,1200px);margin:auto;display:grid;min-height:min(91svh,1000px);grid-template-rows:auto 1fr auto}
+header,footer,.transport,.rack,.time,.button-row,.names,.tags,nav{display:flex;align-items:center}
+header,footer,.time,.names,.tags{justify-content:space-between}
+header{gap:20px;padding-bottom:13px;background:linear-gradient(90deg,transparent,var(--line) 12%,var(--line) 88%,transparent) left bottom/100% 1px no-repeat}
+header .emblem{width:62px;flex:none}
+h1{font-size:clamp(22px,2.15vw,34px);letter-spacing:.17em;line-height:1.4}
+#titleblock{flex:1}
+.small{font:11px/1.6 Georgia,serif;color:var(--gold);letter-spacing:.3em}
+#lang{font:15px/1 Georgia,serif;color:var(--dim);border-bottom:1px solid var(--line);min-width:44px}
+#lang:hover{color:var(--gold)}
+#sky{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;opacity:.77}
+main{display:grid;grid-template-columns:1fr 1fr;gap:clamp(38px,6.2vw,104px);align-items:center;padding:clamp(28px,5vh,68px) 2%}
+aside,figure,.frame{min-width:0}
+figure{display:grid;justify-items:center;align-content:center;text-align:center;isolation:isolate;position:relative}
+figure:before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(98%,57vh);aspect-ratio:1;border:1px solid #f8d69955;border-radius:50%;box-shadow:0 0 0 7px #d8ac6510,0 0 0 8px #f8d6993d,0 0 84px #51eaff10,inset 0 0 80px #78ccff15;z-index:-1}
+#show{width:auto;max-width:100%;padding:0;position:relative;cursor:zoom-in;filter:drop-shadow(0 25px 21px #020719a1)}
+#plate,#empty{object-fit:contain;height:min(63svh,646px);max-width:100%;width:auto;display:block}
+#empty{cursor:pointer;color:var(--gold);aspect-ratio:4/5}
+#show:hover #plate{filter:brightness(1.04)}
+#show:focus-visible{outline-offset:9px}
+nav{justify-content:center;gap:20px;min-height:46px;margin-top:12px}
+nav button,button.round{width:44px;padding:0;min-width:44px;color:var(--gold)}
+#count,.meter{font-variant-numeric:tabular-nums;letter-spacing:.12em;font-size:12px;color:var(--dim)}
+#bar{font-size:12px;color:var(--dim);letter-spacing:.18em;display:flex;gap:11px;align-items:center}
+#bar:after{content:"";width:62px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+h2{font-size:clamp(28px,3.25vw,52px);letter-spacing:.115em;line-height:1.45;margin:.25em 0 .34em}
+#detail{font-size:clamp(14px,1.12vw,17px);color:#cee2ec;text-wrap:pretty;line-height:2}
+.names{gap:10px;justify-content:flex-start}
+.names>span{color:var(--blue);display:inline-flex;align-items:center;gap:.7em;font-size:14px}
+.names>span[data-side="0"]{color:var(--pink)}
+.names strong{font:25px Georgia,serif;letter-spacing:.13em}
+.names .imprint{color:var(--gold);letter-spacing:.045em;line-height:1.5}
+.imprint:before{content:"";width:.4em;height:.4em;border:1px solid;transform:rotate(45deg);margin:0 .45em}
+.names i{width:20px;height:1px;background:var(--line);flex-shrink:1}
+#score{position:relative;margin:clamp(20px,4vh,48px) auto 10px;color:var(--gold)}
+#road{display:block;width:100%;height:auto;overflow:visible}
+#road g[data-side="1"]{color:var(--blue)}
+#road g[data-side="0"]{color:var(--pink)}
+#road .lit{color:#fffeef;filter:drop-shadow(0 0 4px #ffefac)}
+#road .pass{opacity:.63}
+#road .light{opacity:0}
+#road .lit .light{opacity:1}
+#road .hollow{stroke-dasharray:2 4}
+.tags{font-size:12px;color:var(--dim);padding:0 2px;gap:6px}
+.tags span.on{color:var(--gold)}
+#marks{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr)}
+#marks button{padding:0;min-height:0}
+#marks button:hover{background:linear-gradient(transparent,#fffad214,transparent)}
+.time{color:var(--dim);font:13px/1.5 var(--sans);font-variant-numeric:tabular-nums;gap:14px}
+#now{color:var(--milk)}
+#track{position:relative;display:flex;min-width:0;flex:1;align-items:center;--p:0%}
+#carriage{width:46px;height:21px;position:absolute;bottom:50%;left:clamp(2px,calc(var(--p) - 23px),calc(100% - 47px));pointer-events:none;filter:drop-shadow(0 0 4px #ffedb255)}
+#progress{flex:1;appearance:none;-webkit-appearance:none;cursor:pointer;margin:0;border:none;min-width:40px;height:40px;background:linear-gradient(90deg,var(--gold) var(--p),#acbfd257 var(--p)) center/100% 2px no-repeat}
+#progress::-webkit-slider-thumb{appearance:none;width:10px;height:10px;opacity:0}
+#progress::-moz-range-thumb{width:10px;height:10px;opacity:0}
+#progress:focus-visible{outline-offset:1px}
+#hint{margin-left:auto;font-size:12px;letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){
+ #carriage{display:none}
+ #progress::-moz-range-thumb{opacity:1;background:var(--gold)}
+ #progress::-webkit-slider-thumb{opacity:1;background:var(--gold)}
+}
+.transport{margin:13px 0 4px;gap:clamp(8px,1.2vw,18px)}
+.primary{--point:8px;position:relative;color:#13263d;font:600 clamp(16px,1.35vw,21px)/1.4 var(--serif);min-height:56px;padding:10px 22px;min-width:42%;background:linear-gradient(126deg,#dfb56d,#fff1c6 36%,#f2d094 83%,#f5e1ba);clip-path:polygon(0 var(--point),var(--point) 0,calc(100% - var(--point)) 0,100% var(--point),100% calc(100% - var(--point)),calc(100% - var(--point)) 100%,var(--point) 100%,0 calc(100% - var(--point)))}
+button.primary:not(:disabled):hover{color:#06101f;filter:brightness(1.07);text-shadow:none}
+.primary:after{content:"";position:absolute;inset:5px;border:1px solid #19304740;pointer-events:none}
+.primary:focus-visible{outline:0}
+.primary:focus-visible:after{border:3px solid #192942}
+.round{border:1px solid #b2cedb4f;border-radius:50%;flex:none}
+.round[aria-pressed="true"]{border-color:#e9cb8b;background:#f0ce8740;color:#fffcdd;box-shadow:inset 0 0 0 3px #082036,inset 0 0 0 5px var(--gold)}
+.rack{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;gap:5px 17px;flex-wrap:wrap;color:var(--gold)}
+.rack a,.rack button{font-size:14px;padding:0 3px}
+.rack a svg{width:17px;height:17px}
+#saveArt,#saveAudio{color:#c5dbe6}
+#load.primary{padding:8px 21px;font-size:17px}
+footer{color:var(--dim);font-size:12px;gap:15px 30px;border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}
+#examples{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#examples button{font-size:13px;color:var(--gold);padding:0 6px}
+#examples button[aria-pressed=true]{color:var(--milk);text-decoration:underline;text-underline-offset:6px;text-decoration-color:#e8c785}
+#privacy{max-width:48em}
+#error{color:#ffcec0;font-size:14px;line-height:1.7;margin:9px 0 0}
+#error:empty{display:none}
+#zoom{padding:0;background:none;max-height:99svh;max-width:100%;overflow:auto;border:0;text-align:center}
+#zoom::backdrop{background:#010914f7}
+#large{display:block;max-width:95vw;max-height:94svh;object-fit:contain;margin:auto;cursor:zoom-out}
+#close{position:fixed;top:max(env(safe-area-inset-top),10px);right:max(env(safe-area-inset-right),10px);background:#091425d9;box-shadow:0 0 0 1px var(--line)}
+body.drop:after{content:"";position:fixed;inset:12px;box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 0 7px var(--night),inset 0 0 0 8px var(--gold);background:#e9db9820;pointer-events:none}
+@media(orientation:portrait) and (max-width:820px){
+body{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.wrap{max-width:570px}
+header{gap:12px;padding-bottom:10px}
+header .emblem{width:43px}
+h1{font-size:21px}.small{font-size:10px}
+main{grid-template-columns:1fr;gap:22px;padding:24px 0 16px}
+#plate,#empty{height:clamp(218px,38svh,467px)}
+figure:before{width:min(80%,34svh)}
+aside{width:100%}
+h2{font-size:28px;margin:2px 0 6px}
+#detail{font-size:14px;line-height:1.85}
+#score{margin:16px 0 3px}
+.names strong{font-size:21px}
+.names>span{gap:.4em;font-size:13px}
+.transport{justify-content:center;margin:6px 0 0}
+.rack{margin-top:16px;padding-top:7px}
+#examples{gap:5px}
+#bar{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:580px){
+body{padding-top:7px;padding-bottom:8px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header{gap:12px;padding-bottom:4px}
+header .emblem{width:40px}.small{font-size:9px}
+h1{font-size:19px}
+main{grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:5vw;padding:14px 1% 6px}
+#plate,#empty{height:69svh}
+figure:before{width:min(97%,57svh)}
+h2{font-size:23px;margin:0 0 4px}
+#detail{font-size:13px;line-height:1.65}
+#score{margin:7px 0 0}
+#road{max-height:21svh}
+.tags{font-size:11px}
+.names>span{font-size:12px;gap:6px}
+.names strong{font-size:18px}
+#bar{display:none}
+nav{margin-top:4px}
+.transport{margin:2px 0 0}
+.primary{min-height:46px;padding:6px 15px}
+.rack{margin:8px 0 0;padding:0;gap:2px 12px}
+.rack button,.rack a{font-size:13px}
+#progress{height:30px}
+footer{padding-top:5px;gap:3px 16px}
+}
+@media(max-width:380px){.names{flex-wrap:wrap}.transport{gap:7px}.rack{gap:4px 12px}.primary{min-width:37%;padding-inline:13px}.names strong{font-size:18px}.names i{display:none}}
+@media(orientation:landscape) and (min-height:581px) and (max-height:830px){
+ body{padding-top:14px;padding-bottom:10px}
+ .wrap{min-height:calc(100svh - 26px)}
+ #plate,#empty{height:60svh}
+ main{padding-block:clamp(17px,3.4vh,30px)}
+ #score{margin-block:21px 10px}
+ .rack{margin-top:13px;padding-top:9px}
+ header{padding-bottom:9px}
+ footer{padding-top:7px}
+}
+@media(orientation:portrait) and (max-width:820px){
+ .wrap{width:min(100%,530px)}
+ header{padding-bottom:7px}
+ main{gap:16px;padding:19px 0 9px}
+ nav{position:absolute;inset:0;pointer-events:none;justify-content:space-between;margin:0}
+ nav button{pointer-events:auto;background:#0b203ae0;border:1px solid #c7ad73a1;border-radius:50%}
+ nav #count{position:absolute;bottom:0;right:0;font-size:10px}
+ #plate,#empty{height:clamp(196px,min(34svh,78vw),398px)}
+ #score{margin-top:12px}
+ .transport{margin:0}
+ .rack{margin-top:12px}
+ #bar:after{display:none}
+ #progress{height:36px}
+ #hint{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:580px){
+ nav{position:absolute;inset:0 -2.5%;pointer-events:none;justify-content:space-between;margin:0}
+ nav button{pointer-events:auto;filter:drop-shadow(0 0 5px var(--night))}
+ #count{display:none}
+ #plate,#empty{height:min(70svh,39vw)}
+ #carriage{height:19px}
+ .rack{margin-top:4px}
+}
+@media(max-height:340px) and (orientation:landscape){
+ h1{font-size:16px}
+ #titleblock .small{display:none}
+ header{height:39px}
+ main{padding-block:7px;gap:12px}
+ h2{font-size:19px}
+ #road{max-height:17svh}
+ #plate,#empty{height:min(61svh,31vw)}
+ .names strong{font-size:15px;letter-spacing:.04em}
+ .names>span{font-size:11px}
+ .rack{gap:5px}
+ .rack a,.rack button{font-size:11px;gap:2px}
+}
+#stave{position:relative}
+#road .thread{visibility:hidden;pointer-events:none}
+#road .thread.on{visibility:visible}
+#road .called{opacity:1}
+#road .called .light{opacity:1;stroke:var(--gold);stroke-width:2.4}
+#echoes{gap:4px;color:var(--milk);font-variant-numeric:tabular-nums;white-space:nowrap}
+#echoes b{font:inherit;display:inline-flex;align-items:center;gap:.38em}
+#echoes em{font-style:normal;color:var(--gold)}
+#echoes .silver em{color:var(--blue)}
+#echoes[data-side="0"] .silver em{color:var(--pink)}
+#echoes .rest em{color:var(--dim)}
+#echoes i{width:1.3em;position:relative;border-top:1px solid currentColor;color:var(--gold)}
+#echoes .apart i{border-top-style:dashed;color:var(--dim)}
+#echoes b:not(.apart) i:before{content:"";position:absolute;width:.35em;height:.35em;top:-.22em;left:35%;transform:rotate(45deg);background:currentColor}
+#echoes b.on{color:#fff;border-bottom:1px solid var(--gold);margin-bottom:-1px}
+@media(orientation:landscape) and (max-height:340px){
+ #echoes,#chapters{display:flex;font-size:10px}
+}
+@media(max-width:640px) and (orientation:landscape),(max-width:355px){
+ #echoes{font-size:10px;letter-spacing:-.02em;padding:0}
+ #echoes b{gap:.22em}
+ #echoes i{width:.66em}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}#road .lit{filter:none}}
+/* The three leaves are a quiet, optional reading room. Keep the image,
+   score and standard download controls untouched behind it. */
+#read{padding:0 8px;color:var(--gold);font:500 16px var(--serif);white-space:nowrap;gap:7px;margin-left:auto;border-bottom:1px solid var(--line)}
+#read svg{width:23px;height:23px}
+#read,#edition{min-width:44px;white-space:nowrap}
+#read{flex-shrink:0}
+#edition{padding-inline:5px;flex:none}
+#bookmark:hover{color:#06101f;text-shadow:none;filter:brightness(1.06)}
+#bookmark[aria-disabled=true]{opacity:.62;cursor:progress}
+#duet span,#play span{white-space:nowrap}
+#read:hover{color:var(--milk);border-color:currentColor}
+.transport:has(#read:not([hidden])) #play{min-width:32%;flex:1 1 auto;padding-inline:12px}
+@media(max-width:840px){#read{font-size:14px;padding:0 4px}.transport{column-gap:8px}}
+@media(max-width:680px){#read svg{display:none}.transport:has(#read:not([hidden])) #play{min-width:28%;font-size:15px;padding-inline:7px}}
+@media(max-width:640px),(orientation:portrait) and (max-width:400px){
+ .transport:has(#read:not([hidden])) #play{gap:3px;padding-inline:8px;letter-spacing:.035em}
+ .transport #read{padding-inline:3px;min-width:47px}
+}
+@media(max-width:537px) and (orientation:landscape),(max-width:345px){
+ .transport:has(#read:not([hidden])) #play svg{display:none}
+}
+@media(max-width:400px){
+ #titleblock h1{font-size:18px;letter-spacing:.07em;overflow-wrap:normal;text-wrap:balance}
+ #titleblock .small{font-size:9px;letter-spacing:.21em}
+ header{gap:10px}
+}
+#tale{--accent:var(--blue);color:var(--milk);background:radial-gradient(ellipse at 14% 40%,#124163,transparent 58%),linear-gradient(115deg,#09162a,#0d2945 60%,#09182e);
+ border:1px solid #d8b273ad;max-width:100%;max-height:98vh;max-height:98svh;width:min(95vw,958px);padding:6px;box-shadow:0 24px 80px #0009;overscroll-behavior:contain}
+#tale[data-side="0"]{--accent:var(--pink)}
+#tale{background-color:#0b2138}
+#aura{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#glassError{color:#ffdfbe;font-size:14px;line-height:1.5}
+#glassError:empty{display:none}
+#glassError:not(:empty)+#saveHint{display:none}
+#tale::backdrop{background:#020815ed}
+#jacket{border:1px solid #d5c08945;padding:14px 30px 36px;background:radial-gradient(ellipse 72% 57% at 68% 0%,#5593bd27,transparent)}
+#taleHead,#route,#passage,#stoprow{display:flex;justify-content:center;align-items:center}
+#taleHead{gap:14px;color:var(--gold)}
+#bookname{font-size:18px;margin:0;white-space:nowrap;letter-spacing:.14em}
+#tale .tracer{height:1px;flex:1;background:var(--line);margin:0 6px}
+#tale .tracer:before,#tale .tracer:after{content:"";display:block;float:left;transform:translateY(-2px) rotate(45deg);width:5px;height:5px;background:var(--gold)}
+#tale .tracer:after{float:right}
+#leaves{display:grid;grid-template-columns:49% 51%;gap:0;align-items:center;margin-top:16px}
+#poem{padding:0 10px;text-align:center;min-width:0}
+#lightwell{isolation:isolate;display:grid;justify-items:center;gap:26px;min-width:0;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.jewel{position:relative;display:block;overflow:hidden;aspect-ratio:1;border-radius:50%;border:1px solid #ecc477c4;background:var(--night)}
+.jewel img{position:absolute;max-width:none;max-height:none;height:auto;pointer-events:none}
+#portrait{width:min(83%,39svh,332px);box-shadow:0 0 0 5px #081c35,0 0 0 6px #ffdc91be,0 0 0 12px #102c437d,0 0 0 13px #cc9a603f,0 8px 47px #0008}
+#stoprow{gap:clamp(8px,2vw,24px);position:relative;min-width:0}
+#stoprow:before{content:"";height:1px;position:absolute;inset:50% -7% auto;background:linear-gradient(90deg,transparent,#d8aa68 12% 88%,transparent);z-index:-1}
+#stoprow button{padding:0;width:clamp(44px,6vw,64px);aspect-ratio:1;border-radius:50%;position:relative}
+#stoprow .jewel{width:100%;filter:brightness(.75)}
+#stoprow [aria-pressed=true] .jewel{filter:none;box-shadow:0 0 0 3px var(--night),0 0 0 5px var(--milk)}
+#stoprow [aria-pressed=true]:after{content:"";position:absolute;bottom:-15px;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+#route{color:var(--accent);gap:12px;letter-spacing:.11em;font-size:14px}
+#route strong{font:20px Georgia,serif;letter-spacing:.18em;color:var(--milk)}
+#route b{width:6px;height:6px;transform:rotate(45deg);background:var(--gold)}
+#route i{height:1px;flex:0 1 32px;background:var(--line)}
+#page{color:var(--dim);font:15px Georgia,serif;letter-spacing:.17em;margin:26px 0 9px}
+#page small{font:inherit;color:var(--gold)}
+#headline{font:500 clamp(25px,3.3vw,42px)/1.35 var(--serif);margin:0 0 14px;letter-spacing:.065em;text-wrap:balance}
+#words{min-height:3.5em;color:#e0edf7;line-height:1.75;font-size:clamp(16px,1.55vw,19px);text-wrap:balance}
+#passage{gap:12px;margin:12px auto 26px;color:var(--gold)}
+#duet{width:9em;font-size:16px}
+#bookmark{width:min(96%,286px);min-height:52px;white-space:nowrap;font-size:18px}
+#saveHint{font-size:12px;letter-spacing:.08em;color:var(--dim);margin-top:9px}
+@media(max-width:700px) and (orientation:portrait){
+ #tale{width:min(95vw,510px);padding:4px}
+ #jacket{padding:6px 12px 14px}
+ #bookname{font-size:15px;letter-spacing:.06em}
+ #taleHead{gap:8px}
+ #leaves{grid-template-columns:100%;gap:21px;margin-top:13px}
+ #lightwell{gap:17px}
+ #portrait{width:min(27svh,62vw,234px)}
+ #stoprow{gap:24px}
+ #poem{padding:0}
+ #route{font-size:13px}
+ #route strong{font-size:17px}
+ #page{margin:7px 0 4px;font-size:13px}
+ #headline{font-size:clamp(23px,6.3vw,33px);margin-bottom:7px}
+ #words{font-size:15px;line-height:1.55;min-height:3.1em}
+ #passage{margin:7px auto 12px}
+ #bookmark{min-height:46px}
+ #saveHint{margin-top:5px}
+}
+@media(max-width:360px){
+ #bookname{font-size:14px;letter-spacing:.03em}
+ #tale .tracer{visibility:hidden;margin:0}
+ #taleHead{gap:5px}
+ #jacket{padding:0 8px 10px}
+}
+@media(max-height:616px) and (orientation:portrait){
+ #portrait{width:min(22svh,47vw)}
+ #lightwell{gap:13px}
+ #leaves{gap:14px;margin-top:8px}
+ #stoprow [aria-pressed=true]:after{display:none}
+ #headline{margin:0 0 3px;font-size:21px}
+ #page{margin:4px 0 2px}
+ #passage{margin:3px 0 7px}
+ #saveHint{display:none}
+}
+@media(max-height:565px) and (orientation:landscape){
+ #tale{padding:3px;width:min(96vw,806px)}
+ #jacket{padding:0 12px 13px}
+ #taleHead{gap:10px}
+ #bookname{font-size:15px}
+ #leaves{grid-template-columns:44% 56%;margin-top:3px}
+ #lightwell{gap:14px}
+ #portrait{width:min(49svh,74%,215px);box-shadow:0 0 0 3px var(--night),0 0 0 4px #ffdc9199,0 5px 30px #0009}
+ #stoprow{gap:17px}
+ #stoprow button{width:44px}
+ #stoprow [aria-pressed=true]:after{bottom:-10px;width:4px;height:4px}
+ #poem{padding:0 4px}
+ #route{font-size:12px;gap:8px}
+ #route strong{font-size:16px}
+ #page{margin:7px auto 4px;font-size:12px}
+ #headline{font-size:clamp(20px,3vw,26px);margin:2px 0 5px}
+ #words{font-size:14px;line-height:1.58;min-height:3.16em;padding:0 5px}
+ #passage{margin:4px auto 10px}
+ #bookmark{min-height:44px;font-size:15px;max-width:223px}
+ #saveHint{margin:3px 0 0;font-size:11px}
+}
+@media(max-height:350px) and (orientation:landscape){
+ #leaves{margin-top:0}
+ #portrait{width:min(47svh,72%)}
+ #jacket{padding:0 9px 9px}
+ #stoprow [aria-pressed=true]:after{display:none}
+ #passage{margin:0 auto 5px}
+ #page{margin:4px 0 2px}
+ #saveHint{display:none}
+}
+@media(max-height:300px) and (orientation:landscape){
+ #page{display:none}
+ #portrait{width:min(43svh,68%)}
+ #taleHead{gap:7px}
+ #lightwell{gap:12px}
+ #headline{font-size:19px;letter-spacing:.04em}
+ #words{line-height:1.45;min-height:2.9em;padding-inline:1px}
+ #passage{gap:7px}
+}
+</style>
+</head>
+<body>
+<svg id="sky" viewBox="0 0 1440 930" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs>
+  <pattern id="stars" width="307" height="263" patternUnits="userSpaceOnUse">
+   <circle cx="96" cy="59" r="1.3" fill="#ffebbd" opacity=".7"/>
+   <path d="M16 160h.8m143-26h1m13 94h1.1m-85 4h.6m120-215h.8m30 100h.6m51 100h.6" stroke="#b3c7fa" opacity=".55" stroke-linecap="round"/>
+   <path d="m276 72 1.1 4 3 1-3 1-1.1 4-1.1-4-3-1 3-1z" fill="#ffefc2" opacity=".48"/>
+  </pattern>
+  <linearGradient id="water" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#4f97a9"/><stop offset="1" stop-color="#071528"/></linearGradient>
+  <radialGradient id="aura"><stop stop-color="#ffe3ab" stop-opacity=".45"/><stop offset=".88" stop-color="#edd491" stop-opacity="0"/></radialGradient>
+  <path id="star" d="m0-10 1.8 8.2L8 0 1.8 1.8 0 10-1.8 1.8-8 0-1.8-1.8Z" fill="currentColor"/>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v14m-5-5 5 5 5-5M3 15v6h18v-6"/></symbol>
+ </defs>
+ <path d="M0 0h1440v930H0Z" fill="url(#stars)"/>
+ <g fill="none" stroke="#d1e2ff" opacity=".09"><path d="M-30 279Q456-84 1099 9T1490 233M-120 861Q380 745 827 788T1543 565M-120 869Q380 753 827 796T1543 573"/><circle cx="373" cy="473" r="470" stroke-dasharray="2 12"/></g>
+</svg>
+<div class="wrap">
+<header>
+ <svg viewBox="0 0 94 80" aria-hidden="true" fill="none" class="emblem" stroke="#efca8a" stroke-width="1.4">
+  <path d="M22 56a30 30 0 1 1 50 0M17 60h60M31 65h32M46 60v8m-7 5h16M33 20l4 5M61 20l-4 5M47 16v5"/>
+  <path d="m47 24 12 16-12 14-12-14zM6 33l22 3 13 13-20-2zM88 33l-22 3-13 13 20-2zM15 40l19 3m45-3-19 3"/>
+  <path fill="#fbe6bd" stroke="none" d="m47 30 4 10-4 9-4-9zM47 1l1.6 6 6.4 2-6.4 2-1.6 6-1.6-6L39 9l6.4-2z"/>
+ </svg>
+ <div id="titleblock"><p class="small">SILENT DISTRICT</p><h1 data-i="title">始発の蓄音機</h1></div>
+ <button id="lang" lang="en" aria-label="English">EN</button>
+</header>
+<main>
+ <figure>
+  <button id="show" aria-label="切符を選ぶ">
+   <svg id="empty" aria-hidden="true" viewBox="0 0 440 550" fill="none">
+    <defs>
+     <linearGradient id="glass" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#163754"/><stop offset=".5" stop-color="#112946"/><stop offset="1" stop-color="#081629"/></linearGradient>
+     <linearGradient id="rise" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c1a32"/><stop offset=".66" stop-color="#317090"/><stop offset="1" stop-color="#e4957c"/></linearGradient>
+     <clipPath id="window"><path d="M72 366V233a148 148 0 1 1 296 0v133z"/></clipPath>
+     <pattern id="piers" width="61" height="86" x="6" y="312" patternUnits="userSpaceOnUse">
+      <path d="M0 0h61v80h-5V46a25.5 25.5 0 0 0-51 0v34H0Z" fill="#0b2139" stroke="#ddb774" stroke-width="2"/>
+      <path d="M0 7h61M0 12h61" stroke="#acd1c8"/>
+     </pattern>
+    </defs>
+    <path d="M24 5h392l19 19v390a15 15 0 0 0 0 30v82l-19 19H24L5 526v-82a15 15 0 0 0 0-30V24Z" stroke="#d4b676" stroke-width="2" fill="url(#glass)"/>
+    <path d="M28 13h384l15 15v378a24 24 0 0 0 0 46v71l-15 14H28l-15-14v-71a24 24 0 0 0 0-46V28ZM28 406V31h384v375" stroke="#f3dda6" stroke-width=".9" opacity=".72"/>
+    <g clip-path="url(#window)">
+     <path d="M66 82h309v290H66Z" fill="url(#rise)"/>
+     <path d="M65 83h309v290H65Z" fill="url(#stars)"/>
+     <circle cx="255" cy="175" r="74" fill="url(#aura)"/>
+     <path d="M250 145a33 33 0 1 0 35 45 32 32 0 0 1-35-45" fill="#ffefc9"/>
+     <path d="M70 327V196h13v-17l14-22 15 22v40h11v21h13v-61l11-30 10 30v38h15v43h13v-16h15v20h23v-30h10v7h25v-10h10v23h15v-44h15v9h15v-67l15-21 14 21v32h33v133" fill="#142943"/>
+     <path d="M72 303h298v66H72z" fill="url(#water)"/>
+     <path d="M78 311V239h26l17-22 19 22v72m132 0v-38h38v-42h12l13-22 13 22h24v80" fill="#12283c" stroke="#daaa6c"/>
+     <g stroke="#ffcd74" stroke-width="5" stroke-dasharray="5 7"><path d="M115 246v50m10-50v50m175-18v24m23-65v56m12-55v56m11-54v8M97 183v29m49-26v22"/></g>
+     <path d="M70 314h300v65H70Z" fill="url(#piers)"/>
+     <path d="M73 313h295M77 308h287" stroke="#ffe4a6" stroke-width="2"/>
+     <g transform="translate(132 290)">
+      <path d="M0 0h119l28 14H0Z" fill="#121f38" stroke="#ffd185"/><path d="M5 6h110" stroke="#ffdeb4" stroke-width="6" stroke-dasharray="7 6"/><path d="m99 0 10-7h-18l8 7" stroke="#ffc16c"/>
+      <circle cx="142" cy="10" r="2.4" fill="#ffedd3"/>
+     </g>
+    </g>
+    <g stroke="#f9dca1"><path d="M72 366V233a148 148 0 1 1 296 0v133zM64 374V233a156 156 0 1 1 312 0v141zm-38 17h388M26 404h388"/>
+    <path d="M35 428h370" stroke-dasharray="5 8" opacity=".65"/>
+    <path d="M35 492h76m214 0h80M36 498h49m270 0h49M220 88v47m-13-22h26"/>
+    </g>
+    <use href="#star" x="220" y="113"/><use href="#star" x="220" y="31"/>
+    <g stroke="#f5dba2" fill="#162b46"><circle cx="28" cy="31" r="8"/><circle cx="412" cy="31" r="8"/></g>
+    <text x="220" y="66" fill="#f3d494" text-anchor="middle" font-size="15" letter-spacing="5" font-family="serif">FIRST TRAIN</text>
+    <text x="220" y="501" fill="#edce8d" font-family="serif" letter-spacing="6" font-size="27" text-anchor="middle">― ― ― ―</text>
+   </svg>
+   <img id="plate" alt="" hidden>
+  </button>
+  <nav hidden><button id="prev"><svg viewBox="0 0 24 24"><use href="#arrow" transform="rotate(180 12 12)"/></svg></button><span id="count"></span><button id="next"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button></nav>
+ </figure>
+ <aside>
+  <p id="bar"><span id="type"></span><span id="hint" data-i="hint" hidden></span></p>
+  <h2 id="name"></h2><div id="names" class="names" hidden></div>
+  <p id="detail"></p>
+  <section id="playback" hidden>
+   <div id="score">
+    <div id="stave"><svg id="road" aria-hidden="true"></svg><div id="marks"></div></div>
+    <div id="echoes" class="tags" role="img" hidden></div>
+    <div id="chapters" class="tags"><span data-i="bells"></span><span data-i="rings"></span><span data-i="owl"></span></div>
+   </div>
+   <div class="time"><span id="now">0:00</span><div id="track"><input type="range" id="progress" min="0" max="7" step="0.01" value="0">
+    <svg id="carriage" viewBox="0 0 46 21" aria-hidden="true" fill="none" stroke="#f3d698">
+     <path d="m20 7 5-5h-9zM1 18h44m-3-2H1V7h29q8 0 12 9Z" fill="#122136" stroke-linejoin="round"/>
+     <path d="M3 11h28" stroke="#fff2c5" stroke-width="4" stroke-dasharray="3 2"/>
+     <path d="M32 9l4 4h-4Z" fill="#c7fcfc"/><path d="M4 15h33" stroke="#faa869"/>
+     <path d="M6 18h6m16 0h5" stroke-width="3"/><circle cx="41" cy="15" r="1.5" fill="white"/>
+    </svg></div><span id="length"></span></div>
+   <div class="transport">
+    <button class="primary" id="play"><svg viewBox="0 0 24 24" fill="currentColor"><path id="icon" fill="currentColor" d="M6 4l13 8-13 8z"/></svg><span></span></button>
+    <button class="round" id="start"><svg viewBox="0 0 24 24"><path d="M7 8H2V3m1 5a9 9 0 1 1 0 8M11 7v9l6-4.5z"/></svg></button>
+    <button class="round" id="loop" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 11V9a4 4 0 0 1 4-4h12m-3-3 3 3-3 3m5 5v2a4 4 0 0 1-4 4H5m3 3-3-3 3-3"/></svg></button>
+    <button id="read" hidden aria-haspopup="dialog">
+     <svg viewBox="0 0 28 26" aria-hidden="true"><path d="M14 7Q9 3 2 5v15q7-2 12 2 5-4 12-2V5q-7-2-12 2v15M5 10q3-1 6 1M5 14q3-1 6 1M17 11q3-2 6-1M17 15q3-2 6-1"/></svg>
+     <span data-i="leaves">物語</span>
+    </button>
+   </div>
+  </section>
+  <div class="rack">
+   <input id="files" type="file" accept=".png,image/png" multiple hidden>
+   <button id="load" class="primary"><svg viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM8 6v2m0 3v2m0 3v2M13 12h5m-2.5-2.5v5"/></svg><span data-i="choose"></span></button>
+   <a id="saveAudio" hidden download><svg viewBox="0 0 24 24"><use href="#down"/></svg>WAV</a>
+   <a id="saveArt" hidden download><svg viewBox="0 0 24 24"><use href="#down"/></svg>PNG</a>
+  </div>
+  <p id="error" role="status"></p>
+ </aside>
+</main>
+<footer><div id="examples" hidden><span data-i="samples"></span></div><p id="privacy" data-i="local"></p></footer>
+</div>
+<dialog id="tale" aria-labelledby="bookname">
+ <div id="jacket">
+  <div id="taleHead">
+   <h2 id="bookname" data-i="read">小窓の物語</h2><span class="tracer"></span>
+   <button id="edition" class="switch" lang="en">EN</button>
+   <button id="shut" class="round" autofocus><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div id="leaves">
+   <div id="lightwell">
+    <div id="portrait" class="jewel"><img alt="" draggable="false"><svg id="aura" viewBox="0 0 200 200" aria-hidden="true">
+     <g id="glint" visibility="hidden">
+      <circle r="10.5" fill="none" stroke="#07182e" stroke-width="4.2"/>
+      <circle r="10.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M0-17L2-12L6-10.5L2-9L0-4L-2-9L-6-10.5L-2-12Z" fill="#fffdf0"/>
+      <path d="M0 17L2 12L6 10.5L2 9L0 4L-2 9L-6 10.5L-2 12Z" fill="#fffdf0"/>
+     </g>
+    </svg></div>
+    <div id="stoprow" role="group">
+     <button type="button"><span class="jewel"><img alt="" draggable="false"></span></button>
+     <button type="button"><span class="jewel"><img alt="" draggable="false"></span></button>
+     <button type="button"><span class="jewel"><img alt="" draggable="false"></span></button>
+    </div>
+   </div>
+   <div id="poem">
+    <div id="route"><i></i><span id="way"></span><b></b><strong id="number"></strong><i></i></div>
+    <div id="verse" aria-live="polite" aria-atomic="true">
+     <div id="page"><small>01</small> / 03</div>
+     <h3 id="headline"></h3><p id="words"></p>
+    </div>
+    <div id="passage">
+     <button class="round" id="backleaf"><svg viewBox="0 0 24 24"><use href="#arrow" transform="rotate(180 12 12)"/></svg></button>
+     <button id="duet"><svg viewBox="0 0 24 24"><path id="playmark" fill="currentColor" stroke="none" d="M6 4l13 8-13 8z"/></svg><span></span></button>
+     <button class="round" id="forthleaf"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+    </div>
+    <a id="bookmark" class="primary" download><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4zM9 8h6m-6 3h4"/></svg><span data-i="bookmark">しおりを保存</span></a>
+    <p id="glassError" role="status"></p>
+    <p id="saveHint" data-i="single">三つの小窓を一枚に　/　PNG</p>
+   </div>
+  </div>
+ </div>
+</dialog>
+<dialog id="zoom"><img id="large" alt=""><button id="close" class="round"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></dialog>
+<audio id="sound" preload="auto"></audio>
+<script type="application/json" id="demos">[]</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const strings={
+ leaves:['物語','Story'],read:['小窓の物語','The three windows'],chooseLeaf:['読む小窓を選ぶ','Choose a window'],
+ firstLeaf:['前の小窓','Previous window'],lastLeaf:['次の小窓','Next window'],
+ bookmark:['しおりを保存','Save bookmark'],single:['三つの小窓を一枚に　/　PNG','All three windows in one PNG'],
+ missingMark:['しおりを作れませんでした','Could not prepare the bookmark.'],
+ hint:['星を選ぶと、そこから再生','Choose a star to start there'],
+ title:['始発の蓄音機','First train phonograph'],head:['あの朝を、聴く。','Hear your morning again.'],
+ open:['ゲームで保存した音つきの切符を選んでください。切符や招待状、星図、壁紙に入った音を聴けます。','Open a ticket PNG saved by the game. Tickets, invitations, star charts and phone wallpapers can all carry sound.'],
+ older:['この画像には音が残っていません。ゲームから保存した元の PNG を選んでください。','There is no sound in this copy. Choose the original PNG downloaded from the game.'],
+ bad:['この切符を読み取れませんでした。元の PNG を開いてください。','Cannot read this ticket. Please open the original PNG.'],
+ local:['画像と音はこの端末だけで開きます。編集や圧縮で音が消えることがあります。','Your files stay on this device. Editing or compressing the PNG may remove its sound.'],
+ limit:['一度に選べるのは十二枚までです。','Select up to twelve tickets at a time.'],
+ choose:['切符を開く','Open ticket'],restart:['最初から','Play from the start'],loop:['繰り返す','Repeat'],play:['聴く','Listen'],pause:['一時停止','Pause'],again:['もう一度','Replay'],
+ samples:['見本','Samples'],e:['東回り','East'],w:['西回り','West'],duet:['鯨の二重奏','Whale duet'],pair:['ふたつの朝','Two mornings'],wallpaper:['始発の壁紙','Window seat'],train:['始発の切符','First train ticket'],story:['始発の絵切符','Picture ticket'],still:['切符の写真','Ticket image'],
+ zoom:['切符を大きく見る','View full ticket'],close:['閉じる','Close'],prev:['前の一枚','Previous ticket'],next:['次の一枚','Next ticket'],seek:['再生位置','Playback position'],
+ bells:['東西の鐘','Bells'],rings:['空の光輪','Sky rings'],owl:['梟への返事','Owl replies'],rest:['休符','Rest'],here:['ここから聴く','Play from here'],
+ audio:['音を保存','Save audio'],art:['画像を保存','Save image'],stalled:['音を再生できません。WAV で保存して聴けます。','Playback unavailable. Save the WAV to listen.'],
+ gold:['金','Gold'],silver:['銀','Silver'],cut:['斬撃','Cut'],dodge:['回避','Dodge'],
+ chart:['鯨の星図','Star chart'],invite:['始発の招待状','Invitation'],
+ eastPhoto:['東の切符','East ticket'],westPhoto:['西の切符','West ticket'],eastChart:['東の星図','East chart'],westChart:['西の星図','West chart'],
+ loading:['切符を読み込んでいます','Reading ticket']
+};
+let english=!navigator.language.startsWith('ja');
+const t=k=>strings[k][english?1:0];
+const sound=$('sound'), sizeLimit=16*1024*1024;
+const examples=JSON.parse($('demos').textContent);
+let queue=[],current=null,index=-1,revision=0,selected=-1,problem='',busy=false,animation=0;
+const crc=(()=>{
+ const table=new Uint32Array(256);
+ for(let i=0;i<256;i++){
+  let c=i;
+  for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;
+  table[i]=c;
+ }
+ return (a,start,end)=>{
+  let c=-1;
+  for(let i=start;i<end;i++)c=table[(c^a[i])&255]^(c>>>8);
+  return (~c)>>>0;
+ };
+})();
+function check(ok){if(!ok)throw Error('Unreadable ticket')}
+// Three bilingual lines travel with this print. Read only bounded plain
+// text. Older PNGs and editions with unknown inserts still play as before.
+function captions(bytes,rows){
+ if(!bytes||rows.length!==1)return null;
+ try{
+  const v=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  if(!Array.isArray(v)||v.length!==4||v[0]!==1||v[1]!==rows[0].code||v[2]!==rows[0].side)return null;
+  const pages=v[3],limits=[10,26,30,52];
+  const clean=(s,i)=>typeof s==='string'&&s.length>0&&s.length<=limits[i]&&
+    !/[^a-zA-Z0-9 ',.!?‘’「」、。ー々ぁ-ゖァ-ヶ一-龯]/u.test(s)&&s===s.trim();
+  if(Array.isArray(pages)&&pages.length===3&&pages.every(a=>Array.isArray(a)&&a.length===4&&a.every(clean)))return pages;
+ }catch{}
+ return null;
+}
+function readTicket(buffer){
+ const bytes=new Uint8Array(buffer), view=new DataView(buffer);
+ const u=n=>view.getUint32(n), le=n=>view.getUint32(n,true), short=n=>view.getUint16(n,true);
+ const text=(n,length)=>new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(n,n+length));
+ const end=bytes.length;
+ check(end>45 && end<=sizeLimit && u(0)===0x89504e47 && u(4)===0x0d0a1a0a);
+ const width=u(16),height=u(20);
+ check((width===1200&&height===1500)||(width===1080&&height===1920));
+ let data=false,final=false,p=8,chunk=0,limit=0,leaflet=null,leaves=0;
+ // Accept a single, static ticket image. Only decode after checking
+ // the container, dimensions and checksums. Never interpret a filename.
+ for(let n=0;p<end;n++){
+  check(n<4096 && p+12<=end && !final);
+  const length=u(p),tag=text(p+4,4),next=p+12+length;
+  check(next<=end && /^[a-zA-Z]{4}$/.test(tag) && crc(bytes,p+4,next-4)===u(next-4));
+  if(!n)check(tag==='IHDR' && length===13);
+  else check(tag!=='IHDR' && !['acTL','fcTL','fdAT'].includes(tag));
+  if(tag==='IDAT')data=true;
+  if(tag==='sdST'&&++leaves===1&&data&&length>0&&length<=1024)leaflet=bytes.subarray(p+8,next-4);
+  if(tag==='sdAU'){
+   check(!chunk && data && length>52 && length<1048576);
+   chunk=p+8;limit=next-4;
+  }
+  if(tag==='IEND'){check(length===0 && next===end);final=true}
+  p=next;
+ }
+ check(final && data);
+ const result={image:new Blob([buffer],{type:'image/png'}),width,parts:[]};
+ if(!chunk)return result;
+ check(text(chunk,4)==='SD01');
+ const len=u(chunk+4),wav=chunk+8+len;
+ check(len>0 && len<2048 && wav+44<limit);
+ const parts=JSON.parse(text(chunk+8,len));
+ check(Array.isArray(parts) && (parts.length===1||parts.length===2));
+ check(text(wav,4)==='RIFF' && le(wav+4)===limit-wav-8 && text(wav+8,8)==='WAVEfmt ');
+ check(le(wav+16)===16 && short(wav+20)===1 && short(wav+22)===1 && le(wav+24)===24000 &&
+       le(wav+28)===48000 && short(wav+32)===2 && short(wav+34)===16);
+ const count=le(wav+40)/2;
+ check(text(wav+36,4)==='data' && Number.isInteger(count) && count>0 && count<=240000 && wav+44+count*2===limit);
+ for(const row of parts){
+  check(Array.isArray(row) && row.length===4);
+  const [code,side,notes,frames]=row;
+  check(typeof code==='string' && /^[A-HJ-NP-Z2-9]{4}$/.test(code) && (side===0||side===1));
+  check(typeof notes==='string' && /^[0-9-]{12}$/.test(notes));
+  check(Array.isArray(frames) && frames.length===12 && frames.every((x,i)=>
+   Number.isInteger(x) && x>=0 && x<count && (i===0 || x>frames[i-1])));
+  result.parts.push({code,side,notes,times:frames.map(x=>x/24000)});
+ }
+ if(parts.length===2)check(parts[0][1]!==parts[1][1] && parts[0][3][11]===parts[1][3][11]);
+ if(leaves===1&&width===1200)result.story=captions(leaflet,result.parts);
+ result.audio=new Blob([bytes.subarray(wav,limit)],{type:'audio/wav'});
+ result.duration=count/24000;
+ return result;
+}
+function svg(parent,name,attrs){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',name);
+ for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);
+ parent.append(el);
+ return el;
+}
+const section=i=>i<2?'bells':i<9?'rings':'owl';
+const timeLabel=s=>'0:'+String(Math.floor(s)).padStart(2,'0');
+// The three decisions are on the ticket. Keep playing the original
+// recording for older prints, but never infer a choice from a missing
+// ring or mistake the three timing flags for the player's three replies.
+function readPairs({code,side,notes}){
+ const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+ const punch=Array.from(code).reduce((n,c)=>32*n+alphabet.indexOf(c),0);
+ if((punch>>17)!==1||(punch&1)!==side)return [];
+ for(let k=0;k<7;k++){
+  if(!!(punch&(2<<k))!==(notes[k+2]!=='-'))return [];
+ }
+ const pairs=[];
+ for(let k=0;k<3;k++){
+  const ring=3+2*k,reply=9+k,rest=notes[ring]==='-';
+  const silver=!!(punch&(256<<k)),cut=!!(punch&(2048<<k));
+  // In SD01 only a blade reply occupies the upper register. A
+  // mismatched line stays playable without a misleading caption.
+  if((rest&&silver)||notes[reply]==='-'||cut!==(Number(notes[reply])>3))return [];
+  const choice=rest?'rest':silver?'silver':'gold',answer=cut?'cut':'dodge';
+  const number=ring-1;
+  const label=t('rings')+' '+number+' · '+t(choice)+' / '+t('owl')+' '+t(answer);
+  pairs.push({ring,reply,number,choice,answer,label,joined:!rest&&silver===cut});
+ }
+ return pairs;
+}
+function tracePairs(row,group,pts){
+ for(const pair of row.pairs){
+  const [a,y]=pts[pair.ring],[b,z]=pts[pair.reply];
+  const tone=pair.choice==='silver'?'currentColor':'#f7d496';
+  const path=svg(group,'g',{class:'thread'});
+  pair.line=path;
+  // The rail runs beneath even the lowest star. A rest has no rail.
+  if(pair.choice!=='rest'){
+   const d='M'+a+' '+(y+20)+'V98q0 10 10 10H'+(b-10)+'q10 0 10-10V'+(z+20);
+   svg(path,'path',{d,fill:'none',stroke:tone,'stroke-width':2.6,'stroke-dasharray':pair.joined?'none':'6 7'});
+   if(pair.joined)svg(path,'path',{d:'M'+((a+b)/2)+' 99l3 6 7 3-7 3-3 6-3-6-7-3 7-3Z',fill:'#fff1c4'});
+  }
+  const cell=document.createElement('b'),call=document.createElement('em');
+  cell.className=pair.choice+(pair.joined?'':' apart');
+  call.textContent=pair.number+' '+t(pair.choice);
+  cell.append(call,document.createElement('i'),t(pair.answer));
+  $('echoes').append(cell);
+  pair.caption=cell;
+ }
+}
+function showPairs(row,pos){
+ if(!row.pairs.length)return;
+ const index=sound.paused?row.inspect:-1;
+ const active=row.pairs.find(x=>index>=0?x.ring===index||x.reply===index:x.reply===pos);
+ const show=!!active||sound.ended;
+ $('chapters').hidden=show;
+ $('echoes').hidden=!show;
+ for(const pair of row.pairs){
+  const on=pair===active;
+  pair.line.classList.toggle('on',on);
+  pair.caption.classList.toggle('on',on);
+  row.cells[pair.ring].classList.toggle('called',on&&pair.choice!=='rest');
+  row.cells[pair.reply].classList.toggle('called',on);
+ }
+}
+function staff(){
+ const road=$('road'),marks=$('marks'),parts=current.parts;
+ road.replaceChildren();marks.replaceChildren();
+ $('echoes').replaceChildren();
+ $('echoes').hidden=true;$('chapters').hidden=false;
+ const part=parts[0];
+ part.pairs=parts.length===1?readPairs(part):[];
+ part.inspect=-1;
+ $('echoes').dataset.side=part.side;
+ $('echoes').setAttribute('aria-label',part.pairs.map(p=>p.label).join(' · '));
+ road.setAttribute('viewBox',parts.length===1?'0 0 600 118':'0 0 600 165');
+ road.setAttribute('preserveAspectRatio','none');
+ for(const x of [100,450])svg(road,'path',{d:'M'+x+' 8v'+(parts.length===1?101:148),stroke:'#fad78a',opacity:.46,'stroke-dasharray':'1 5'});
+ parts.forEach((row,j)=>{
+  const first=parts.length===1?92:(70+77*j),height=parts.length===1?11:8;
+  const g=svg(road,'g',{'data-side':row.side});
+  const notes=Array.from(row.notes);
+  const pts=notes.map((v,i)=>[i*50+25,first-(v==='-'?3.5:Number(v))*height]);
+  const base=first-height*3.5;
+  svg(g,'path',{d:'M0 '+base+'h600',stroke:'currentColor',opacity:.23});
+  for(let i=1;i<12;i++){
+   const rest=notes[i]==='-'||notes[i-1]==='-';
+   svg(g,'path',{d:'M'+pts[i-1]+'L'+pts[i],class:rest?'hollow':'',fill:'none',stroke:'currentColor','stroke-width':1.7,opacity:rest ? .36 : .66});
+  }
+  if(row===part)tracePairs(row,g,pts);
+  row.cells=pts.map(([x,y],i)=>{
+   const rest=notes[i]==='-';
+   const item=svg(g,'g',{transform:'translate('+x+' '+y+')'});
+   svg(item,'circle',{class:'light',r:19,fill:'none',stroke:'currentColor','stroke-width':1.25});
+   if(rest)svg(item,'circle',{r:7,fill:'#091929',stroke:'currentColor','stroke-width':1.6});
+   else{
+    svg(item,'circle',{r:9,fill:'currentColor',opacity:.115});
+    svg(item,'use',{href:'#star'});
+    if(i<2 || i>=9)svg(item,'circle',{r:14,fill:'none',stroke:'#ffda9c','stroke-width':1.25,opacity:.85});
+   }
+   return item;
+  });
+ });
+ for(let i=0;i<12;i++){
+  const mark=document.createElement('button');
+  const rest=parts[0].notes[i]==='-'?' · '+t('rest'):'';
+  const pair=part.pairs.find(p=>i===p.ring||i===p.reply);
+  mark.title=(i+1)+' · '+(pair?pair.label:t(section(i))+rest)+' · '+t('here');
+  if(pair){
+   const select=value=>{part.inspect=value;if(sound.paused)paint()};
+   mark.onfocus=()=>{if(mark.matches(':focus-visible'))select(i)};
+   mark.onblur=()=>select(-1);
+   mark.onpointerenter=e=>{if(e.pointerType==='mouse')select(i)};
+   mark.onpointerleave=()=>select(-1);
+  }
+  mark.setAttribute('aria-label',mark.title);
+  mark.onclick=()=>seek(Math.max(0,parts[0].times[i]-.025));
+  marks.append(mark);
+ }
+}
+function paint(){
+ if(!current?.audio)return;
+ const time=sound.currentTime||0,part=current.parts[0];
+ $('now').textContent=timeLabel(time);
+ $('progress').value=String(time);
+ $('track').style.setProperty('--p',Math.min(100,time/current.duration*100)+'%');
+ let chapter='';
+ for(const row of current.parts){
+  const pos=sound.ended?-1:row.times.reduce((n,beat,i)=>time>=beat?i:n,-1);
+  for(const [i,el] of row.cells.entries()){
+   el.classList.toggle('pass',i<pos);
+   el.classList.toggle('lit',i===pos && row.notes[i]!=='-');
+  }
+  if(row===part){
+   if(pos>=0)chapter=section(pos);
+   showPairs(row,pos);
+   if(reflected||$('tale').open)lightGlass(pos);
+  }
+ }
+ for(const tag of document.querySelectorAll('#chapters span'))tag.classList.toggle('on',tag.dataset.i===chapter);
+}
+function transport(){
+ const running=!sound.paused&&!sound.ended;
+ $('icon').setAttribute('d',running?'M6 4h4v16H6zM15 4h4v16h-4z':'M6 4l13 8-13 8z');
+ $('play').lastElementChild.textContent=t(running?'pause':sound.ended?'again':'play');
+ $('playmark').setAttribute('d',$('icon').getAttribute('d'));
+ $('duet').lastElementChild.textContent=$('play').lastElementChild.textContent;
+ cancelAnimationFrame(animation);
+ function tick(){paint();if(!sound.paused&&!sound.ended)animation=requestAnimationFrame(tick)}
+ tick();
+}
+function error(name){
+ problem=name;
+ if($('tale').open&&name==='stalled')$('glassError').textContent=t(name);
+ $('error').textContent=name?t(name):'';
+}
+async function seek(time){
+ if(!current?.audio)return;
+ const stamp=revision;
+ try{
+  if(time!=null)sound.currentTime=time;
+  await sound.play();
+  if(stamp===revision && problem==='stalled')error('');
+ }catch(e){if(stamp===revision && e.name!=='AbortError')error('stalled')}
+}
+function release(){
+ if($('tale').open)$('tale').close();
+ forgetMark();
+ sound.pause();cancelAnimationFrame(animation);
+ if(current){
+  sound.removeAttribute('src');
+  for(const link of [current.picture,current.track])if(link)URL.revokeObjectURL(link);
+  $('large').removeAttribute('src');
+  $('plate').removeAttribute('src');
+ }
+ current=null;
+}
+// After decoding, keep the game's own print labels so that the ticket
+// and its reverse still fit together in PRINT.html. Playback never
+// depends on a name, and an unknown name never becomes a download path.
+function labelPrint(item,source){
+ const [a,b]=item.parts;
+ if(b&&item.width===1200){
+  item.print='Silent-District-'+a.code+'-'+b.code+'-Duet';
+  return;
+ }
+ if(typeof source!=='string'||source.length>160||!/\.png$/i.test(source))return;
+ // Remove native and browser copy counters, e.g. "-1 (2).png".
+ const stem=source.replace(/(?:-\d+| ?\(\d+\))*\.png$/i,'');
+ if(item.width===1080){
+  const m=/^Silent-District-([A-HJ-NP-Z2-9]{4})-[1-4]-(?:(?:Hare|Fox|Chime|Whale)-Window|([A-HJ-NP-Z2-9]{4})-[1-4]-Two-Mornings)$/.exec(stem);
+  if(m&&a?.code===m[1]&&b?.code===m[2])item.print=stem;
+  return;
+ }
+ // Older prints have no audio code. A decoded code takes precedence
+ // over a conflicting name. Never guess a photo number or side.
+ const pair=/^Silent-District-([A-HJ-NP-Z2-9]{4})-([A-HJ-NP-Z2-9]{4})-Duet$/.exec(stem);
+ if(!a&&pair&&pair[1]!==pair[2]){item.print=stem;return}
+ const face=/^(?:Silent-District|0[1-4])-([A-HJ-NP-Z2-9]{4})(?:-with-[A-HJ-NP-Z2-9]{4})?-(?:([1-4])-(?:(?:((?:Story-)?(?:Pearl|Heron|Fox|Hare|Moonray|Whale|Quintet|Honey|Echo|Arrow|Bow|Swift|Shark)|Story(?:-Ring|-Blade)?)-)?Ticket|(Invitation))|Star-Chart)$/i.exec(stem);
+ if(!face)return;
+ const code=face[1].toUpperCase();
+ if(a&&a.code!==code)return;
+ const invite=!!face[4],mark=face[3]?'-'+face[3]:'';
+ item.kind=!face[2]?'chart':invite?'invite':/^-Story(?:-|$)/i.test(mark)?'story':'train';
+ const side=face[2]?face[2]+(invite?'-Invitation':mark+'-Ticket'):'Star-Chart';
+ const detail=printDetail(source);
+ item.print='Silent-District-'+code+'-'+side+detail;
+ if(face[3])item.design=face[3]+detail;
+}
+// Game copies have no leading zero. A station window or a white
+// stone does. Check the photograph too, so a copy number cannot
+// invent a different view. The old unnumbered prints still fit.
+function printDetail(name){
+ const pane=/-([1-4])-Story-Ticket-(0[1-6])(?:-\d+| ?\(\d+\))*\.png$/i.exec(name)
+ if(pane&&+pane[1]===Math.min(4,+pane[2]))return '-'+pane[2]
+ const stone=/-(Swift|Shark)-Ticket-(0\d\d)(?:-\d+| ?\(\d+\))*\.png$/i.exec(name)
+ if(!stone||+stone[2]===0||+stone[2]>(/^Swift$/i.test(stone[1])?73:82))return ''
+ return '-'+stone[2]
+}
+// Short face labels for the two self-contained pages. Only pass a
+// recognised design. A carriage cannot be inferred from the trip code.
+function engraving(design,english=false){
+ const [kind,number]=design.toLowerCase().replace(/^story-/,'').split('-')
+ const names={
+  '01':['始発の灯','First light'],'02':['橋の上','On the bridge'],'03':['光のあと','Afterglow'],
+  '04':['改札兎','Ticket hare'],'05':['鈴狐','Bell fox'],'06':['梟の小箱','Owl’s box'],
+  ring:['紙の鳥と金の輪','Golden ring'],blade:['紙の鳥と白い刃','White blade'],
+  pearl:['鐘亀の宝珠','Bellback pearl'],heron:['宵鷺の羽','Heron feather'],
+  fox:['鈴狐の足あと','Fox tracks'],hare:['改札兎の印','Hare seal'],
+  moonray:['月エイの翼','Moonray wings'],whale:['空鯨','Sky whale'],
+  quintet:['五重奏の弦','Five strings'],honey:['灯蜂の花','Lantern bee'],
+  echo:['こだまの胸飾り','Echo pendant'],arrow:['銀の矢羽','Silver arrow'],
+  bow:['金の弓','Golden bow'],swift:['雨燕','Swift'],shark:['空鮫','Shark']
+ }
+ const label=names[kind]?.[Number(english)]
+ if(!label)return ''
+ if(/^0[1-6]$/.test(kind))return kind+'　'+label
+ return number?label+'　'+number:label
+}
+function nameOf(item){
+ if(item.kind)return item.kind;
+ if(!item.audio)return 'still';
+ if(item.parts.length===2)return item.width===1080?'pair':'duet';
+ return item.width===1080?'wallpaper':'train';
+}
+// A second keepsake. Print three stories as one narrow bookmark.
+// Always read the negative, never the scaled thumbnails or their glints.
+const settings=[[220,318,170],[600,313,220],[980,318,170]];
+function makeBookmark(src,stories,voice,en){
+ const canvas=document.createElement('canvas');
+ canvas.width=960;canvas.height=2400;
+ const g=canvas.getContext('2d');
+ if(!g)throw Error('canvas');
+ const gold='#edc687',white='#fff2d4',navy='#07192f',accent=voice.side?'#a3eade':'#ffb5ac';
+ const face=getComputedStyle($('bookname')).fontFamily,reading=getComputedStyle($('words')).fontFamily;
+ const roman='Georgia, "Times New Roman", serif';
+ const r=g.createLinearGradient(0,0,810,2240);
+ r.addColorStop(0,'#081628');r.addColorStop(.33,'#123c58');r.addColorStop(.68,'#102f4d');r.addColorStop(1,'#06162b');
+ g.fillStyle=r;g.fillRect(0,0,960,2400);
+ const ink=(col,w=2)=>{g.lineWidth=w;g.strokeStyle=col;g.stroke()};
+ function line(x,y,u,v,col=gold,w=2){
+  g.beginPath();g.moveTo(x,y);g.lineTo(u,v);ink(col,w);
+ }
+ function jewel(x,y,d,col=gold){
+  g.beginPath();g.moveTo(x,y-d);g.lineTo(x+d*.72,y);g.lineTo(x,y+d);g.lineTo(x-d*.72,y);g.closePath();
+  g.fillStyle=col;g.fill();
+ }
+ function circle(x,y,r,col=gold,w=2,a=0,b=Math.PI*2){
+  g.beginPath();g.arc(x,y,r,a,b);ink(col,w);
+ }
+ function write(txt,x,y,max,size,font=face,col=white){
+  g.font=size+'px '+font;
+  while(g.measureText(txt).width>max&&size>18)g.font=(--size)+'px '+font;
+  g.textAlign='center';g.fillStyle=col;g.fillText(txt,x,y);
+ }
+ g.lineCap='round';g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+ for(const margin of [23,35]){
+  g.strokeStyle=margin===23?gold:'#bcac896a';g.lineWidth=margin===23?3.8:2.;
+  g.strokeRect(margin,margin,960-2*margin,2400-2*margin);
+ }
+ for(const x of [64,896]){
+  for(const y of [67,2333])jewel(x,y,13);
+  for(const y of [110,2290])jewel(x,y,5);
+ }
+ for(const s of [-1,1]){
+  line(480+134*s,117,480+340*s,117);jewel(480+341*s,117,7);
+  line(480+157*s,2127,480+392*s,2127);jewel(480+155*s,2127,9);
+ }
+ write(en?'Silent District':'無 音 街 区',480,134,236,48,face,gold);
+ for(let i=0;i<3;i++){
+  const y=423+642*i,[xx,yy,rad]=settings[i],scale=221;
+  const shine=g.createRadialGradient(480,y,163,480,y,346);
+  shine.addColorStop(0,'#f3dbaf43');shine.addColorStop(1,'#a9dfff00');
+  g.fillStyle=shine;g.fillRect(100,y-324,760,638);
+  for(const side of [-1,1]){
+   for(let k=0;k<7;k++){
+    g.beginPath();
+    for(let j=0;j<=112;j++){
+     const u=j/112,a=Math.PI*2*u,bend=Math.sin(Math.PI*u);
+     const height=Math.sin(a)*(.75+.15*Math.sin(2*a))*(115-6*k);
+     const px=480+side*(242+135*u),py=y+height+12*(k-3)*bend;
+     if(!j)g.moveTo(px,py);else g.lineTo(px,py);
+    }
+    ink(accent+'80',1.45);
+   }
+   const q=480+side*378;
+   jewel(q,y,19);jewel(q,y,11,navy);jewel(q,y-2,6,accent);
+   for(const sign of [-1,1]){
+    const dir=Math.atan2(sign,side);
+    for(const rr of [233,241,249])circle(480,y,rr,gold+'c4',2,dir-.38,dir+.38);
+    for(let k=0;k<5;k++){
+     const a=dir+(k-2)*.119;
+     jewel(480+Math.cos(a)*273,y+Math.sin(a)*273,k===2?10:3.8,k===2?white:accent);
+    }
+   }
+  }
+  g.save();g.beginPath();g.arc(480,y,scale,0,Math.PI*2);g.clip();
+  g.drawImage(src,xx-rad,yy-rad,rad*2,rad*2,480-scale,y-scale,scale*2,scale*2);
+  g.restore();circle(480,y,scale,gold,2.6);
+  const leaf=stories[i];
+  write(leaf[+en],480,y+300,745,en?55:58,face);
+  write(leaf[2+(+en)],480,y+364,826,40,reading,accent);
+ }
+ write(en?'FIRST  TRAIN':'始 発 乗 車 券',480,2143,275,36,face,gold);
+ const route=en?(voice.side?'EAST':'WEST'):(voice.side?'東回り':'西回り');
+ write(route,319,2250,248,50,face,accent);
+ line(480,2195,480,2269,gold,1.6);jewel(480,2232,7,white);
+ write(voice.code.split('').join(' '),637,2253,249,59,roman);
+ write('S I L E N T    D I S T R I C T      /      0 1    ·    0 2    ·    0 3',480,2330,735,24,roman,gold);
+ return canvas;
+}
+
+// Follow the existing recording. On the station and whale plates the
+// jewel itself catches the light. Other designs keep the light on the rim.
+let reflected='';
+function lightGlass(i){
+ const jewel=$('glint');
+ if(!$('tale').open||!current?.story||i<0||sound.paused||current.parts[0].notes[i]==='-'){
+  if(reflected){reflected='';jewel.setAttribute('visibility','hidden')}
+  return;
+ }
+ const key=leaf+'-'+i;
+ if(reflected===key)return;
+ reflected=key;
+ const row=current.parts[0],die=(current.design||'').toLowerCase();
+ const turn=Math.PI/12;
+ let r=92,angle=i*2*turn,d=5,x,y;
+ if(die==='story-whale'&&leaf===1){
+  r=175*196/232*100/settings[1][2];d=9;
+ }else if(/^story-0[1-6]$/.test(die)){
+  if(leaf===1&&i<2){
+   const scale=196/232*100/settings[1][2];
+   x=100+((row.side===1)===(i===0)?149:-149)*scale;
+   y=100-28*scale;d=18;
+  }else if(leaf===1&&i>=2&&i<9){
+   angle=(i-5)*turn;r=205*100/settings[1][2];d=6;
+  }else if(leaf===2&&i>=9){
+   angle=(i-10)*turn;r=154*100/settings[2][2];d=8;
+  }
+ }
+ const tone=row.pairs.find(p=>p.ring===i||p.reply===i);
+ const blue=tone&&(i===tone.ring?tone.choice==='silver':tone.answer==='cut');
+ jewel.style.color=blue?'#c1f3ff':'#ffda8b';
+ x??=100+r*Math.sin(angle);
+ y??=100-r*Math.cos(angle);
+ jewel.setAttribute('transform','translate('+x+' '+y+') rotate('+(angle*180/Math.PI)+') scale('+(d/10)+')');
+ jewel.setAttribute('visibility','visible');
+}
+let leaf=0,editionUrl='',gesture=null,renderId=0;
+const chips=[...$('stoprow').querySelectorAll('button')];
+function setGlass(img,n){
+ const [cx,cy,rad]=settings[n];
+ if(img.getAttribute('src')!==current.picture)img.src=current.picture;
+ img.style.width=1200*50/rad+'%';
+ img.style.left=(50-cx*50/rad)+'%';
+ img.style.top=(50-cy*50/rad)+'%';
+}
+function setLeaf(n){
+ if(!current?.story)return;
+ leaf=(n+3)%3;
+ const part=current.story[leaf],voice=current.parts[0],lang=+english;
+ $('tale').dataset.side=voice.side;
+ $('way').textContent=t(voice.side?'e':'w');
+ $('number').textContent=voice.code;
+ $('page').firstElementChild.textContent='0'+(leaf+1);
+ $('headline').textContent=part[lang];
+ $('words').textContent=part[2+lang];
+ setGlass($('portrait').firstElementChild,leaf);
+ if($('tale').open)paint();
+ chips.forEach((chip,i)=>{
+  setGlass(chip.firstElementChild.firstElementChild,i);
+  chip.setAttribute('aria-pressed',String(i===leaf));
+  chip.setAttribute('aria-label',(i+1)+' · '+current.story[i][lang]);
+ });
+}
+function forgetMark(){
+ ++renderId;
+ if(editionUrl)URL.revokeObjectURL(editionUrl);
+ editionUrl='';$('bookmark').removeAttribute('href');
+ $('bookmark').setAttribute('aria-disabled','true');
+}
+async function prepareMark(){
+ forgetMark();
+ const ticket=current,id=renderId,lang=english;
+ $('glassError').textContent=problem==='stalled'?t('stalled'):'';
+ const live=()=>id===renderId&&ticket===current&&$('tale').open;
+ try{
+  await $('plate').decode();
+  if(!live())return;
+  const who=ticket.parts[0];
+  const page=makeBookmark($('plate'),ticket.story,who,lang);
+  const blob=await new Promise(f=>page.toBlob(f,'image/png'));
+  if(!live())return;
+  if(!blob)throw Error('canvas');
+  editionUrl=URL.createObjectURL(blob);
+  $('bookmark').href=editionUrl;
+  const print=ticket.design?.replace(/^Story-?/i,'');
+  const tag=print&&/^[A-Za-z0-9-]{1,18}$/.test(print)?'-'+print:'';
+  $('bookmark').download='Silent-District-'+who.code+tag+'-Bookmark-'+(lang?'EN':'JP')+'.png';
+  $('bookmark').removeAttribute('aria-disabled');
+ }catch{if(live())$('glassError').textContent=t('missingMark')}
+}
+function storyLabels(){
+ $('read').hidden=!current?.story;
+ $('read').title=t('read');
+ $('stoprow').setAttribute('aria-label',t('chooseLeaf'));
+ for(const [key,label] of [['shut','close'],['backleaf','firstLeaf'],['forthleaf','lastLeaf']]){
+  $(key).title=t(label);$(key).setAttribute('aria-label',t(label));
+ }
+ $('edition').textContent=$('lang').textContent;
+ $('edition').lang=$('lang').lang;
+ $('edition').setAttribute('aria-label',$('lang').getAttribute('aria-label'));
+ if($('tale').open){setLeaf(leaf);prepareMark()}
+}
+$('read').onclick=()=>{
+ if(!current?.story||busy)return;
+ setLeaf(0);$('tale').showModal();$('tale').scrollTop=0;paint();prepareMark();
+};
+$('shut').onclick=()=>$('tale').close();
+$('tale').addEventListener('close',()=>{
+ if($('tale').open)return;
+ gesture=null;lightGlass(-1);forgetMark();
+ for(const img of $('tale').querySelectorAll('img'))img.removeAttribute('src');
+});
+$('edition').onclick=()=>{english=!english;localize()};
+$('duet').onclick=()=>$('play').click();
+$('backleaf').onclick=()=>setLeaf(leaf-1);
+$('forthleaf').onclick=()=>setLeaf(leaf+1);
+chips.forEach((chip,i)=>chip.onclick=()=>setLeaf(i));
+$('tale').addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();setLeaf(leaf+(e.key==='ArrowLeft'?-1:1));
+ }else if(/^[1-3]$/.test(e.key))setLeaf(Number(e.key)-1);
+});
+$('portrait').onpointerdown=e=>{
+ if(e.button!==0||!e.isPrimary||gesture){gesture=null;return}
+ $('portrait').setPointerCapture(e.pointerId);
+ gesture={id:e.pointerId,x:e.clientX,y:e.clientY};
+};
+$('portrait').onpointerup=e=>{
+ const start=gesture;gesture=null;
+ if(!start||start.id!==e.pointerId)return;
+ const x=e.clientX-start.x,y=e.clientY-start.y;
+ if(Math.abs(x)>29&&Math.abs(x)>Math.abs(y)*1.3)setLeaf(leaf+(x<0?1:-1));
+};
+$('portrait').onpointercancel=$('portrait').onlostpointercapture=()=>{gesture=null};
+window.addEventListener('blur',()=>{gesture=null});
+
+function localize(){
+ document.documentElement.lang=english?'en':'ja';
+ document.title=t('title')+' · Silent District';
+ $('lang').textContent=english?'日本語':'EN';
+ $('lang').lang=english?'ja':'en';
+ $('lang').setAttribute('aria-label',english?'日本語':'English');
+ for(const el of document.querySelectorAll('[data-i]'))el.textContent=t(el.dataset.i);
+ for(const [id,key] of Object.entries({show:current?'zoom':'choose',start:'restart',loop:'loop',progress:'seek',prev:'prev',next:'next',saveArt:'art',saveAudio:'audio',close:'close'})){
+  $(id).setAttribute('aria-label',t(key));$(id).title=t(key);
+ }
+ $('name').textContent=t(current?nameOf(current):'head');
+ $('detail').textContent=current?.audio?'':t(current?'older':'open');
+ $('hint').hidden=!current?.audio;
+ $('type').textContent=!current?'SILENT DISTRICT   /   00':current.audio?(current.parts.length===2?'DUET　/　24':'SOLO　/　12'):'ARCHIVE　/　PNG';
+ $('names').replaceChildren();
+ if(current){
+  for(const [j,row] of current.parts.entries()){
+   if(j)$('names').append(document.createElement('i'));
+   const tag=document.createElement('span'),number=document.createElement('strong');
+   tag.dataset.side=row.side;
+   tag.textContent=t(row.side?'e':'w');
+   number.textContent=row.code;tag.append(number);$('names').append(tag);
+  }
+  const mark=current.audio&&current.design?engraving(current.design,english):'';
+  if(mark){
+   const caption=document.createElement('span');
+   caption.className='imprint';caption.textContent=mark;
+   $('names').append(caption);
+  }
+  $('plate').alt=$('large').alt=[$('name').textContent,mark,current.parts.map(row=>row.code).join(' / ')].filter(Boolean).join(' · ');
+  if(current.audio){staff();transport()}
+ }
+ for(const [i,el] of Array.from($('examples').querySelectorAll('button')).entries()){
+  el.textContent=t(examples[i][0]);el.setAttribute('aria-pressed',String(i===selected));
+ }
+ storyLabels();
+ error(problem);
+}
+function show(item,items,i){
+ release();
+ current=item;queue=items;index=i;selected=items[i].demo??-1;
+ item.picture=URL.createObjectURL(item.image);
+ $('plate').src=item.picture;
+ $('empty').setAttribute('hidden','');$('plate').hidden=false;
+ $('names').hidden=$('playback').hidden=!item.audio;
+ $('load').classList.remove('primary');
+ const name='Silent-District-'+(item.parts.map(row=>row.code).join('-')||'print');
+ $('saveArt').href=item.picture;$('saveArt').download=(item.print||name)+'.png';$('saveArt').hidden=false;
+ $('saveAudio').hidden=!item.audio;
+ if(item.audio){
+  item.track=URL.createObjectURL(item.audio);
+  sound.src=item.track;
+  $('saveAudio').href=item.track;$('saveAudio').download=name+'.wav';
+  $('progress').max=String(item.duration);$('length').textContent=timeLabel(item.duration);
+ }
+ document.querySelector('nav').hidden=items.length<2;
+ $('count').textContent=(index+1)+' / '+items.length;
+ localize();
+}
+async function load(items,i=0){
+ const stamp=++revision;
+ error('');
+ if(!items.length)return;
+ if(items.length>12){error('limit');return}
+ sound.pause();busy=true;error('loading');
+ let url;
+ try{
+  const file=items[i];
+  let buffer;
+  if(file.demo!=null){
+   buffer=Uint8Array.from(atob(examples[file.demo][1]),x=>x.charCodeAt(0)).buffer;
+  }else{
+   check(file.size<=sizeLimit);buffer=await file.arrayBuffer();
+  }
+  const next=readTicket(buffer);
+  labelPrint(next,file.demo==null?file.name:examples[file.demo][2]);
+  const probe=new Image();url=URL.createObjectURL(next.image);probe.src=url;
+  await probe.decode();
+  check(probe.naturalWidth===next.width);
+  if(stamp===revision){error('');show(next,items,i)}
+ }catch(e){if(stamp===revision)error('bad')}
+ finally{if(url)URL.revokeObjectURL(url);if(stamp===revision)busy=false}
+}
+function turn(delta){
+ if(queue.length>1&&!busy)load(queue,(index+delta+queue.length)%queue.length);
+}
+$('lang').onclick=()=>{english=!english;localize()};
+$('show').onclick=()=>{
+ if(!current){$('files').click();return}
+ $('large').src=current.picture;$('zoom').showModal();
+};
+$('zoom').onclick=()=>$('zoom').close();
+$('load').onclick=()=>$('files').click();
+$('files').onchange=e=>{const files=Array.from(e.target.files);e.target.value='';load(files)};
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
+$('loop').onclick=()=>{sound.loop=!sound.loop;$('loop').setAttribute('aria-pressed',String(sound.loop))};
+$('play').onclick=()=>{if(sound.paused || sound.ended)seek(sound.ended?0:null);else sound.pause()};
+$('start').onclick=()=>seek(0);
+$('progress').oninput=e=>{sound.currentTime=Number(e.target.value);paint()};
+for(const event of ['play','pause','ended','seeked'])sound.addEventListener(event,transport);
+sound.addEventListener('error',()=>{if(current?.track&&sound.error&&sound.currentSrc===current.track)error('stalled')});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target===$('progress')||$('zoom').open||$('tale').open)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){turn(e.key==='ArrowRight'?1:-1);return}
+ if(e.code==='Space' && current?.audio && !e.target.closest('button,a')){e.preventDefault();$('play').click()}
+});
+for(const name of ['dragover','drop','dragleave','dragend'])document.addEventListener(name,e=>{
+ e.preventDefault();
+ document.body.classList.toggle('drop',name==='dragover');
+ if(name==='drop'&&e.dataTransfer.files.length)load(Array.from(e.dataTransfer.files));
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)sound.pause()});
+window.addEventListener('pagehide',e=>{if(!e.persisted)release()});
+const library=examples.map((_,demo)=>({demo}));
+for(let i=0;i<library.length;i++){
+ const button=document.createElement('button');button.onclick=()=>load(library,i);$('examples').append(button);
+}
+$('examples').hidden=!library.length;
+localize();
+if(library.length)load(library,0);
+</script>
+</body>
+</html>
