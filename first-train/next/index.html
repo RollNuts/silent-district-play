@@ -2977,11 +2977,13 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             if (origin && !slide?.active && held.get('move')===e.pointerId
                     && e.timeStamp>=origin.started && e.timeStamp-origin.started<150) {
                 const dx=e.clientX-origin.x, dy=e.clientY-origin.y;
-                // A short reversal can reach the opposite side between
-                // pointermove and lift. Only change a committed direction
-                // on a firm turn while the thumb is still moving.
-                const reverse=origin.canRoll && origin.moving && origin.dx*dx+origin.dy*dy<0;
-                if ((!origin.engaged || reverse) && Math.hypot(dx,dy)>=origin.r*.28) direct(e);
+                // The final turn can arrive only on lift. Accept a firm
+                // quarter turn (with a little room for thumb drift) as
+                // well as a reversal. Ignore a soft or resting thumb.
+                const reach=Math.hypot(dx,dy);
+                const across=origin.canRoll && origin.moving &&
+                    origin.dx*dx+origin.dy*dy<=.25*reach*Math.hypot(origin.dx,origin.dy);
+                if ((!origin.engaged || across) && reach>=origin.r*.28) direct(e);
             }
             if (origin?.canRoll && held.get('move')===e.pointerId && origin.moving
                     && e.timeStamp>=origin.started && e.timeStamp-origin.started<150
