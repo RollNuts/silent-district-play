@@ -1,10 +1,12 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089135&pad=1&lite=1&grip=5)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089135&grip=5)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089135&pad=1&lite=1&grip=6)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089135&grip=6)**
 
-開発版 0.89.135　／　短いフリックで星落とし　／　1人用　／　1回 3分20秒
+開発版 0.89.135　／　切り返して回避　／　1人用　／　1回 3分20秒
 
 > 西の鐘と東の鐘、どちらへ飛ぶ？　ティアが空で拾った音と、最後の一太刀。帰りの切符を開くと、その旅が十二音の曲になる。
+
+**方向を変えて回避**　左に短く動かして、そのまま右へ払って指を離し、すぐに「回避」。最後に払った右側へ抜けます。
 
 **ティアで切り返す**　「稽古 0:45」→「飛翔連斬」。右手だけで「斬撃」を押し、左へ大きく滑らせてから少し右へ戻す。ボタンまで戻らずに進む方向を変えられます。左親指はパッドの中央に置いても、離しても大丈夫。動かした瞬間に左手へ切り替わります。
 
@@ -37,7 +39,7 @@ RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo 
 <details>
 <summary>以前の試遊版 0.8.8 と遊び方　／　Earlier prototype</summary>
 
-[ブラウザで遊ぶ　／　Play in browser](https://rollnuts.github.io/silent-district-play/)　·　試遊版 0.8.8　·　初回通信 約26 MB
+[ブラウザで遊ぶ　／　Play in browser](https://rollnuts.github.io/silent-district-play/prototype-088.html)　·　試遊版 0.8.8　·　初回通信 約26 MB
 
 ティアを操作して機械の群れへ飛び込み、斬り上げから次の敵へ空中で渡るスコアアタックです。一体なら一音、まとめて斬ると和音。制限時間は3分20秒です。
 
