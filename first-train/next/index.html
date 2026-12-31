@@ -2657,6 +2657,9 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     // A press anywhere on CUT starts at neutral. The active contact can
     // slide on the glass even if the player cannot reach the left arrows.
     let slide = null;
+    // Jump borrows aim, but a held Cut still owns its contact. Keep its
+    // latest position while it is waiting. Never repeat a button press.
+    let bladeContact = null;
     // Keep Dash separate from the two continuous axes. The engine
     // previews a lane and commits once on lift, including a quick flick
     // entirely between frames. Distances are in button diameters.
@@ -2786,6 +2789,10 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
         if (!slide || !Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
         slide.lastX=e.clientX;
         slide.lastY=e.clientY;
+        if (slide.resuming && !freeTurn) {
+            rebaseSlide();
+            return;
+        }
         if (origin?.moving || fieldDrag) return;
         // A long sword sweep carries its pivot. Keep ordinary arcs, dive
         // aiming and flight tied to the actual button. See TouchControls.
@@ -2807,6 +2814,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
         }
         abandonRoll();
         slide.engaged=true;
+        slide.resuming=false;
         slide.active=true;
         slide.el.toggleAttribute('data-aim',true);
         steer(dx/distance,dy/distance,slide.key==='jump'?'aim':'move',slide.el);
@@ -2829,10 +2837,16 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             steer(0,0);
         } else {
             if (key==='evade') turnOrigin=null;
+            if (key==='attack') bladeContact=null;
             if (slide && slide.key===key) {
                 if (aborted && slide.active && key==='attack' && !origin?.moving && !fieldDrag) send('drop_move',0,0);
                 restSlide(true);
                 slide=null;
+                if (key==='jump' && bladeContact && held.has('attack') && !panel.hidden) {
+                    slide=bladeContact;
+                    slide.resuming=true;
+                    rebaseSlide();
+                }
             }
             send(key,0,aborted?1:0);
         }
@@ -2910,10 +2924,14 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                 // direct() hands over on the first actual left step.
                 direct(e,true);
             } else {
-                if ((key==='attack' && !held.has('jump')) || key==='jump') {
-                    restSlide(true);
-                    slide={key,el,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,started:e.timeStamp,
-                           width:Math.max(60,el.getBoundingClientRect().width),active:false};
+                if (key==='attack' || key==='jump') {
+                    const next={key,el,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,started:e.timeStamp,
+                                width:Math.max(60,el.getBoundingClientRect().width),active:false};
+                    if (key==='attack') bladeContact=next;
+                    if (key==='jump' || !held.has('jump')) {
+                        restSlide(true);
+                        slide=next;
+                    }
                 }
                 if ((flightMode || tideMode) && key==='evade' && !held.has('move')) {
                     turnOrigin={x:e.clientX,y:e.clientY,width:Math.max(1,el.getBoundingClientRect().width)};
@@ -2998,6 +3016,11 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                     if(held.get('move')===e.pointerId) direct(e);
                     else if(held.get('evade')===e.pointerId) turn(e);
                     else if(slide && held.get(slide.key)===e.pointerId) glide(e);
+                    else if(bladeContact && held.get('attack')===e.pointerId
+                            && Number.isFinite(e.clientX) && Number.isFinite(e.clientY)) {
+                        bladeContact.lastX=e.clientX;
+                        bladeContact.lastY=e.clientY;
+                    }
                 },true);
                 window.addEventListener('pointerup',end,true);
                 window.addEventListener('pointercancel',end,true);
@@ -3132,6 +3155,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                 clearGlass();
                 restSlide(false);
                 slide=null;
+                bladeContact=null;
                 fieldDrag=false;
                 bearing.hidden=true;
                 window.DistrictBoard?.palm(null);
