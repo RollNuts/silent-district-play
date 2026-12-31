@@ -1,20 +1,14 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089146/?v=089146&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089146/?v=089146)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089148/?v=089148&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089148/?v=089148)**
 
-試遊版 0.89.146　／　駆け抜けて、振り向きざまに斬る　／　1人用　／　1回 3分20秒
+試遊版 0.89.148　／　走り斬りの一太刀から、好きな鐘へ　／　1人用　／　1回 3分20秒
 
 > 西の鐘と東の鐘、どちらへ飛ぶ？　ティアが空で拾った音と、最後の一太刀。帰りの切符を開くと、その旅が十二音の曲になる。
 
-**縦画面で路地を走る**　画面左の空いたところから指を横へ。走り続けると、進む方向が少し広く見えます。背後で琥珀色の輪が縮み始めたら、足を止めて斬り返すか、横に抜けるか。
+**稽古から本編へ**　「稽古 0:45」で「飛翔連斬」を選び、斬撃を押したまま跳んでみてください。結果画面の「本編へ出撃」で、同じティアと街へ。PC は **T → 1 → Enter**。稽古後は **T**。
 
-**走り斬りから回避**　左のパッドで前へ走り、右手で「斬撃」。左親指を横に払って離したら、すぐに「回避」。斬撃を先に押したときも、走り出してから押したときも、払った側に抜けられます。
-
-**ティアで切り返す**　「稽古 0:45」→「飛翔連斬」。右手だけで「斬撃」を押し、左へ大きく滑らせてから少し右へ戻す。ボタンまで戻らずに進む方向を変えられます。左親指はパッドの中央に置いても、離しても大丈夫。動かした瞬間に左手へ切り替わります。
-
-**斬撃を押したまま跳ぶ**　もう一本の指で「跳躍」を押し、そちらの指だけ離す。斬撃側の指をその位置から滑らせると、押し直さずに狙いを変えられます。
-
-PC は T → 1 → Enter。A で走り、離した直後に J で左へ一太刀。そのまま J を押し続け、最初の一撃に合わせて K で跳躍。Space で回避。
+**走りながら次の一手を選ぶ**　左で走り、右で斬る。剣が届く直前に逆に倒すと、一太刀を振り抜いてから体が返ります。星落としでは走ったまま右の親指を横に滑らせて、行き先を選び直せます。
 
 ## 最初の一戦
 
@@ -28,17 +22,17 @@ PC は T → 1 → Enter。A で走り、離した直後に J で左へ一太刀
 
 **English**　Move with WASD or drag on the left. In the 45-second flight drill, hold J and hit K as the first blow lands. Keep holding J for the rising cut. Hold CUT (J) on white, dodge (Space) on gold. Dodge can interrupt an ordinary attack, even in the air. When Tia spreads her wings, let go of CUT. Hold Dive (K), steer with the left stick or slide your finger on Dive. You can switch sides until you let go. Ring both bells, then head into the light at the centre of the square. At the tower, stop and tap the koi on gold. At the owl, press once as the rim lights up. Your flight through the rings shapes the music on your ticket.
 
-**広域一閃**　稽古でもう一つの技を試すなら、群れを引き寄せてから一振り。PC は T → 2 → Enter。画面の「稽古へ」で技選びに戻り、「本編へ」で街へ。
+**広域一閃**　稽古でもう一つの技を試すなら、群れを引き寄せてから一振り。PC は T → 2 → Enter。「稽古へ」で技選びに戻り、「本編へ出撃」で街へ。
 
 **風鈴返し**　出撃後、その場で最初の白い合図を待って斬撃を素早く3回。風鈴トンボが左右に開いたら、いったん手を離す。戻ってきたら金で回避、白で迎撃。
 
 光の点滅とカメラの動きがあります。スマホ向けは画面パッド付きの軽量表示です。どちらも表題にいるティアがそのまま戦闘に参加します。
 
-RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089146/NOTICE.txt)
+RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089148/NOTICE.txt)
 
 ---
 
-前の試遊版も[こちらで遊べます](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089135&grip=9)（0.89.135）。
+前の試遊版　[0.89.146](https://rollnuts.github.io/silent-district-play/first-train/089146/?v=089146)　／　[0.89.135](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089135&grip=9)
 
 <details>
 <summary>以前の試遊版 0.8.8 と遊び方　／　Earlier prototype</summary>
