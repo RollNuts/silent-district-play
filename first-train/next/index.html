@@ -2828,11 +2828,14 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
         const surface=key==='move' && origin ? origin.surface : el;
         if (surface.hasPointerCapture(id)) surface.releasePointerCapture(id);
         if (key==='move') {
+            // A resting thumb never took over. Keep the first part of a
+            // Cut or Dive swipe, even if its only full sample is on lift.
+            const tookOver=origin?.moving;
             origin=null;
             bearing.hidden=true;
             window.DistrictBoard?.palm(null);
             if (slide?.active) return;
-            if (slide) rebaseSlide();
+            if (tookOver && slide) rebaseSlide();
             if (aborted) send('drop_move',0,0);
             steer(0,0);
         } else {
