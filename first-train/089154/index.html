@@ -4012,7 +4012,7 @@ function districtPreview(button, clip, getBus, label) {
     };
 })();
 </script>
-<script src="engine-ee0f74f51b2964cf.js"></script>
+<script src="engine-3e5740e393772cb1.js"></script>
 <script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36029572,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
@@ -4144,7 +4144,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["wasm-114e315a8a0327e1.bin", "pck-1f6d30bd29c830f4.bin", "pck-5e171b371b934c54.bin", "pck-3dbeee8d67674d27.bin", "pck-8305dc3cda2d4fdf.bin"]) {
+    for (const url of ["../089167/wasm-114e315a8a0327e1.bin", "pck-1f6d30bd29c830f4.bin", "../089167/pck-5e171b371b934c54.bin", "pck-3dbeee8d67674d27.bin", "pck-8305dc3cda2d4fdf.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
