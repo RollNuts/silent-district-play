@@ -2635,7 +2635,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     // A fast roll across two thumbs can straddle a physics sample.
     // Keep only a firm, clean lift for two 30 Hz frames. No timer,
     // extra walking step, held input or delayed action.
-    let roll=null, freeTurn=false;
+    let roll=null, freeTurn=false, diveReady=false;
     function abandonRoll() {
         roll=null;
         if (origin) origin.canRoll=false;
@@ -2966,11 +2966,13 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
         finishGlass(e);
         if (e.type==='pointercancel') abandonRoll();
         if (e.type==='pointerup' && held.get('evade')===e.pointerId) turn(e);
-        // A fast flick can cross the dead zone only on pointerup. Earlier
-        // samples still inside it are not a choice of direction. Do not
-        // reinterpret a real drag, a handover or an interrupted contact.
+        // A quick Dive can cross the start radius one physics step
+        // before lift. The engine needs the bearing on the release step
+        // as well. Sample a live aiming finger once more, never a hand
+        // that returned to rest, yielded, or had its contact cancelled.
         if (e.type==='pointerup' && !panel.hidden) {
-            if (slide && !slide.engaged && held.get(slide.key)===e.pointerId
+            const liveDive=diveReady && slide?.key==='jump' && slide.active && e.timeStamp>slide.started;
+            if (slide && (!slide.engaged || liveDive) && held.get(slide.key)===e.pointerId
                     && e.timeStamp>=slide.started && e.timeStamp-slide.started<150) glide(e);
             if (origin && !origin.engaged && !slide?.active && held.get('move')===e.pointerId
                     && e.timeStamp>=origin.started && e.timeStamp-origin.started<150
@@ -3096,6 +3098,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             flightMode=active && mode===3 && !clock;
             // ThumbTurn.TIDE + the eight-way bearing of the current crest.
             tideMode=active && mode<2 && cue>=2 && rest===0 && Number.isInteger(lead) && lead>=5 && lead<13;
+            diveReady=active && (mode===1 || mode===-1);
             freeTurn=active && mode<2 && !tideMode && !garden && !travel;
             if (!freeTurn) abandonRoll();
             if (!flightMode && !tideMode) turnOrigin=null;
