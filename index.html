@@ -20,9 +20,10 @@
         ['089150', 'first-train/089150/'],
         ['089151', 'first-train/089151/'],
         ['089152', 'first-train/089152/'],
-        ['089153', 'first-train/089153/']
+        ['089153', 'first-train/089153/'],
+        ['089154', 'first-train/089154/']
     ]);
-    const latest = '089153';
+    const latest = '089154';
     const requested = version && /^0\.89\.\d{3}$/.test(version) ? version.replaceAll('.', '') : version;
     const selected = requested ? (requested === 'latest' ? latest : requested) : params.has('clip') ? '' : latest;
     const path = editions.get(selected) || 'prototype-088.html';
@@ -54,7 +55,7 @@ small{color:#ffce93}
 <main>
 <small>夜明けの始発</small>
 <h1>無音街区</h1>
-<a href="first-train/089153/?v=089153">ティアで出撃　／　Play</a>
+<a href="first-train/089154/?v=089154">ティアで出撃　／　Play</a>
 <a href="prototype-088.html">試作版　0.8.8</a>
 <noscript>プレイには JavaScript が必要です。</noscript>
 </main>
