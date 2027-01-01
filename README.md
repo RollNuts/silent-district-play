@@ -1,10 +1,44 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089249/?v=089249&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/089249/?v=089249&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089249/?v=089249)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089255/?v=089255&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/089255/?v=089255&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089255/?v=089255)**　／　**[Play in English](https://rollnuts.github.io/silent-district-play/first-train/089255/?v=089255&lang=en)**
 
-試遊版 0.89.249　／　二つの鐘を渡り、始発まで　／　1人用　／　1回 3分20秒
+試遊版 0.89.255　／　二つの鐘を渡り、始発まで　／　1人用　／　制限時間 3分20秒
 
-> 西の鐘と東の鐘、どちらへ飛ぶ？　ティアが空で拾った音と、最後の一太刀。帰りの切符を開くと、その旅が十二音の曲になる。
+> 西の鐘と東の鐘。ティアが空で拾う音と、最後の一太刀。始発の切符を開くと、走った道が十二音の曲になる。
+
+**どちらの鐘へ飛ぶ？**　左手で走り、右手で斬撃を長押し。PCなら **A か D と J**。一つ目の鐘で引き返すと最短ルート。そのまま奥へ走れば、一度だけ剣を持ち替えられます。
+
+| 寄り道 | 戦い方 | 空で狙う輪 |
+| --- | --- | --- |
+| 東の宝箱　鈴羽 | 斬り上げに飛剣が続く | 銀 |
+| 西の宝箱　鳴海 | 薙ぎ払いが遠くまで届く | 金 |
+
+両方の鐘を鳴らしたら、路面の矢印をたどって中央の光へ。空を抜けたら、手を離して相手を見る。時守には **白で斬撃、金で回避** を一度ずつ。三つの音を返したら、最後の星落としへ。
+
+**English**　Run left or right and hold Cut (A or D + J). Ring both bells. Take a detour past one bell for Bellwing in the east or Tide in the west. Follow the brass arrows to the lift. At the clock, release your buttons. Tap J on white or Space on gold. Return three notes, then hold and release K to finish. Play your ticket to hear your route.
+
+**制作手帳 · Tripo Studio**　タイトルで **N**。Enter で消音ドローンの装甲を開閉できます。右キーで放送塔へ。Enter を一音ずつ押すと三音で灯ります。／ Press **N** at the title, then **Enter** to open the drone. Press **Right** and play three notes with **Enter** to light the tower.
+
+光の点滅とカメラの動きがあります。スマホは負荷に合わせて画質を調整します。重い場合は軽量版を選べます。表題にいるティアがそのまま戦闘に参加します。
+
+RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089255/NOTICE.txt)
+
+<details>
+<summary>操作のコツと寄り道 ／ More controls</summary>
+
+## 最初の一戦
+
+1. **走る。** 左下の矢印を押すか、画面左の空いたところから指を滑らせる。PC は **WASD** または矢印キー。左右を重ねて押したときは後から押した方へ走る。
+2. **斬る。** 最初の敵の足元が白くなったら、斬撃を長押しして連撃。PC は **J**。左へ払ってすぐ「回避」で、その方向へ抜けられる。
+3. **鐘へ飛ぶ。** 翼が開いたら斬撃を離す。「星落とし」を押したまま、左手のパッドか右手のスライドで鐘を選ぶ。PC は **K** と **A / D**。途中で選び直せる。鐘の名前が出たら離そう。行き先が決まっていれば、星落としを左右に短く払っても飛べます。二つの鐘が響いたら、広場の中央の光へ。スマホでは光かその目印を押している間、ティアが走ります。
+
+**七つの光輪**　行きたい輪をタップ。PC は左右と Space で旋回。白い点は今の位置、ひし形は手を離したときに輪を通る位置です。最初は加速せず、ティアが片膝を引いて曲がるところを見てみてください。
+
+**塔で潮鯉が現れたら**　鏡蝶を抜けたら手を離します。上の魚が光まで泳ぐのを待ち、金色で回避を一度押すか、光った鯉をタップ。回避ボタンを矢印の方向へ払っても波を返せます。見送ったら、護衛が白くなった瞬間に斬撃。封印が開いたら「星落とし」を長押しして離します。
+
+最後の梟が現れたら、斬撃をいったん離す。金なら **回避**（Space）、白なら **斬撃**（J）。ボタンの縁が光ったら一度だけ押す。左右の針を直接タップしてもOK。ひと息つくなら一時停止（Esc）。
+
+**English**　Move with WASD or drag on the left. In the 45-second flight drill, hold J and hit K as the first blow lands. Keep holding J for the rising cut. Hold CUT (J) on white, dodge (Space) on gold. Dodge can interrupt an ordinary attack, even in the air. When Tia spreads her wings, let go of CUT. Hold Dive (K), steer with the left stick or slide your finger on Dive. You can switch sides until you let go. Ring both bells, then head into the light at the centre of the square. At the tower, release CUT, stop and dodge once on gold or tap the glowing koi. At the owl, press once as the rim lights up. Your flight through the rings shapes the music on your ticket.
 
 **最初の一跳び**　左右どちらかへ0.6秒ほど走り、指を離して斬撃を少し長押し。三機まとめて倒したら、金色の「飛ぶ」をタップ。斬撃から鐘まで、ティアの動きをカメラが追います。
 
@@ -24,31 +58,15 @@
 
 **東の橋を渡る**　探索で「宝箱」を押し続けると、橋を渡って飛剣「鈴羽」を拾えます。途中で足を止めて鍵猫を追いたいときは、橋の上で指を離してください。いつでも左手で方向を変えられます。
 
-## 最初の一戦
-
-1. **走る。** 左下の矢印を押すか、画面左の空いたところから指を滑らせる。PC は **WASD** または矢印キー。左右を重ねて押したときは後から押した方へ走る。
-2. **斬る。** 最初の敵の足元が白くなったら、斬撃を長押しして連撃。PC は **J**。左へ払ってすぐ「回避」で、その方向へ抜けられる。
-3. **鐘へ飛ぶ。** 翼が開いたら斬撃を離す。「星落とし」を押したまま、左手のパッドか右手のスライドで鐘を選ぶ。PC は **K** と **A / D**。途中で選び直せる。鐘の名前が出たら離そう。行き先が決まっていれば、星落としを左右に短く払っても飛べます。二つの鐘が響いたら、広場の中央の光へ。スマホでは光かその目印を押している間、ティアが走ります。
-
-**七つの光輪**　行きたい輪をタップ。PC は左右と Space で旋回。白い点は今の位置、ひし形は手を離したときに輪を通る位置です。最初は加速せず、ティアが片膝を引いて曲がるところを見てみてください。
-
-**塔で潮鯉が現れたら**　鏡蝶を抜けたら手を離します。上の魚が光まで泳ぐのを待ち、金色で回避を一度押すか、光った鯉をタップ。回避ボタンを矢印の方向へ払っても波を返せます。見送ったら、護衛が白くなった瞬間に斬撃。封印が開いたら「星落とし」を長押しして離します。
-
-最後の梟が現れたら、斬撃をいったん離す。金なら **回避**（Space）、白なら **斬撃**（J）。ボタンの縁が光ったら一度だけ押す。左右の針を直接タップしてもOK。ひと息つくなら一時停止（Esc）。
-
-**English**　Move with WASD or drag on the left. In the 45-second flight drill, hold J and hit K as the first blow lands. Keep holding J for the rising cut. Hold CUT (J) on white, dodge (Space) on gold. Dodge can interrupt an ordinary attack, even in the air. When Tia spreads her wings, let go of CUT. Hold Dive (K), steer with the left stick or slide your finger on Dive. You can switch sides until you let go. Ring both bells, then head into the light at the centre of the square. At the tower, release CUT, stop and dodge once on gold or tap the glowing koi. At the owl, press once as the rim lights up. Your flight through the rings shapes the music on your ticket.
-
 **広域一閃**　稽古でもう一つの技を試すなら、群れを引き寄せてから一振り。PC は T → 2 → Enter。縦画面の稽古結果では「連斬」「一閃」で次の技を試し、「本編へ出撃」で街へ。
 
 **風鈴返し**　出撃後、その場で最初の白い合図を待って斬撃を素早く3回。風鈴トンボが左右に開いたら、いったん手を離す。戻ってきたら金で回避、白で迎撃。
 
-光の点滅とカメラの動きがあります。スマホは負荷に合わせて画質を調整します。重い場合は軽量版を選べます。表題にいるティアがそのまま戦闘に参加します。
-
-RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089249/NOTICE.txt)
+</details>
 
 ---
 
-前の試遊版　[0.89.214](https://rollnuts.github.io/silent-district-play/first-train/089214/?v=089214)　／　[0.89.204](https://rollnuts.github.io/silent-district-play/first-train/089204/?v=089204)　／　[0.89.198](https://rollnuts.github.io/silent-district-play/first-train/089198/?v=089198)　／　[0.89.192](https://rollnuts.github.io/silent-district-play/first-train/089192/?v=089192)　／　[0.89.187](https://rollnuts.github.io/silent-district-play/first-train/089187/?v=089187)　／　[0.89.177](https://rollnuts.github.io/silent-district-play/first-train/089177/?v=089177)　／　[0.89.172](https://rollnuts.github.io/silent-district-play/first-train/089172/?v=089172)　／　[0.89.167](https://rollnuts.github.io/silent-district-play/first-train/089167/?v=089167)　／　[0.89.162](https://rollnuts.github.io/silent-district-play/first-train/089162/?v=089162)　／　[0.89.159](https://rollnuts.github.io/silent-district-play/first-train/089159/?v=089159)　／　[0.89.157](https://rollnuts.github.io/silent-district-play/first-train/089157/?v=089157)　／　[0.89.156](https://rollnuts.github.io/silent-district-play/first-train/089156/?v=089156)　／　[0.89.154](https://rollnuts.github.io/silent-district-play/first-train/089154/?v=089154)　／　[0.89.153](https://rollnuts.github.io/silent-district-play/first-train/089153/?v=089153)　／　[0.89.152](https://rollnuts.github.io/silent-district-play/first-train/089152/?v=089152)　／　[0.89.151](https://rollnuts.github.io/silent-district-play/first-train/089151/?v=089151)　／　[0.89.150](https://rollnuts.github.io/silent-district-play/first-train/089150/?v=089150)　／　[0.89.149](https://rollnuts.github.io/silent-district-play/first-train/089149/?v=089149)　／　[0.89.148](https://rollnuts.github.io/silent-district-play/first-train/089148/?v=089148)　／　[0.89.146](https://rollnuts.github.io/silent-district-play/first-train/089146/?v=089146)　／　[0.89.135](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089135&grip=9)
+前の試遊版　[0.89.253](https://rollnuts.github.io/silent-district-play/first-train/089253/?v=089253)　／　[0.89.249](https://rollnuts.github.io/silent-district-play/first-train/089249/?v=089249)　／　[0.89.214](https://rollnuts.github.io/silent-district-play/first-train/089214/?v=089214)　／　[0.89.204](https://rollnuts.github.io/silent-district-play/first-train/089204/?v=089204)　／　[0.89.198](https://rollnuts.github.io/silent-district-play/first-train/089198/?v=089198)　／　[0.89.192](https://rollnuts.github.io/silent-district-play/first-train/089192/?v=089192)　／　[0.89.187](https://rollnuts.github.io/silent-district-play/first-train/089187/?v=089187)　／　[0.89.177](https://rollnuts.github.io/silent-district-play/first-train/089177/?v=089177)　／　[0.89.172](https://rollnuts.github.io/silent-district-play/first-train/089172/?v=089172)　／　[0.89.167](https://rollnuts.github.io/silent-district-play/first-train/089167/?v=089167)　／　[0.89.162](https://rollnuts.github.io/silent-district-play/first-train/089162/?v=089162)　／　[0.89.159](https://rollnuts.github.io/silent-district-play/first-train/089159/?v=089159)　／　[0.89.157](https://rollnuts.github.io/silent-district-play/first-train/089157/?v=089157)　／　[0.89.156](https://rollnuts.github.io/silent-district-play/first-train/089156/?v=089156)　／　[0.89.154](https://rollnuts.github.io/silent-district-play/first-train/089154/?v=089154)　／　[0.89.153](https://rollnuts.github.io/silent-district-play/first-train/089153/?v=089153)　／　[0.89.152](https://rollnuts.github.io/silent-district-play/first-train/089152/?v=089152)　／　[0.89.151](https://rollnuts.github.io/silent-district-play/first-train/089151/?v=089151)　／　[0.89.150](https://rollnuts.github.io/silent-district-play/first-train/089150/?v=089150)　／　[0.89.149](https://rollnuts.github.io/silent-district-play/first-train/089149/?v=089149)　／　[0.89.148](https://rollnuts.github.io/silent-district-play/first-train/089148/?v=089148)　／　[0.89.146](https://rollnuts.github.io/silent-district-play/first-train/089146/?v=089146)　／　[0.89.135](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089135&grip=9)
 
 <details>
 <summary>以前の試遊版 0.8.8 と遊び方　／　Earlier prototype</summary>
