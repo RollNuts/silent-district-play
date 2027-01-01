@@ -1,14 +1,16 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089240/?v=089240&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/089240/?v=089240&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089240/?v=089240)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089243/?v=089243&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/089243/?v=089243&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089243/?v=089243)**
 
-試遊版 0.89.240　／　二つの鐘を渡り、始発まで　／　1人用　／　1回 3分20秒
+試遊版 0.89.243　／　二つの鐘を渡り、始発まで　／　1人用　／　1回 3分20秒
 
 > 西の鐘と東の鐘、どちらへ飛ぶ？　ティアが空で拾った音と、最後の一太刀。帰りの切符を開くと、その旅が十二音の曲になる。
 
 **読み込み中の予行演習**　白い羽を斬る。次に鐘を選び、空の輪へ向かう。練習せずにそのまま出撃しても大丈夫です。
 
 **稽古から本編へ**　「稽古」で「広域一閃」を選び、囲まれる直前まで引きつけて斬撃。琥珀の線は次の突進です。二本目の角度を見て、敵の脇へ抜けよう。「飛翔連斬」なら、斬撃を長押しして空中へ。PC は **T → 2 または 1 → Enter**。結果画面から **T** で本編へ。
+
+**探索の地図**　探索で一時停止すると、ティアの位置と二つの宝が見えます。東の宝箱で飛剣、波紋の力は西の鐘竜から。
 
 **縦持ちで一時停止**　左に現在地、右に鳴らした鐘とくぐった光輪、時守に返した音が並びます。
 
@@ -40,7 +42,7 @@
 
 光の点滅とカメラの動きがあります。スマホは負荷に合わせて画質を調整します。重い場合は軽量版を選べます。表題にいるティアがそのまま戦闘に参加します。
 
-RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089240/NOTICE.txt)
+RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089243/NOTICE.txt)
 
 ---
 
