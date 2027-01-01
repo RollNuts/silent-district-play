@@ -1,40 +1,40 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089259/?v=089259&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/089259/?v=089259&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089259/?v=089259)**　／　**[Play in English](https://rollnuts.github.io/silent-district-play/first-train/089259/?v=089259&lang=en)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089260/?v=089260&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/089260/?v=089260&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089260/?v=089260)**　／　**[Play in English](https://rollnuts.github.io/silent-district-play/first-train/089260/?v=089260&lang=en)**
 
-試遊版 0.89.259　／　二つの鐘を渡り、始発まで　／　1人用　／　制限時間 3分20秒
+試遊版 0.89.260　／　二つの鐘を渡り、始発まで　／　1人用　／　制限時間 3分20秒
 
 > 西の鐘と東の鐘。ティアが空で拾う音と、最後の一太刀。始発に乗ると、走った道が十二音の曲になる。
 
-[映像の切符 E9RH と二重奏](https://rollnuts.github.io/silent-district-play/first-train/089259/?lang=ja#duet=E9RH)　／　[Play a duet with the recorded run](https://rollnuts.github.io/silent-district-play/first-train/089259/?lang=en#duet=E9RH)
+[映像の切符 E9RH と二重奏](https://rollnuts.github.io/silent-district-play/first-train/089260/?lang=ja#duet=E9RH)　／　[Play a duet with the recorded run](https://rollnuts.github.io/silent-district-play/first-train/089260/?lang=en#duet=E9RH)
 
 西の鐘から鳴らすと、東を旅した人の音が半拍遅れて応えます。最後の一音は同時に。
 
-[西の切符 EAGW に東から応える](https://rollnuts.github.io/silent-district-play/first-train/089259/?lang=ja#duet=EAGW)　／　[Answer a westbound player from the east](https://rollnuts.github.io/silent-district-play/first-train/089259/?lang=en#duet=EAGW)
+[西の切符 EAGW に東から応える](https://rollnuts.github.io/silent-district-play/first-train/089260/?lang=ja#duet=EAGW)　／　[Answer a westbound player from the east](https://rollnuts.github.io/silent-district-play/first-train/089260/?lang=en#duet=EAGW)
 
 切符なしでも最後まで遊べます。 Start west for E9RH, east for EAGW, or play solo. Your guest answers half a beat later. Both of you play the last note together.
 
 連続するフラッシュとカメラの揺れがあります。表題で F を押すと揺れを減らせます。  
 Flashing lights and camera motion. Press F at the title to reduce motion.
 
-**どちらの鐘へ飛ぶ？**　左手で走り、右手で斬撃を長押し。PCなら **A か D と J**。鐘の手前で「跳躍」を長押しすると、走る向きを保ったまま飛び込めます。一つ目の鐘で引き返すと最短ルート。そのまま奥へ走れば、一度だけ剣を持ち替えられます。
+**どちらの鐘へ飛ぶ？**　左手で走り、右手で斬撃を長押し。PCなら **A か D と J**。鐘の手前で「跳躍」を長押しすると、走る向きを保ったまま飛び込めます。鐘で引き返すと最短ルート。そのまま奥へ走れば、一度だけ剣を持ち替えられます。
 
 | 寄り道 | 戦い方 | 空で狙う輪 |
 | --- | --- | --- |
 | 東の宝箱　鈴羽 | 斬り上げに飛剣が続く | 銀 |
 | 西の宝箱　鳴海 | 薙ぎ払いが遠くまで届く | 金 |
 
-両方の鐘を鳴らしたら、路面の矢印をたどって中央の光へ。空を抜けたら、手を離して相手を見る。時守には **白なら斬撃、金なら回避** を合図ごとに一度だけ。三つの音を返したら、最後の星落としへ。
+両方の鐘を鳴らしたら、路面の矢印をたどって中央の光へ。分かれ道で西の鳴海なら金、東の鈴羽なら銀の輪を狙います。輪をタップするか、A か D と Space で旋回。空を抜けたら、手を離して相手を見る。時守には **白なら斬撃、金なら回避** を合図ごとに一度だけ。三つの音を返したら、最後の星落としへ。
 
-**English**　Run left or right and hold Cut (A or D + J). Ring both bells. Take a detour past one bell for Bellwing in the east or Tide in the west. Follow the brass arrows to the lift. At the clock, release your buttons. Tap J on white or Space on gold. Return three notes, then hold and release K to finish. Press J on the results screen to hear your route. The seven plates of the drone play your sky notes. Miss a ring and you get a rest.
+**English**　Run left or right and hold Cut (A or D + J). Ring both bells. Take a detour past one bell for Bellwing in the east or Tide in the west. Follow the brass arrows to the lift. Tap a ring to bank, or use A or D with Space. Take gold with Tide, silver with Bellwing. At the clock, release your buttons. Tap J on white or Space on gold. Return three notes, then hold and release K to finish. Press J on the results screen to hear your route. The seven plates of the drone play your sky notes. Miss a ring and you get a rest.
 
 **始発に乗ったら**　結果画面の「聴く」か **J** で、切符の曲を再生。くぐった光輪に合わせて、消音ドローンの装甲が一枚ずつ開きます。取り逃した音は休符。もう一度、反対の鐘から始めて重奏を聴いてみてください。
 
-**制作手帳 · Tripo Studio**　タイトルで **N**。Enter で消音ドローンの装甲を開閉できます。右キーで放送塔へ。Enter を一音ずつ押すと三音で灯ります。／ Press **N** at the title, then **Enter** to open the drone. Press **Right** and play three notes with **Enter** to light the tower.
+**制作手帳 · Tripo Studio**　タイトルで **N**。01 消音ドローンを選び、Enter で装甲を開閉できます。右キーで 02 放送塔へ。Enter を一音ずつ押すと三音で灯ります。／ Press **N** at the title, select 01, then **Enter** to open the drone. Press **Right** and play three notes with **Enter** to light the tower.
 
 光の点滅とカメラの動きがあります。スマホは負荷に合わせて画質を調整します。重い場合は軽量版を選べます。表題にいるティアがそのまま戦闘に参加します。
 
-RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089259/NOTICE.txt)
+RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089260/NOTICE.txt)
 
 <details>
 <summary>操作のコツと寄り道 ／ More controls</summary>
