@@ -974,6 +974,9 @@ body:has(#district-pad:not([hidden])) #board-tip[data-hand]{cursor:pointer}
 #board-choices button:active,#boarding #board-stop:active{background:#c1f7ef;color:#122733}
 #board-landscape{display:flex;align-items:center;gap:.45em;font-size:clamp(12px,3.4cqw,15px);color:#aac4d5}
 #board-landscape svg{width:1.9em}
+#boarding:not([data-playing]) #board-return,
+#boarding[data-playing] #board-landscape:has(#board-return:not([hidden])) :is(svg,span){display:none}
+#board-return{color:#c9edf5;font-weight:500}
 /* First train. Keep the next action against its invitation, then the
    ticket and its music together. Tab order follows the printed rows.
    The archer rehearsal uses the same stop with a shorter menu. */
@@ -1007,6 +1010,7 @@ body:has(#district-pad:not([hidden])) #board-tip[data-hand]{cursor:pointer}
 @container floor (height < 218px){
   #boarding[data-connection][data-eight] #board-choices{grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}
   #boarding[data-connection][data-eight] #board-choices button:nth-child(n){grid-column:span 5;min-height:44px}
+  #boarding[data-connection] #board-choices [data-command="dawnwing"] span{display:none}
   #boarding[data-connection][data-eight] #board-choices button:first-child{
     grid-column:span 6;font-size:clamp(13px,3.9cqw,18px);font-weight:500}
   #boarding[data-connection][data-eight] #board-choices button:first-child::after{display:none}
@@ -1428,7 +1432,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     <div id="board-choices"><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button></div>
     <p id="board-landscape"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" aria-hidden="true">
       <rect x="5" y="5" width="22" height="14" rx="2"/><path d="M8 10v4M1 12Q1 2 11 2L8 0m23 12q0 10-10 10l3 2"/>
-    </svg><span></span></p>
+    </svg><span></span><b id="board-return" hidden></b></p>
   </footer>
 </aside>
 
@@ -2568,6 +2572,7 @@ const pick=(ja,en)=>jp?ja:en;
 const lang=pick('ja','en');
 const arrival=state==='result' && leg===3 && line==='train';
 const delivery=arrival && (guide==='route'||guide==='together-route');
+const transfer=arrival && guide==='dawnwing';
 
 
 const street=state==='play' && line==='train' && leg===0 && (count===1 || count===2);
@@ -2846,8 +2851,9 @@ if(state==='clean')title.textContent+='   '+portraitPage+' / 3';
 turn.textContent=pick('横向きにすると大きく遊べます','Rotate for a wider view');
 bind(pause,active?'pause':'',jp);
 bind(challenge,state==='menu' && line==='train'?'challenge':'',jp);
-bind(rooftop,(state==='menu' && line==='train') || arrival?'dawnwing':'',jp);
-if(!rooftop.hidden)rooftop.setAttribute('aria-label',pick('天燕 列車戦　1分40秒','Dawnwing, rooftop battle, 1 minute 40 seconds'));
+const roofLabel=pick('天燕 列車戦　1分40秒','Dawnwing, rooftop battle, 1 minute 40 seconds');
+bind(rooftop,(state==='menu' && line==='train') || (arrival && !transfer)?'dawnwing':'',jp);
+if(!rooftop.hidden)rooftop.setAttribute('aria-label',roofLabel);
 if(!challenge.hidden)challenge.setAttribute('aria-label',pick('十二時の決闘　45秒','Midnight Duel, 45 seconds'));
 const album=state==='photo' && guide==='album';
 card.toggleAttribute('data-connection',arrival);
@@ -2898,8 +2904,8 @@ routes ? (stationOpen ?
 ['notes','guest','mail','marks',...(count?['atlas']:[]),'practice','station'] :
 ['start','practice','explore','lesson','station']) :
 stills ? ['menu','retry','postcard','mail',canBind?'case':null] :
-arrival ? [delivery?'onward':'retry','invite','listen','rescue','connection',
-...(delivery?['retry']:[]),'postcard','mail','menu'] :
+arrival ? [delivery?'onward':transfer?'dawnwing':'retry','invite','listen','rescue','connection',
+...(delivery||transfer?['retry']:[]),'postcard','mail','menu'] :
 poster ? ['return','print',...(line==='kept'?[]:['moment']),'chime'] :
 mornings ? ['return','print','flip','chime'] :
 kept ? ['return','print','flip','remove',...(count?['other_chart','join']:[]),...(line==='face'?['wallpaper']:[]),'chime'] :
@@ -3014,6 +3020,13 @@ option.setAttribute('aria-label',again?
 pick('もう一度、空鯨の背へ','Ride the whale again'):pick('空鯨を救う','Free the whale'));
 }
 if(arrival && actions[7] && i===0)option.setAttribute('aria-describedby','board-tip');
+if(transfer && actions[i]==='dawnwing'){
+option.textContent=pick('天燕','Dawnwing');
+const detail=document.createElement('span');
+detail.textContent=pick('　列車戦　1:40',' · Rooftop · 1:40');
+option.append(detail);
+option.setAttribute('aria-label',roofLabel);
+}
 if(arrival && actions[i]==='onward')option.textContent=pick('道順を見る','View route');
 if(arrival && actions[i]==='invite'){
 option.textContent=pick('記念切符','Ticket');
@@ -3129,7 +3142,7 @@ option.textContent=pick('東西','Switch');
 option.setAttribute('aria-label',pick('東西を切り替える','Switch east and west'));
 }
 if(state==='dawn' && i===1)option.textContent=pick('この瞬間を撮る','Frame this moment');
-option.toggleAttribute('data-primary',training?actions[i]==='drill_flight':routes?actions[i]===(stationOpen?'station':'start'):proof?i===1:drawer?i===3:model?actions[i]==='depart'&&(!arch||count===3):pocket && line==='remove'?i===0:i===1);
+option.toggleAttribute('data-primary',transfer?i===0:training?actions[i]==='drill_flight':routes?actions[i]===(stationOpen?'station':'start'):proof?i===1:drawer?i===3:model?actions[i]==='depart'&&(!arch||count===3):pocket && line==='remove'?i===0:i===1);
 });
 }
 };
@@ -3466,7 +3479,17 @@ send(key,0,aborted?1:0);
 
 
 const glass=document.getElementById('canvas');
-let contact=null;
+let contact=null, offered=false, stripTap=null;
+
+
+function lowerStrip(e) {
+if (!offered || !panel.hidden || document.hidden || document.activeElement!==glass ||
+(e.target!==document.body && e.target!==document.documentElement)) return false;
+const board=document.getElementById('boarding');
+if (board.hidden || !board.hasAttribute('data-playing')) return false;
+const r=document.getElementById('board-base').getBoundingClientRect();
+return e.clientY>=r.top && e.clientY<r.bottom && e.clientX>=r.left && e.clientX<r.right;
+}
 function position(e) {
 const r=glass.getBoundingClientRect();
 if (!(r.width>0 && r.height>0 && Number.isFinite(e.clientX) && Number.isFinite(e.clientY))) return;
@@ -3495,6 +3518,7 @@ if (p) send('glass_up',...p);
 else send('glass_cancel',0,0);
 }
 function stop() {
+stripTap=null;
 abandonRoll();
 finishGlass();
 if (!held.size && !fieldDrag) return;
@@ -3582,6 +3606,12 @@ if (held.get(key)===e.pointerId) release(el,key,true);
 });
 }
 function end(e) {
+if (stripTap && stripTap.pointerId===e.pointerId) {
+const start=stripTap;
+stripTap=null;
+if (e.type==='pointerup' && lowerStrip(e) &&
+Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)<18) send('show_controls',0,0);
+}
 finishGlass(e);
 if (e.type==='pointercancel') abandonRoll();
 if (e.type==='pointerup' && held.get('evade')===e.pointerId) turn(e);
@@ -3623,6 +3653,13 @@ if(held.get(key)===e.pointerId) release(el,key,e.type!=='pointerup');
 }
 let cancelOnSheet;
 window.DistrictPad = {
+controlsHint(on,japanese) {
+offered=on;
+stripTap=null;
+const hint=document.getElementById('board-return');
+hint.hidden=!on;
+if (on) hint.textContent=japanese?'ここをタップで操作ボタンを表示':'Tap here for touch controls';
+},
 rideRoof(on) {
 glass.toggleAttribute('data-roof',!!on);
 
@@ -3647,6 +3684,10 @@ if (!send) {
 controls.forEach(([el,key])=>listen(el,key));
 document.getElementById('board-copy')?.addEventListener('pointerdown',answerTip);
 window.addEventListener('pointerdown',e=>{
+if (e.button===0 && e.isPrimary && lowerStrip(e)) {
+e.preventDefault();
+stripTap=e;
+}
 if (!evadeButton.contains(e.target)) newContact(controls[1][0].contains(e.target));
 },true);
 
@@ -3665,7 +3706,7 @@ if (!board || board.hidden || !board.hasAttribute('data-playing')) return;
 }
 e.preventDefault();
 },true);
-window.addEventListener('keydown',abandonRoll,true);
+window.addEventListener('keydown',()=>{stripTap=null;abandonRoll();},true);
 glass.addEventListener('pointerdown',startGlass);
 glass.addEventListener('lostpointercapture',e=>{
 if (origin?.surface===glass && held.get('move')===e.pointerId) release(walk,'move',true);
@@ -4361,9 +4402,9 @@ button.setAttribute('aria-label',text('読み込み中に試し斬り', 'Practis
 reset();
 })();
 </script>
-<script src="engine-258a175f94e68343.js"></script>
+<script src="engine-3bd5e94acfb62932.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36495716,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36513924,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -4382,7 +4423,7 @@ const roofLink=()=>!GODOT_CONFIG.args?.length && new URLSearchParams(location.se
 message.textContent = roofLink() ? local('始発列車を準備しています','Preparing the first train') :
 local('街の音を読み込んでいます', 'Loading the district');
 screenCanvas.addEventListener('contextmenu', event => event.preventDefault());
-let failed=false, timer, fieldObserver, fitField, resident;
+let failed=false, timer, fieldObserver, fitField, resident, releaseShelf;
 let graphicsLost=false, currentPaint='';
 
 
@@ -4427,6 +4468,8 @@ districtCancel();
 
 if (failed) return;
 failed=true;
+releaseShelf?.();
+releaseShelf=null;
 delete loader.dataset.waiting;
 if (fieldObserver) fieldObserver.disconnect();
 if (fitField) globalThis.removeEventListener?.('resize',fitField);
@@ -4530,7 +4573,7 @@ typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
 typeof AbortController !== 'function') return;
 districtController = new AbortController();
 if (navigator.connection?.saveData) return;
-for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-1252247a6932eb77.bin"]) {
+for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-4f5cde6d30eb619f.bin"]) {
 const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
 
 request.catch(()=>{});
@@ -4552,6 +4595,10 @@ if (typeof Engine !== 'function') {
 fail(local('ZIPを展開し、Webサーバー経由で開いてください。','Unzip the entire game and serve it over HTTP.'));
 return;
 }
+
+openStation(launchStation);
+}
+function launchStation(save) {
 districtPrime();
 const missing = Engine.getMissingFeatures({threads:GODOT_THREADS_ENABLED});
 if (missing.length) { fail(missing.map(remedy).join('\n')); return; }
@@ -4722,16 +4769,15 @@ percent.textContent = Math.floor(100*bar.value)+'%';
 if (bar.value===1) finishDownload();
 }
 };
-openStation(save => {
 if (failed) return;
 if (!save) options.persistentPaths = [];
-
-
 watchdog();
+
+
+releaseShelf=null;
 engine.startGame(options).then(() => {
 if (!phase) watchdog();
 },fail);
-});
 }
 
 
@@ -4744,14 +4790,16 @@ if (!locks?.request) return null;
 return new Promise(resolve => {
 const controller = new AbortController();
 let chosen = false;
-const delay = setTimeout(() => wait(guest), 350);
+const delay = setTimeout(() => wait(withdraw), 350);
+releaseShelf=withdraw;
 function finish(save) {
 if (chosen) return;
 chosen = true;
+releaseShelf=null;
 clearTimeout(delay);
 resolve(save);
 }
-function guest() {
+function withdraw() {
 if (chosen) return;
 finish(false);
 controller.abort();
@@ -4761,8 +4809,7 @@ locks.request('silent-district:userfs', {signal:controller.signal}, () => {
 if (chosen) return;
 finish(true);
 
-
-return new Promise(() => {});
+return new Promise(release => { releaseShelf=release; });
 }).catch(() => finish(false));
 } catch { finish(false); }
 });
