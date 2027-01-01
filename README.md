@@ -1,8 +1,8 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089243/?v=089243&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/089243/?v=089243&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089243/?v=089243)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089246/?v=089246&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/089246/?v=089246&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089246/?v=089246)**
 
-試遊版 0.89.243　／　二つの鐘を渡り、始発まで　／　1人用　／　1回 3分20秒
+試遊版 0.89.246　／　二つの鐘を渡り、始発まで　／　1人用　／　1回 3分20秒
 
 > 西の鐘と東の鐘、どちらへ飛ぶ？　ティアが空で拾った音と、最後の一太刀。帰りの切符を開くと、その旅が十二音の曲になる。
 
@@ -20,7 +20,7 @@
 
 **走りながら次の一手を選ぶ**　一つ目の鐘から反対の鐘へ走り、橋の中ほどで足を止めて斬撃を長押し。前に並んだ三機を足場に、月昇りから星渡りへ。飛び移る途中に戻りたくなったら、斬撃を離して反対へ。
 
-**宝箱を追う**　「探索」では上の「宝箱」を長押し。鍵猫の前でいったん止まります。逃げられたら離して、宝箱か看板をもう一度長押し。自分で移動したくなったら、いつでも左手で方向を変えられます。
+**東の橋を渡る**　探索で「宝箱」を押し続けると、橋を渡って飛剣「鈴羽」を拾えます。途中で足を止めて鍵猫を追いたいときは、橋の上で指を離してください。いつでも左手で方向を変えられます。
 
 ## 最初の一戦
 
@@ -42,7 +42,7 @@
 
 光の点滅とカメラの動きがあります。スマホは負荷に合わせて画質を調整します。重い場合は軽量版を選べます。表題にいるティアがそのまま戦闘に参加します。
 
-RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089243/NOTICE.txt)
+RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089246/NOTICE.txt)
 
 ---
 
