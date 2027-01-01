@@ -1,31 +1,12 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089263/?v=089263&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/089263/?v=089263&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089263/?v=089263)**　／　**[Play in English](https://rollnuts.github.io/silent-district-play/first-train/089263/?v=089263&lang=en)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930h&lang=ja&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930h&lang=ja&pad=1&lite=1)　／　[PC で遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930h&lang=ja)　／　[Play in English](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930h&lang=en)**
 
-試遊版 0.89.263　／　二つの鐘を渡り、始発まで　／　1人用　／　制限時間 3分20秒
+> 二つの鐘を鳴らして、始発に乗ろう。街で奪い返した七枚の装甲が、帰りの駅で君の旅を演奏する。
 
-> 西の鐘と東の鐘。ティアが空で拾う音と、最後の一太刀。始発に乗ると、走った道が十二音の曲になる。
+0.93.0　／　1人用　／　3分20秒　／　Action & Adventure
 
-**[西の切符 EAGW と遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089263/?lang=ja&pad=1#duet=EAGW)　／　[Answer the westbound ticket](https://rollnuts.github.io/silent-district-play/first-train/089263/?lang=en#duet=EAGW)**
-
-「試聴」で七枚の装甲に注目。光輪を逃した一枚目、三枚目、五枚目は開きません。東の鐘から始めてください。始発に乗ると、西の旅が半拍遅れて応えます。最後の一音は同時に。
-
-**[今度は西から GY2Z に応える](https://rollnuts.github.io/silent-district-play/first-train/089263/?lang=ja&pad=1#duet=GY2Z)　／　[Take the other side](https://rollnuts.github.io/silent-district-play/first-train/089263/?lang=en#duet=GY2Z)**
-
-この版で東の飛剣を手に入れて、光輪を三つくぐり、2分40秒で乗った始発の切符です。
-
-切符を持たずに出撃しても、最後まで遊べます。縦画面なら駅の窓口から「切符」。PCなら表題で I → Space で EAGW を試聴。Esc → Enter でひとり旅へ。
-
-At the title press **I**, then **Space**. Watch the drone play a trip from the west. Start east to answer. At the station choose Listen to hear the duet. You can also play solo.
-
-<details>
-<summary>ほかの旅人の切符　／　More tickets</summary>
-
-西の鐘から出発　／　Start west　[EMQZ](https://rollnuts.github.io/silent-district-play/first-train/089263/?lang=ja#duet=EMQZ)　[E9RH](https://rollnuts.github.io/silent-district-play/first-train/089263/?lang=ja#duet=E9RH)　／　[English EMQZ](https://rollnuts.github.io/silent-district-play/first-train/089263/?lang=en#duet=EMQZ)　[English E9RH](https://rollnuts.github.io/silent-district-play/first-train/089263/?lang=en#duet=E9RH)
-
-</details>
-
-連続するフラッシュとカメラの揺れがあります。表題で F を押すと揺れを減らせます。  
+光の点滅とカメラの揺れがあります。表題で F を押すと揺れを減らせます。  
 Flashing lights and camera motion. Press F at the title to reduce motion.
 
 **どちらの鐘へ飛ぶ？**　左手で走り、右手で斬撃を長押し。PCなら **A か D と J**。翼が開いたら斬撃を離す。鐘を通り過ぎる前に跳躍（K）を長押しして、金で離す。目の前の鐘なら、走る指を離しても狙えます。鐘で引き返すと最短ルート。そのまま奥へ走れば、一度だけ剣を持ち替えられます。
@@ -41,11 +22,21 @@ Flashing lights and camera motion. Press F at the title to reduce motion.
 
 **始発に乗ったら**　結果画面の「聴く」か **J** で、切符の曲を再生。くぐった光輪に合わせて、消音ドローンの装甲が一枚ずつ開きます。取り逃した音は休符。もう一度、反対の鐘から始めて重奏を聴いてみてください。
 
-**制作手帳 · Tripo Studio**　タイトルで **N**。01 消音ドローンを選び、Enter で装甲を開閉できます。右キーで 02 放送塔へ。Enter を一音ずつ押すと三音で灯ります。／ Press **N** at the title, select 01, then **Enter** to open the drone. Press **Right** and play three notes with **Enter** to light the tower.
+### 旅を重ねる　／　Play a duet
 
-光の点滅とカメラの動きがあります。スマホは負荷に合わせて画質を調整します。重い場合は軽量版を選べます。表題にいるティアがそのまま戦闘に参加します。
+[西の切符 EAGW に応える](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930h&lang=ja&pad=1#duet=EAGW)　／　[Answer a ticket from the west](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930h&lang=en#duet=EAGW)
 
-RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089263/NOTICE.txt)
+「試聴」で、光輪を逃した一、三、五枚目が休むのを聴いてみてください。今度は東から出発。始発に乗ると、西の旅が半拍遅れて返ってきます。最後の音だけは同時に。どちらのリンクからも一人で始められます。
+
+At the title press **I**, then **Space**. The drone plays a trip from the west. Start east and take the first train to hear your answer. Choose **Listen** at the station.
+
+### ティアの手帳　／　Tripo Studio
+
+表題で **N**。01 消音ドローンの装甲を開き、七枚を使って武器を組んでみてください。02 放送塔では三音で空に朝が来ます。
+
+Press **N** at the title. In 01, open the seven plates with **Enter** and see how they form the weapons. Press **Right** to visit the tower in 02. Play three notes with **Enter** to bring back dawn.
+
+RollNuts　／　Godot 4　／　[権利表示 · Credits](first-train/0930/NOTICE.txt)　／　[前回 0.89.263](first-train/089263/?v=089263)　／　[映像の版 0.89.258](first-train/089258/?v=089258)
 
 <details>
 <summary>操作のコツと寄り道 ／ More controls</summary>
