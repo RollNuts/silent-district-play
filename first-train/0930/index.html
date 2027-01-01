@@ -2869,7 +2869,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                     option.setAttribute('aria-label',night ? pick('夜行線の印を PNG で保存','Save night stamps as PNG') :
                         pick('駅印帳を PNG で保存','Save stamps as PNG'));
                 }
-                if(state==='notes' && !stamps && (silencer || count>=6) && i===1 && guide)option.textContent=guide;
+                if(state==='notes' && !stamps && (silencer || count===1 || count>=6) && i===1 && guide)option.textContent=guide;
                 if(silencer && i===2 && guide && line!=='drone')option.textContent=line==='opened'?pick('金魚','Fish'):pick('本体','Shell');
                 if(sky && beat==='moon' && i===1)option.textContent=guide;
                 if(sky && beat==='moon' && i===2)option.textContent=pick('鯨へ','Whale');
@@ -4103,9 +4103,9 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     reset();
 })();
 </script>
-<script src="engine-baa4076426925d8b.js"></script>
+<script src="engine-38b476c826908f23.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36312884,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36319140,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -4258,7 +4258,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-96ddad11aabf5178.bin"]) {
+    for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-0f1041ab4366c123.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
