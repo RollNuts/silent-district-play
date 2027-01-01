@@ -1,19 +1,23 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089258/?v=089258&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/089258/?v=089258&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089258/?v=089258)**　／　**[Play in English](https://rollnuts.github.io/silent-district-play/first-train/089258/?v=089258&lang=en)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089259/?v=089259&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/089259/?v=089259&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089259/?v=089259)**　／　**[Play in English](https://rollnuts.github.io/silent-district-play/first-train/089259/?v=089259&lang=en)**
 
-試遊版 0.89.258　／　二つの鐘を渡り、始発まで　／　1人用　／　制限時間 3分20秒
+試遊版 0.89.259　／　二つの鐘を渡り、始発まで　／　1人用　／　制限時間 3分20秒
 
 > 西の鐘と東の鐘。ティアが空で拾う音と、最後の一太刀。始発に乗ると、走った道が十二音の曲になる。
 
-[映像の切符 E9RH と二重奏](https://rollnuts.github.io/silent-district-play/first-train/089258/?lang=ja#duet=E9RH)　／　[Play a duet with the recorded run](https://rollnuts.github.io/silent-district-play/first-train/089258/?lang=en#duet=E9RH)
+[映像の切符 E9RH と二重奏](https://rollnuts.github.io/silent-district-play/first-train/089259/?lang=ja#duet=E9RH)　／　[Play a duet with the recorded run](https://rollnuts.github.io/silent-district-play/first-train/089259/?lang=en#duet=E9RH)
 
-切符を確認して出発し、**西の鐘から**鳴らすと、自分の演奏に東の旅が応えます。切符なしでも最後まで遊べます。 Start west for the duet, or play solo without a ticket.
+西の鐘から鳴らすと、東を旅した人の音が半拍遅れて応えます。最後の一音は同時に。
+
+[西の切符 EAGW に東から応える](https://rollnuts.github.io/silent-district-play/first-train/089259/?lang=ja#duet=EAGW)　／　[Answer a westbound player from the east](https://rollnuts.github.io/silent-district-play/first-train/089259/?lang=en#duet=EAGW)
+
+切符なしでも最後まで遊べます。 Start west for E9RH, east for EAGW, or play solo. Your guest answers half a beat later. Both of you play the last note together.
 
 連続するフラッシュとカメラの揺れがあります。表題で F を押すと揺れを減らせます。  
 Flashing lights and camera motion. Press F at the title to reduce motion.
 
-**どちらの鐘へ飛ぶ？**　左手で走り、右手で斬撃を長押し。PCなら **A か D と J**。一つ目の鐘で引き返すと最短ルート。そのまま奥へ走れば、一度だけ剣を持ち替えられます。
+**どちらの鐘へ飛ぶ？**　左手で走り、右手で斬撃を長押し。PCなら **A か D と J**。鐘の手前で「跳躍」を長押しすると、走る向きを保ったまま飛び込めます。一つ目の鐘で引き返すと最短ルート。そのまま奥へ走れば、一度だけ剣を持ち替えられます。
 
 | 寄り道 | 戦い方 | 空で狙う輪 |
 | --- | --- | --- |
@@ -30,7 +34,7 @@ Flashing lights and camera motion. Press F at the title to reduce motion.
 
 光の点滅とカメラの動きがあります。スマホは負荷に合わせて画質を調整します。重い場合は軽量版を選べます。表題にいるティアがそのまま戦闘に参加します。
 
-RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089258/NOTICE.txt)
+RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089259/NOTICE.txt)
 
 <details>
 <summary>操作のコツと寄り道 ／ More controls</summary>
