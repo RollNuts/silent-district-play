@@ -1,10 +1,12 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089246/?v=089246&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/089246/?v=089246&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089246/?v=089246)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089249/?v=089249&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/089249/?v=089249&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089249/?v=089249)**
 
-試遊版 0.89.246　／　二つの鐘を渡り、始発まで　／　1人用　／　1回 3分20秒
+試遊版 0.89.249　／　二つの鐘を渡り、始発まで　／　1人用　／　1回 3分20秒
 
 > 西の鐘と東の鐘、どちらへ飛ぶ？　ティアが空で拾った音と、最後の一太刀。帰りの切符を開くと、その旅が十二音の曲になる。
+
+**最初の一跳び**　左右どちらかへ0.6秒ほど走り、指を離して斬撃を少し長押し。三機まとめて倒したら、金色の「飛ぶ」をタップ。斬撃から鐘まで、ティアの動きをカメラが追います。
 
 **読み込み中の予行演習**　白い羽を斬る。次に鐘を選び、空の輪へ向かう。練習せずにそのまま出撃しても大丈夫です。
 
@@ -42,7 +44,7 @@
 
 光の点滅とカメラの動きがあります。スマホは負荷に合わせて画質を調整します。重い場合は軽量版を選べます。表題にいるティアがそのまま戦闘に参加します。
 
-RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089246/NOTICE.txt)
+RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089249/NOTICE.txt)
 
 ---
 
