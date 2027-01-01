@@ -1,6 +1,6 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930m&lang=ja&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930m&lang=ja&pad=1&lite=1)　／　[PC で遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930m&lang=ja)　／　[Play in English](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930m&lang=en)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930n&lang=ja&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930n&lang=ja&pad=1&lite=1)　／　[PC で遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930n&lang=ja)　／　[Play in English](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930n&lang=en)**
 
 > 二つの鐘を鳴らして、始発に乗ろう。ドローンの七枚の装甲が、帰りの駅で君の旅を演奏する。
 
@@ -24,15 +24,19 @@ Flashing lights and camera motion. Press F at the title to reduce motion.
 
 ### 天燕　／　Dawnwing
 
-**[列車戦から始める](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930m&lang=ja&pad=1&chapter=dawnwing)　／　[Start on the roof](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930m&lang=en&chapter=dawnwing)**
+**[列車戦から始める](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930n&lang=ja&pad=1&chapter=dawnwing)　／　[Start on the roof](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930n&lang=en&chapter=dawnwing)**
 
-街で拾った刀を持って、始発の屋根へ。金色の翼の真下まで左右に動き、斬撃を長押し。白で斬り返し、青で跳ぶ。七つ目の鐘を鳴らすと、翼が開きます。表題の「天燕」か **Y** からなら、二振りの刀を自由に選べます。
+街で拾った刀を持って、始発の屋根へ。光の真下に移動して斬撃を長押し。届かなければ移動の指を離して回避。白い波は斬り返し、青い波は跳び越そう。表題の「天燕」か **Y** からでも遊べます。
 
-Take your blade onto the first train. Move left or right to the gold wing. Hold Cut to leap. Tap Cut on white to counter, jump on blue. Free all seven bells before the city wakes. Press **Y** at the title to try either blade from the start.
+鳴海は跳び斬りで二体を巻き込む「跳ね潮」。鈴羽は移動しながら飛剣を当てる「渡り羽」。一群につき一度、1,800点。七つの印を狙ってみてください。
+
+Take your blade onto the first train. Move to the light or release the stick and tap Dodge to step in. Hold Cut to leap. Tap Cut on white to counter. Jump over blue. Press **Y** at the title to try either blade.
+
+Score 1,800 extra points once per flock. Leap and cut two targets at once with Tide, or change direction as Bellwing’s blades hit. Can you earn all seven marks?
 
 ### 旅を重ねる　／　Play a duet
 
-[西の切符 EAGW に応える](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930m&lang=ja&pad=1#duet=EAGW)　／　[Answer a ticket from the west](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930m&lang=en#duet=EAGW)
+[西の切符 EAGW に応える](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930n&lang=ja&pad=1#duet=EAGW)　／　[Answer a ticket from the west](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930n&lang=en#duet=EAGW)
 
 「試聴」で、光輪を逃した一、三、五枚目が休むのを聴いてみてください。今度は東から出発。始発に乗ると、西の旅が半拍遅れて返ってきます。最後の音だけは同時に。どちらのリンクからも一人で始められます。
 
