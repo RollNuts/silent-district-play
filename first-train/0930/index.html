@@ -807,7 +807,7 @@ body:has(#canvas[data-roof]) #boarding{display:none!important}
 #clock-staff [data-note="g"]{color:#ffda91}
 #clock-staff [data-note="s"]{color:#98eafe}
 #clock-staff [data-bow]:not([data-played]) .shaft{display:block;fill:none;stroke-width:2;stroke-linejoin:round}
-#clock-staff :is(.halo,.spark,.pair,.shaft),
+#clock-staff :is(.halo,.spark,.pair,.shaft,.pearl),
 #clock-staff g:not([data-note="s"]) .foil,#clock-staff g:not([data-note="g"]) .ring,
 #clock-staff g:not([data-note="-"]) .rest{display:none}
 #clock-staff [data-current] .halo{display:block;stroke:#fff8de;stroke-width:1.1;fill:none}
@@ -817,6 +817,11 @@ body:has(#canvas[data-roof]) #boarding{display:none!important}
 #boarding:is([data-beat="gold"],[data-beat="white"]) #clock-staff [data-current]{
   color:var(--beat);filter:drop-shadow(0 0 3px var(--rim))}
 #boarding:is([data-beat="gold"],[data-beat="white"]) #clock-staff [data-current] .halo{stroke-width:2.3}
+#clock-staff [data-approach] .halo{transform:rotate(81deg);stroke-dasharray:75.4 19}
+#clock-staff [data-approach] .pearl,
+#clock-staff [data-precise] .pearl{display:block;stroke:#fff8de;stroke-width:1.4}
+#clock-staff [data-precise] .pearl{fill:#fff8de}
+#clock-staff [data-precise] .halo{display:block;stroke:#fff8de;stroke-width:2.3;fill:none}
 @container floor (height < 329px){
   #boarding[data-verse] #board-copy{width:96%;grid-template-columns:66px 1fr;gap:4px}
   #boarding[data-verse] #clock-staff{width:100%;height:24px;overflow:hidden}
@@ -1138,7 +1143,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
   width:min(40cqw,194px);height:auto;overflow:visible;
   filter:drop-shadow(0 0 8px #98d6ff50)}
 #boarding[data-starfall] #clock-staff .rail{display:inline}
-#boarding[data-starfall] #clock-staff .halo{
+#boarding[data-starfall] #clock-staff g:not([data-precise]) .halo{
   display:block;fill:none;stroke-width:.6;opacity:.52}
 #boarding[data-starfall] #board-tip{
   color:#fff1d4;font:500 clamp(22px,7.7cqw,37px)/1.4 DistrictTitle,Georgia,DistrictUI,serif;
@@ -1148,7 +1153,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
   content:"";display:block;margin:clamp(7px,5cqh,24px) auto 0;width:8px;height:8px;
   transform:rotate(45deg);background:#f7e5c1;box-shadow:0 0 0 3px #0c2439,0 0 0 4px #bd9466}
 @media(prefers-reduced-motion:no-preference){
-  #boarding[data-starfall]:not([data-still]) #clock-staff .halo{
+  #boarding[data-starfall]:not([data-still]) #clock-staff g:not([data-precise]) .halo{
     animation:staff-ring .76s ease-out both}
   @keyframes staff-ring{from{r:9px;opacity:.92}to{r:15px;opacity:.52}}
 }
@@ -1333,17 +1338,20 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
         <path class="rail" d="M-140 0l4 4 4-4-4-4zM140 0l-4 4-4-4 4-4zM-105 0l9-2 4 2-4 2zm210 0-9-2-4 2 4 2z" fill="#f0d497"/>
         <g transform="translate(-44 0)">
           <circle class="halo" r="15"/><path class="spark" d="M0-20l3 5-3 4-3-4z"/>
+          <path class="pearl" d="M10.6 6.4l4.2 4.2-4.2 4.2-4.2-4.2z"/>
           <path class="foil" d="M0-10l8 10-8 10-8-10z"/><circle class="ring" r="8.25"/>
           <path class="rest" d="M-6 0H6"/><path class="pair" d="M-8-8l-11-3 5 5 6 1zm16 0 11-3-5 5-6 1z"/>
         </g>
         <g transform="translate(0 0)">
           <circle class="halo" r="15"/><path class="spark" d="M0-20l3 5-3 4-3-4z"/>
+          <path class="pearl" d="M10.6 6.4l4.2 4.2-4.2 4.2-4.2-4.2z"/>
           <path class="foil" d="M0-10l8 10-8 10-8-10z"/><circle class="ring" r="8.25"/>
           <path class="rest" d="M-6 0H6"/><path class="pair" d="M-8-8l-11-3 5 5 6 1zm16 0 11-3-5 5-6 1z"/>
         </g>
         <g transform="translate(44 0)">
           <path class="shaft" d="M-17 15 16-14m-9 2 9-2-3 9m-29 13-1 7 8 .5"/>
           <circle class="halo" r="15"/><path class="spark" d="M0-20l3 5-3 4-3-4z"/>
+          <path class="pearl" d="M10.6 6.4l4.2 4.2-4.2 4.2-4.2-4.2z"/>
           <path class="foil" d="M0-10l8 10-8 10-8-10z"/><circle class="ring" r="8.25"/>
           <path class="rest" d="M-6 0H6"/><path class="pair" d="M-8-8l-11-3 5 5 6 1zm16 0 11-3-5 5-6 1z"/>
         </g>
@@ -2272,7 +2280,22 @@ clearChange=null;
 }
 lastPoints=points;
 }
+
+
+const presses=new Map(), played=new WeakSet();
+function retire(el){
+if(presses.delete(el))played.add(el);
+}
+function retireAll(){
+for(const el of presses.keys())retire(el);
+}
+function interrupt(){
+retireAll();
+endWing();
+}
 function endWing(event){
+if(event?.type==='pointercancel' && presses.get(event.currentTarget)===event.pointerId)
+retire(event.currentTarget);
 if(held===null || (event && held!==event.pointerId))return;
 held=null;
 send('notes',event && event.type==='pointerup'?'lift':'abort');
@@ -2293,13 +2316,14 @@ card.toggleAttribute('data-snug',height-fieldHeight<455);
 card.toggleAttribute('data-wide',width>=383);
 if(visible===enabled)return;
 visible=enabled;
-if(!enabled){stationOpen=false;platform=null;endWing();resetScore();card.hidden=true;document.getElementById('board-dial').hidden=true;}
+if(!enabled){stationOpen=false;platform=null;interrupt();resetScore();card.hidden=true;document.getElementById('board-dial').hidden=true;}
 send('portrait',visible);
 }
 const regularResults=menu.result;
 const drillResults=['retry','sortie','menu','other','notes','mail'];
 const portraitResults=[...regularResults.slice(0,2),'postcard',...regularResults.slice(2)];
 function bind(el,key,jp){
+if(el.dataset.command!==key)retire(el);
 el.hidden=!key;
 if(!key){
 
@@ -2315,8 +2339,8 @@ el.dataset.command=key;
 }
 
 const clockScore=document.getElementById('clock-staff');
-function drawClock(guide,enabled,jp){
-const notes=enabled && /^clock\/([sg-]{3})\/([sgSG.]{3})(\/bow)?$/.exec(guide);
+function drawClock(guide,enabled,jp,beat){
+const notes=enabled && /^clock\/([sg-]{3})\/([sgSG.]{3})(\/bow)?(?:\/p([1-7]))?$/.exec(guide);
 card.toggleAttribute('data-verse',!!notes);
 if(!notes)return null;
 const next=notes[2].indexOf('.');
@@ -2329,6 +2353,12 @@ g.dataset.note=note;
 g.toggleAttribute('data-played',done);
 g.toggleAttribute('data-current',i===next);
 g.toggleAttribute('data-joined',joined);
+
+
+const live=i===next && (beat==='white'||beat==='gold');
+const precise=(done||live) && !!(Number(notes[4])&(1<<i));
+g.toggleAttribute('data-approach',live&&!precise);
+g.toggleAttribute('data-precise',precise);
 const bow=i===2 && !!notes[3] && notes[1][i]!=='-';
 g.toggleAttribute('data-bow',bow);
 let name=note==='s'?(jp?'銀の剣':'silver sword'):note==='g'?(jp?'金の輪':'gold wheel'):(jp?'自由':'either');
@@ -2336,7 +2366,8 @@ if(bow){
 name=notes[1][i]==='s'?(jp?'銀の矢':'silver arrow'):(jp?'金の矢':'gold arrow');
 if(done && !joined)name+=note==='s'?(jp?'、斬撃':', cut'):(jp?'、回避':', dodge');
 }
-names.push(name+(joined?(jp?'、調和':', in harmony'):done?(jp?'、返した':', returned'):i===next?(jp?'、次':', next'):''));
+names.push(name+(joined?(jp?'、調和':', in harmony'):done?(jp?'、返した':', returned'):i===next?(jp?'、次':', next'):'')
++(done&&precise?(jp?'、寸前':', perfect timing'):''));
 });
 clockScore.setAttribute('aria-label',names.join(jp?'。':'. '));
 return next<0?3:next;
@@ -2399,11 +2430,11 @@ send(view,key);
 
 
 
-const played=new WeakSet();
 function strike(e){
 const el=e.currentTarget;
 if(e.button!==0 || !e.isPrimary)return;
 played.delete(el);
+presses.set(el,e.pointerId);
 if(el===seal) {
 if(view!=='play' || seal.hidden || seal.disabled)return;
 played.add(el);
@@ -2430,7 +2461,10 @@ el.setPointerCapture(held);
 send('notes','hold');
 }
 function click(e){
-if((e.detail>0 || e.pointerType) && played.delete(e.currentTarget))return;
+if(e.detail>0 || e.pointerType){
+presses.delete(e.currentTarget);
+if(played.delete(e.currentTarget))return;
+}
 activate(e);
 }
 
@@ -2512,7 +2546,9 @@ for(const name of ['pointerup','pointercancel','lostpointercapture'])item.addEve
 item.addEventListener('click',click);
 }
 window.addEventListener('resize',fit);
-window.addEventListener('blur',()=>endWing());
+window.addEventListener('blur',interrupt);
+window.addEventListener('pagehide',interrupt);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt();});
 fit();
 return visible;
 },
@@ -2580,6 +2616,7 @@ seal.setAttribute('aria-label',live?(guide==='wave'?pick('跳躍','Jump'):pick('
 }
 seal.hidden=!roof;
 card.toggleAttribute('data-express',roof);
+if(view!==state || card.hidden)retireAll();
 view=state;
 wing=view==='notes' && (count===8 || (count===0 && line==='fins'));
 if(!wing)held=null;
@@ -2620,7 +2657,7 @@ const duel=line==='duel';
 const portraitPage=duel && guide==='album' && (state==='photo' || state==='clean') ? count : 0;
 card.toggleAttribute('data-portrait',!!portraitPage);
 const strokes=duel && state==='result' ? Number(guide.split('/')[1]) : count;
-const answered=drawClock(guide,state==='play' && (duel || (line==='train' && leg===2)),jp);
+const answered=drawClock(guide,state==='play' && (duel || (line==='train' && leg===2)),jp,duel?'':beat);
 if(answered!==null && answered<3 && message && (beat==='white'||beat==='gold'))tip.dataset.hand=beat;
 else delete tip.dataset.hand;
 const starfall=answered===3 && line==='train' && beat==='starfall';
@@ -4317,9 +4354,9 @@ button.setAttribute('aria-label',text('読み込み中に試し斬り', 'Practis
 reset();
 })();
 </script>
-<script src="engine-b1cc55dcf5da281f.js"></script>
+<script src="engine-f9b94598e1ac5176.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36488804,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36488132,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -4486,7 +4523,7 @@ typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
 typeof AbortController !== 'function') return;
 districtController = new AbortController();
 if (navigator.connection?.saveData) return;
-for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-188ea480c21b53ce.bin"]) {
+for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-3828e60e8584d21d.bin"]) {
 const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
 
 request.catch(()=>{});
