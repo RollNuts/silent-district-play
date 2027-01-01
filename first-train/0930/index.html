@@ -691,6 +691,18 @@ body:has(#boarding:not([hidden])) #canvas{height:var(--field-h);transform:transl
 #boarding #board-stop{position:absolute;top:clamp(6px,6cqh,25px);right:4%;height:46px;width:46px;border-radius:100%;z-index:2;
   font:0/0 system-ui;background:#061529cf;display:grid;place-items:center}
 #board-stop::before{content:"";width:4px;height:14px;border-inline:2px solid #ffdfae}
+#canvas[data-roof]{
+  width:min(var(--safe-w),calc(var(--safe-h) * 20 / 9))!important;
+  height:min(var(--safe-h),calc(var(--safe-w) * 3))!important;transform:none!important}
+body:has(#canvas[data-roof]) #boarding{display:none!important}
+#boarding #board-roof{
+  position:absolute;right:calc(3% + clamp(51px,14cqw,67px) + 9px);top:clamp(4px,5cqh,24px);z-index:2;
+  width:clamp(51px,14cqw,67px);aspect-ratio:1;border-radius:50%;border:1px solid #87e2d4;color:#b1fdf2;
+  padding:0;background:radial-gradient(ellipse at 47% 9%,#13556b,#07152b 70%);
+  box-shadow:0 2px 9px #03102670,inset 0 0 0 3px #051424,inset 0 0 0 4px #81e8dd66;
+  font:500 clamp(13px,3.45cqw,18px)/1 DistrictTitle,Georgia,DistrictUI,serif}
+#boarding #board-roof:active{background:#2b6171;color:white}
+#boarding[data-connection] #board-roof{right:4%}
 #boarding #board-duel{
   position:absolute;right:3%;top:clamp(4px,5cqh,24px);z-index:2;width:clamp(51px,14cqw,67px);
   aspect-ratio:1;border-radius:50%;border:1px solid #ffda8fc4;color:#ffe5ad;
@@ -703,6 +715,7 @@ body:has(#boarding:not([hidden])) #canvas{height:var(--field-h);transform:transl
 #boarding #board-duel:active{background:#224762;color:#fff9e7}
 @container sky (height < 155px){
   #boarding #board-duel{width:48px;top:2px;font-size:12px}
+  #boarding #board-roof{width:48px;top:2px;font-size:12px;right:calc(3% + 55px)}
 }
 #board-track{position:absolute;left:0;right:0;bottom:0;height:64px;z-index:1;display:flex;margin:0;padding:0 3.2%;
   align-items:flex-start;list-style:none;--rail:clamp(11.5px,3.3cqw,16px)}
@@ -1251,6 +1264,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
       </small>
     </div>
     <button type="button" id="board-stop" hidden></button>
+    <button type="button" id="board-roof" hidden></button>
     <button type="button" id="board-duel" hidden></button>
     <ol id="board-track">
       <li><span></span><svg class="watch-dial" aria-hidden="true" viewBox="-19 -19 38 38">
@@ -2081,6 +2095,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     const card=document.getElementById('boarding');
     const pause=document.getElementById('board-stop');
     const challenge=document.getElementById('board-duel');
+    const rooftop=document.getElementById('board-roof');
     const title=document.getElementById('board-title');
     const bellPay=document.getElementById('board-bellpay');
     const bellText=document.getElementById('board-belltext');
@@ -2143,7 +2158,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     const menu={dawn:[null,'postcard'],menu:['notes','start','guest','mail'],pause:['postcard','resume','mail','retry','menu'],result:['menu','retry','notes','mail'],
         notes:['return','inspect','next'],photo:['return','print','mount'],clean:['return','reveal']};
     const words={
-        challenge:['決闘','Duel'],duel:['決闘','Duel'],time:['本編へ','Main'],
+        dawnwing:['天燕','Roof'],challenge:['決闘','Duel'],duel:['決闘','Duel'],time:['本編へ','Main'],
         drill_flight:['飛翔連斬','Aerial chain'],drill_sweep:['広域一閃','Wide cut'],sortie:['本編へ出撃','Main stage'],other:['別の技','Switch'],
         station:['駅の窓口','Station'],practice:['稽古','Drill'],start:['出撃','Begin'],explore:['探索','Explore'],notes:['手帳','Notes'],resume:['再開','Resume'],postcard:['絵はがき','Camera'],
         menu:['表題','Title'],retry:['再挑戦','Retry'],listen:['始発を聴く','Play tune'],return:['戻る','Back'],inspect:['試す','Try it'],
@@ -2420,7 +2435,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
         },
         follow(callback){
             send=callback;
-            for(const item of [...options,...keys,...indexTabs,pause,seal,challenge]){
+            for(const item of [...options,...keys,...indexTabs,pause,seal,challenge,rooftop]){
                 // A tap can synthesize mousedown before click. Focusing the
                 // button then blurs Godot and pauses the train before the
                 // camera command arrives. Keep real tab changes pausing.
@@ -2729,6 +2744,8 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             turn.textContent=pick('横向きにすると大きく遊べます','Rotate for a wider view');
             bind(pause,active?'pause':'',jp);
             bind(challenge,state==='menu' && line==='train'?'challenge':'',jp);
+            bind(rooftop,(state==='menu' && line==='train') || arrival?'dawnwing':'',jp);
+            if(!rooftop.hidden)rooftop.setAttribute('aria-label',pick('天燕 列車戦　1分40秒','Dawnwing, rooftop battle, 1 minute 40 seconds'));
             if(!challenge.hidden)challenge.setAttribute('aria-label',pick('十二時の決闘　45秒','Midnight Duel, 45 seconds'));
             const album=state==='photo' && guide==='album';
             card.toggleAttribute('data-connection',arrival);
@@ -3504,6 +3521,14 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     }
     let cancelOnSheet;
     window.DistrictPad = {
+        rideRoof(on) {
+            glass.toggleAttribute('data-roof',!!on);
+            // This scene owns its whole portrait. The rail timetable is
+            // rebuilt from the living route on return, never replayed here.
+            const timetable=document.getElementById('boarding');
+            if(timetable && on)timetable.hidden=true;
+            window.DistrictOpening?.fitField?.();
+        },
         connectPad(call) {
             // The Web export maps touchend and touchcancel to the same release.
             // Preserve each canvas contact's identifier before that conversion,
@@ -4109,9 +4134,9 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     reset();
 })();
 </script>
-<script src="engine-848b0526b5c61f46.js"></script>
+<script src="engine-21df3110d2ef81d4.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36350484,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36489412,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -4216,7 +4241,8 @@ function fitDistrict() {
         if (Math.abs(rect.width-rect.height*16/9)>1) {
             const board=document.getElementById('boarding');
             const playing=board && !board.hidden && board.hasAttribute?.('data-playing');
-            const aspect=Math.min(20/9,Math.max(playing?5/6:4/3,rect.width/rect.height));
+            const roof=screenCanvas.hasAttribute?.('data-roof');
+            const aspect=Math.min(20/9,Math.max(roof?1/3:playing?5/6:4/3,rect.width/rect.height));
             // The menu / album field is 4:3. Keep that ratio exact all
             // the way through the postcard print (1920 x 1440).
             if(Math.abs(aspect-4/3)<.0001){
@@ -4272,7 +4298,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-60aeab2221ddeee9.bin"]) {
+    for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-1cc668ed0ce6da24.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
@@ -4433,6 +4459,7 @@ function boot() {
     const invitation=!GODOT_CONFIG.args?.length && fragment.length===10 &&
         /^#duet=[E-H][A-HJ-NP-Z2-9]{3}$/i.test(fragment) ? fragment.slice(6).toUpperCase() : '';
     globalThis.DistrictOpening={boarding,colour,stopAt,advance,paint,arrived:reveal,fitField,
+        rooftop:!GODOT_CONFIG.args?.length && new URLSearchParams(location.search).get('chapter')==='dawnwing',
         invitation, reduceMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,
         get practicePending() { return readingWings(); }};
     const options = {
