@@ -675,7 +675,7 @@ body:has(#boarding:not([hidden])) #canvas{height:var(--field-h);transform:transl
 #boarding:lang(en)[data-guide=goldfish] #board-title{font-size:clamp(15px,min(4.97vw,5.02cqw,13cqh),29px)}
 #boarding:is([data-archer],[data-archer-entry]) #board-title{line-height:1.56}
 #boarding[data-archer] #board-title{letter-spacing:.025em;font-size:clamp(15px,5.1cqw,28px)}
-#boarding[data-rescue]:lang(en) #board-title{font-size:clamp(15px,min(5.5cqw,12cqh),28px);letter-spacing:0}
+#boarding:is([data-rescue],[data-court]):lang(en) #board-title{font-size:clamp(15px,min(5.5cqw,12cqh),28px);letter-spacing:0}
 /* Set the title above the numbers. Even two wide ticket codes must
    stop short of the illuminated crescent on the right. */
 #boarding[data-receipt] #board-label>span{display:none}
@@ -2549,6 +2549,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             const tiger=state==='play' && line==='tiger';
             const watch=state==='play' && line==='watch';
             card.toggleAttribute('data-watch',watch);
+            card.toggleAttribute('data-court',tiger);
             // A kept wallpaper may also bear the whale stamp.
             const whale=line==='whale' && (state==='play' || state==='pause' || state==='photo' || state==='clean');
             card.toggleAttribute('data-rescue',state==='play' && whale);
@@ -2667,7 +2668,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                 || pick('回避から逆へ切り返して斬撃','Dodge, turn back and cut.');
             const service=practice?pick('稽古','Drill'):hunt?pick('探索','Explore'):pick('夜明けの始発','First light');
             const progress=duel ? pick('十二時の決闘　','Midnight Duel   ')+count+' / 12' : whale ? pick('鐘蟹　','Bell Crab   ')+count+' / 3  ·  '+pick('体力 ','Life ')+guide : watch?(count===3?pick('守り灯','Watch lantern'):pick('夜番の車掌','Night Conductor')):
-                tiger?pick('白虎','White Tiger')+'　'+count+' / 2':
+                tiger?pick('白虎','White Tiger')+'　'+count+' / 2'+(/^0:[0-5][0-9]$/.test(guide)?'  ·  '+guide:''):
                 swift?pick('雨燕','Rain Swift')+'　'+count+' / 3':
                 roof?pick('夜行獅子','Midnight Lion'):leg<0?service:garden?(leg===3?pick('月の庭　始発','Garden   /   First train'):
                 pick('白鹿の鈴','Stag bells')+'　'+count+' / 2'):hunt?(pick('二つの宝','Treasures')+'　'+count+' / 2'):[
@@ -3051,12 +3052,15 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     // A hand can change without rebuilding the pad (and vice versa).
     // Speak only the two edges of the opening, never all twelve ticks.
     const handNames=['','',''];
-    let reply=0, compass=false;
+    let reply=0, compass=false, strike=0;
     function nameHands(){
         const jp=panel.lang==='ja';
         for (const i of [1,2]){
             const key=controls[i][0];
-            const phase=i===1?reply:-reply;
+            // Side encounters can light the same engraving. Only the
+            // Clockkeeper owns contact lifetime or consumes an answer.
+            const beat=reply||strike;
+            const phase=i===1?beat:-beat;
             let label=handNames[i];
             if(phase>0 && !(i===2 && compass)){
                 if(i===1) label=phase===2
@@ -3613,7 +3617,8 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
                 el.style.setProperty('--hand-arc',part===12?'none':sweep[part]);
             }
         },
-        showPad(active,japanese,mode=0,cue=0,lead=-1,rest=0,fox=-1,aim=0,garden=0,travel=false,pair=false,bridge=false) {
+        showPad(active,japanese,mode=0,cue=0,lead=-1,rest=0,fox=-1,aim=0,garden=0,travel=false,pair=false,bridge=false,tap=false) {
+            strike=active && tap ? ((lead===0 && cue===2)?-2:(lead===1 && cue===3)?2:0) : 0;
             const resting=panel.hidden || landingStick;
             const changed=resting===active || (flightMode !== (active && mode===3));
             const resume=active && resting && origin && held.has('move');
@@ -3702,6 +3707,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             if(!active) {
                 answer=null;
                 if(reply) window.DistrictPad.replyBeat(0);
+                else nameHands();
                 clearGlass();
                 restSlide(false);
                 slide=null;
@@ -4103,9 +4109,9 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     reset();
 })();
 </script>
-<script src="engine-41e9d16d22dea4eb.js"></script>
+<script src="engine-848b0526b5c61f46.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36344260,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36350484,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -4266,7 +4272,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-f2a878f42e64c927.bin"]) {
+    for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-60aeab2221ddeee9.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
