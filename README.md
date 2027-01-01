@@ -1,10 +1,10 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089255/?v=089255&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/089255/?v=089255&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089255/?v=089255)**　／　**[Play in English](https://rollnuts.github.io/silent-district-play/first-train/089255/?v=089255&lang=en)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089257/?v=089257&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/089257/?v=089257&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089257/?v=089257)**　／　**[Play in English](https://rollnuts.github.io/silent-district-play/first-train/089257/?v=089257&lang=en)**
 
-試遊版 0.89.255　／　二つの鐘を渡り、始発まで　／　1人用　／　制限時間 3分20秒
+試遊版 0.89.257　／　二つの鐘を渡り、始発まで　／　1人用　／　制限時間 3分20秒
 
-> 西の鐘と東の鐘。ティアが空で拾う音と、最後の一太刀。始発の切符を開くと、走った道が十二音の曲になる。
+> 西の鐘と東の鐘。ティアが空で拾う音と、最後の一太刀。始発に乗ると、走った道が十二音の曲になる。
 
 **どちらの鐘へ飛ぶ？**　左手で走り、右手で斬撃を長押し。PCなら **A か D と J**。一つ目の鐘で引き返すと最短ルート。そのまま奥へ走れば、一度だけ剣を持ち替えられます。
 
@@ -13,15 +13,17 @@
 | 東の宝箱　鈴羽 | 斬り上げに飛剣が続く | 銀 |
 | 西の宝箱　鳴海 | 薙ぎ払いが遠くまで届く | 金 |
 
-両方の鐘を鳴らしたら、路面の矢印をたどって中央の光へ。空を抜けたら、手を離して相手を見る。時守には **白で斬撃、金で回避** を一度ずつ。三つの音を返したら、最後の星落としへ。
+両方の鐘を鳴らしたら、路面の矢印をたどって中央の光へ。空を抜けたら、手を離して相手を見る。時守には **白なら斬撃、金なら回避** を合図ごとに一度だけ。三つの音を返したら、最後の星落としへ。
 
-**English**　Run left or right and hold Cut (A or D + J). Ring both bells. Take a detour past one bell for Bellwing in the east or Tide in the west. Follow the brass arrows to the lift. At the clock, release your buttons. Tap J on white or Space on gold. Return three notes, then hold and release K to finish. Play your ticket to hear your route.
+**English**　Run left or right and hold Cut (A or D + J). Ring both bells. Take a detour past one bell for Bellwing in the east or Tide in the west. Follow the brass arrows to the lift. At the clock, release your buttons. Tap J on white or Space on gold. Return three notes, then hold and release K to finish. Press J on the results screen to hear your route. The seven plates of the drone play your sky notes. Miss a ring and you get a rest.
+
+**始発に乗ったら**　結果画面の「聴く」か **J** で、切符の曲を再生。くぐった光輪に合わせて、消音ドローンの装甲が一枚ずつ開きます。取り逃した音は休符。もう一度、反対の鐘から始めて重奏を聴いてみてください。
 
 **制作手帳 · Tripo Studio**　タイトルで **N**。Enter で消音ドローンの装甲を開閉できます。右キーで放送塔へ。Enter を一音ずつ押すと三音で灯ります。／ Press **N** at the title, then **Enter** to open the drone. Press **Right** and play three notes with **Enter** to light the tower.
 
 光の点滅とカメラの動きがあります。スマホは負荷に合わせて画質を調整します。重い場合は軽量版を選べます。表題にいるティアがそのまま戦闘に参加します。
 
-RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089255/NOTICE.txt)
+RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089257/NOTICE.txt)
 
 <details>
 <summary>操作のコツと寄り道 ／ More controls</summary>
@@ -66,7 +68,7 @@ RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo 
 
 ---
 
-前の試遊版　[0.89.253](https://rollnuts.github.io/silent-district-play/first-train/089253/?v=089253)　／　[0.89.249](https://rollnuts.github.io/silent-district-play/first-train/089249/?v=089249)　／　[0.89.214](https://rollnuts.github.io/silent-district-play/first-train/089214/?v=089214)　／　[0.89.204](https://rollnuts.github.io/silent-district-play/first-train/089204/?v=089204)　／　[0.89.198](https://rollnuts.github.io/silent-district-play/first-train/089198/?v=089198)　／　[0.89.192](https://rollnuts.github.io/silent-district-play/first-train/089192/?v=089192)　／　[0.89.187](https://rollnuts.github.io/silent-district-play/first-train/089187/?v=089187)　／　[0.89.177](https://rollnuts.github.io/silent-district-play/first-train/089177/?v=089177)　／　[0.89.172](https://rollnuts.github.io/silent-district-play/first-train/089172/?v=089172)　／　[0.89.167](https://rollnuts.github.io/silent-district-play/first-train/089167/?v=089167)　／　[0.89.162](https://rollnuts.github.io/silent-district-play/first-train/089162/?v=089162)　／　[0.89.159](https://rollnuts.github.io/silent-district-play/first-train/089159/?v=089159)　／　[0.89.157](https://rollnuts.github.io/silent-district-play/first-train/089157/?v=089157)　／　[0.89.156](https://rollnuts.github.io/silent-district-play/first-train/089156/?v=089156)　／　[0.89.154](https://rollnuts.github.io/silent-district-play/first-train/089154/?v=089154)　／　[0.89.153](https://rollnuts.github.io/silent-district-play/first-train/089153/?v=089153)　／　[0.89.152](https://rollnuts.github.io/silent-district-play/first-train/089152/?v=089152)　／　[0.89.151](https://rollnuts.github.io/silent-district-play/first-train/089151/?v=089151)　／　[0.89.150](https://rollnuts.github.io/silent-district-play/first-train/089150/?v=089150)　／　[0.89.149](https://rollnuts.github.io/silent-district-play/first-train/089149/?v=089149)　／　[0.89.148](https://rollnuts.github.io/silent-district-play/first-train/089148/?v=089148)　／　[0.89.146](https://rollnuts.github.io/silent-district-play/first-train/089146/?v=089146)　／　[0.89.135](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089135&grip=9)
+前の試遊版　[0.89.255](https://rollnuts.github.io/silent-district-play/first-train/089255/?v=089255)　／　[0.89.253](https://rollnuts.github.io/silent-district-play/first-train/089253/?v=089253)　／　[0.89.249](https://rollnuts.github.io/silent-district-play/first-train/089249/?v=089249)　／　[0.89.214](https://rollnuts.github.io/silent-district-play/first-train/089214/?v=089214)　／　[0.89.204](https://rollnuts.github.io/silent-district-play/first-train/089204/?v=089204)　／　[0.89.198](https://rollnuts.github.io/silent-district-play/first-train/089198/?v=089198)　／　[0.89.192](https://rollnuts.github.io/silent-district-play/first-train/089192/?v=089192)　／　[0.89.187](https://rollnuts.github.io/silent-district-play/first-train/089187/?v=089187)　／　[0.89.177](https://rollnuts.github.io/silent-district-play/first-train/089177/?v=089177)　／　[0.89.172](https://rollnuts.github.io/silent-district-play/first-train/089172/?v=089172)　／　[0.89.167](https://rollnuts.github.io/silent-district-play/first-train/089167/?v=089167)　／　[0.89.162](https://rollnuts.github.io/silent-district-play/first-train/089162/?v=089162)　／　[0.89.159](https://rollnuts.github.io/silent-district-play/first-train/089159/?v=089159)　／　[0.89.157](https://rollnuts.github.io/silent-district-play/first-train/089157/?v=089157)　／　[0.89.156](https://rollnuts.github.io/silent-district-play/first-train/089156/?v=089156)　／　[0.89.154](https://rollnuts.github.io/silent-district-play/first-train/089154/?v=089154)　／　[0.89.153](https://rollnuts.github.io/silent-district-play/first-train/089153/?v=089153)　／　[0.89.152](https://rollnuts.github.io/silent-district-play/first-train/089152/?v=089152)　／　[0.89.151](https://rollnuts.github.io/silent-district-play/first-train/089151/?v=089151)　／　[0.89.150](https://rollnuts.github.io/silent-district-play/first-train/089150/?v=089150)　／　[0.89.149](https://rollnuts.github.io/silent-district-play/first-train/089149/?v=089149)　／　[0.89.148](https://rollnuts.github.io/silent-district-play/first-train/089148/?v=089148)　／　[0.89.146](https://rollnuts.github.io/silent-district-play/first-train/089146/?v=089146)　／　[0.89.135](https://rollnuts.github.io/silent-district-play/first-train/next/?v=089135&grip=9)
 
 <details>
 <summary>以前の試遊版 0.8.8 と遊び方　／　Earlier prototype</summary>
