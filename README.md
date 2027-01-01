@@ -1,8 +1,8 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930h&lang=ja&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930h&lang=ja&pad=1&lite=1)　／　[PC で遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930h&lang=ja)　／　[Play in English](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930h&lang=en)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930i&lang=ja&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930i&lang=ja&pad=1&lite=1)　／　[PC で遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930i&lang=ja)　／　[Play in English](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930i&lang=en)**
 
-> 二つの鐘を鳴らして、始発に乗ろう。街で奪い返した七枚の装甲が、帰りの駅で君の旅を演奏する。
+> 二つの鐘を鳴らして、始発に乗ろう。ドローンの七枚の装甲が、帰りの駅で君の旅を演奏する。
 
 0.93.0　／　1人用　／　3分20秒　／　Action & Adventure
 
@@ -24,7 +24,7 @@ Flashing lights and camera motion. Press F at the title to reduce motion.
 
 ### 旅を重ねる　／　Play a duet
 
-[西の切符 EAGW に応える](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930h&lang=ja&pad=1#duet=EAGW)　／　[Answer a ticket from the west](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930h&lang=en#duet=EAGW)
+[西の切符 EAGW に応える](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930i&lang=ja&pad=1#duet=EAGW)　／　[Answer a ticket from the west](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930i&lang=en#duet=EAGW)
 
 「試聴」で、光輪を逃した一、三、五枚目が休むのを聴いてみてください。今度は東から出発。始発に乗ると、西の旅が半拍遅れて返ってきます。最後の音だけは同時に。どちらのリンクからも一人で始められます。
 
@@ -32,9 +32,9 @@ At the title press **I**, then **Space**. The drone plays a trip from the west. 
 
 ### ティアの手帳　／　Tripo Studio
 
-表題で **N**。01 消音ドローンの装甲を開き、七枚を使って武器を組んでみてください。02 放送塔では三音で空に朝が来ます。
+表題で **N**。01 消音ドローンの装甲を開き、二振りの武器に組み替えてみてください。上下にドラッグすると刃が傾きます。02 放送塔では三音で空に朝が来ます。
 
-Press **N** at the title. In 01, open the seven plates with **Enter** and see how they form the weapons. Press **Right** to visit the tower in 02. Play three notes with **Enter** to bring back dawn.
+Press **N** at the title. In 01, open the seven plates with **Enter** and see how they form the weapons. Drag vertically to tilt a blade. Press **Right** to visit the tower in 02. Play three notes with **Enter** to bring back dawn.
 
 RollNuts　／　Godot 4　／　[権利表示 · Credits](first-train/0930/NOTICE.txt)　／　[前回 0.89.263](first-train/089263/?v=089263)　／　[映像の版 0.89.258](first-train/089258/?v=089258)
 
