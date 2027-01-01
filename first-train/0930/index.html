@@ -3655,8 +3655,15 @@ if (!evadeButton.contains(e.target)) newContact(controls[1][0].contains(e.target
 
 
 window.addEventListener('mousedown',e=>{
-if (panel.hidden || landingStick || e.button!==0 || document.activeElement!==glass) return;
-if (e.target===document.body || e.target===document.documentElement) e.preventDefault();
+if (e.button!==0 || document.activeElement!==glass) return;
+if (e.target!==document.body && e.target!==document.documentElement) return;
+
+
+if (panel.hidden || landingStick) {
+const board=document.getElementById('boarding');
+if (!board || board.hidden || !board.hasAttribute('data-playing')) return;
+}
+e.preventDefault();
 },true);
 window.addEventListener('keydown',abandonRoll,true);
 glass.addEventListener('pointerdown',startGlass);
@@ -4354,9 +4361,9 @@ button.setAttribute('aria-label',text('読み込み中に試し斬り', 'Practis
 reset();
 })();
 </script>
-<script src="engine-f9b94598e1ac5176.js"></script>
+<script src="engine-258a175f94e68343.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36488132,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36495716,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -4523,7 +4530,7 @@ typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
 typeof AbortController !== 'function') return;
 districtController = new AbortController();
 if (navigator.connection?.saveData) return;
-for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-3828e60e8584d21d.bin"]) {
+for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-1252247a6932eb77.bin"]) {
 const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
 
 request.catch(()=>{});
