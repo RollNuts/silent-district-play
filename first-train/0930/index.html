@@ -801,6 +801,10 @@ body:has(#boarding:not([hidden])) #canvas{height:var(--field-h);transform:transl
 #board-tip,#board-landscape{margin:0;text-align:center;text-wrap:balance}
 #board-tip{min-height:1.55em;white-space:pre-line;font-size:clamp(15px,4.1cqw,22px);line-height:1.55;letter-spacing:.024em}
 #boarding:lang(en) #board-tip{letter-spacing:0}
+/* Leave the printed box and line breaks intact, including on the
+   short score. The listener measures the fingertip around the type. */
+body:has(#district-pad:not([hidden])) #board-copy:has(#board-tip[data-hand]){pointer-events:auto;touch-action:none}
+body:has(#district-pad:not([hidden])) #board-tip[data-hand]{cursor:pointer}
 #board-tip .caller,#board-tip .response{display:inline-block;max-width:100%;vertical-align:baseline}
 #board-tip .caller{color:#f6d9a3;letter-spacing:.035em;text-shadow:0 1px 2px #030c1d}
 #board-tip .caller::before{content:"";display:inline-block;width:.33em;height:.33em;
@@ -2537,6 +2541,8 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             card.toggleAttribute('data-portrait',!!portraitPage);
             const strokes=duel && state==='result' ? Number(guide.split('/')[1]) : count;
             const answered=drawClock(guide,state==='play' && (duel || (line==='train' && leg===2)),jp);
+            if(answered!==null && answered<3 && message && (beat==='white'||beat==='gold'))tip.dataset.hand=beat;
+            else delete tip.dataset.hand;
             const starfall=answered===3 && line==='train' && beat==='starfall';
             card.toggleAttribute('data-starfall',starfall);
             const swift=state==='play' && line==='swift';
@@ -3264,9 +3270,42 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
         slide.el.toggleAttribute('data-aim',true);
         steer(dx/distance,dy/distance,slide.key==='jump'?'aim':'move',slide.el);
     }
+    // Use the actual pad key, with its normal cancellation and window
+    // release. The caption itself can disappear under a resting finger.
+    const tip=document.getElementById('board-tip');
+    let answer=null, spent=false;
+    function claim(el,key,id){
+        held.set(key,id);
+        el.toggleAttribute('data-on',true);
+        try { el.setPointerCapture(id); } catch { /* window listeners still release */ }
+    }
+    function answerTip(e){
+        if(panel.hidden || landingStick || document.hidden || !tip?.dataset.hand ||
+                document.getElementById('boarding').hidden) return false;
+        // The floating stick covers the left half of the caption. Use
+        // the same ink and 44 px minimum height on both input surfaces.
+        const r=tip.getBoundingClientRect();
+        const extra=Math.max(0,(44-r.height)*.5);
+        if(!(r.height>0 && e.clientX>=r.left && e.clientX<r.right &&
+                e.clientY>=r.top-extra && e.clientY<r.bottom+extra)) return false;
+        e.preventDefault();
+        const silver=tip.dataset.hand==='white';
+        if(reply!==(silver?2:-2) || e.button!==0 || spent || contact!==null ||
+                held.has('attack') || held.has('evade') || held.has('jump'))return true;
+        const [el,key]=controls[silver?1:2];
+        spent=true;
+        answer={el,key};
+        claim(el,key,e.pointerId);
+        send(key,1,0);
+        return true;
+    }
     function release(el,key,aborted) {
         if(!held.has(key)) return;
         if (aborted) abandonRoll();
+        if(answer?.key===key){
+            answer=null;
+            if(aborted) spent=false;
+        }
         const id=held.get(key);
         held.delete(key);
         el.removeAttribute('data-on');
@@ -3364,9 +3403,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             const lift=roll;
             newContact(key==='attack');
             if(held.has(key)) return;
-            held.set(key,e.pointerId);
-            el.toggleAttribute('data-on',true);
-            try { el.setPointerCapture(e.pointerId); } catch { /* window listeners still release */ }
+            claim(el,key,e.pointerId);
             if (key==='move') {
                 turnOrigin=null;
                 // Landing at rest must not cancel a live Cut or Dive.
@@ -3413,7 +3450,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
         };
         el.addEventListener('pointerdown',begin);
         if (key==='move') {
-            zone.addEventListener('pointerdown',e=>{if (!landingStick) begin(e);});
+            zone.addEventListener('pointerdown',e=>{if (!landingStick && !answerTip(e)) begin(e);});
             zone.addEventListener('contextmenu',e=>e.preventDefault());
         }
         el.addEventListener('lostpointercapture',e=>{
@@ -3477,6 +3514,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             if (!mobile || !window.PointerEvent || !walk.setPointerCapture) return false;
             if (!send) {
                 controls.forEach(([el,key])=>listen(el,key));
+                document.getElementById('board-copy')?.addEventListener('pointerdown',answerTip);
                 window.addEventListener('pointerdown',e=>{
                     if (!evadeButton.contains(e.target)) newContact(controls[1][0].contains(e.target));
                 },true);
@@ -3556,6 +3594,11 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             const next=Math.sign(beat)*(Math.abs(beat)>12?2:1);
             if(reply!==next) {
                 reply=next;
+                spent=false;
+                // End a long press with this note. Never re-enter the engine
+                // from its draw callback or lift a newer contact.
+                const used=answer;
+                if(used) Promise.resolve().then(()=>{if(answer===used)release(used.el,used.key,false);});
                 nameHands();
             }
             for(const i of [1,2]) {
@@ -3657,6 +3700,7 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
             cut.toggleAttribute('data-fox',pounce);
             if(pounce) walk.style.setProperty('--fox-angle',(fox*45)+'deg');
             if(!active) {
+                answer=null;
                 if(reply) window.DistrictPad.replyBeat(0);
                 clearGlass();
                 restSlide(false);
@@ -4059,9 +4103,9 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     reset();
 })();
 </script>
-<script src="engine-b6aead5611133091.js"></script>
+<script src="engine-baa4076426925d8b.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36294260,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36312884,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -4214,7 +4258,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-403c2dfa550fce94.bin"]) {
+    for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-96ddad11aabf5178.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
