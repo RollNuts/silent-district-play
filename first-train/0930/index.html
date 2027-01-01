@@ -4059,9 +4059,9 @@ body:has(#boarding[data-playing][data-snug]:not([hidden])) #district-pad{
     reset();
 })();
 </script>
-<script src="engine-5fc4ac56193aab6e.js"></script>
+<script src="engine-41deb0daef6c39b0.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36277012,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36286692,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -4214,7 +4214,7 @@ function districtPrime() {
         typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
         typeof AbortController !== 'function' || navigator.connection?.saveData) return;
     districtController = new AbortController();
-    for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-e3d0a627a251a431.bin"]) {
+    for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-e434c8a5407d7dda.bin"]) {
         const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
         // There may be no consumer if the probe fails.
         request.catch(()=>{});
