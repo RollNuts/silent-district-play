@@ -1,10 +1,17 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089257/?v=089257&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/089257/?v=089257&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089257/?v=089257)**　／　**[Play in English](https://rollnuts.github.io/silent-district-play/first-train/089257/?v=089257&lang=en)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/089258/?v=089258&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/089258/?v=089258&pad=1&lite=1)　／　[PC で遊ぶ · Play in browser](https://rollnuts.github.io/silent-district-play/first-train/089258/?v=089258)**　／　**[Play in English](https://rollnuts.github.io/silent-district-play/first-train/089258/?v=089258&lang=en)**
 
-試遊版 0.89.257　／　二つの鐘を渡り、始発まで　／　1人用　／　制限時間 3分20秒
+試遊版 0.89.258　／　二つの鐘を渡り、始発まで　／　1人用　／　制限時間 3分20秒
 
 > 西の鐘と東の鐘。ティアが空で拾う音と、最後の一太刀。始発に乗ると、走った道が十二音の曲になる。
+
+[映像の切符 E9RH と二重奏](https://rollnuts.github.io/silent-district-play/first-train/089258/?lang=ja#duet=E9RH)　／　[Play a duet with the recorded run](https://rollnuts.github.io/silent-district-play/first-train/089258/?lang=en#duet=E9RH)
+
+切符を確認して出発し、**西の鐘から**鳴らすと、自分の演奏に東の旅が応えます。切符なしでも最後まで遊べます。 Start west for the duet, or play solo without a ticket.
+
+連続するフラッシュとカメラの揺れがあります。表題で F を押すと揺れを減らせます。  
+Flashing lights and camera motion. Press F at the title to reduce motion.
 
 **どちらの鐘へ飛ぶ？**　左手で走り、右手で斬撃を長押し。PCなら **A か D と J**。一つ目の鐘で引き返すと最短ルート。そのまま奥へ走れば、一度だけ剣を持ち替えられます。
 
@@ -23,7 +30,7 @@
 
 光の点滅とカメラの動きがあります。スマホは負荷に合わせて画質を調整します。重い場合は軽量版を選べます。表題にいるティアがそのまま戦闘に参加します。
 
-RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089257/NOTICE.txt)
+RollNuts 制作　／　Godot 4　／　消音ドローンと放送塔に Tripo Studio を使用　／　[権利表示 · Credits](first-train/089258/NOTICE.txt)
 
 <details>
 <summary>操作のコツと寄り道 ／ More controls</summary>
