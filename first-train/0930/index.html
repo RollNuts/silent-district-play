@@ -2666,7 +2666,13 @@ zone=-1;
 frame=active ? field.getBoundingClientRect() : null;
 placeGuide();
 },
+disconnect(){
+send=()=>{};
+card.hidden=true;
+interrupt();
+},
 follow(callback){
+if(field.inert)return false;
 send=callback;
 for(const item of [...options,...keys,...indexTabs,pause,seal,challenge,rooftop]){
 
@@ -2697,7 +2703,7 @@ Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
 document.getElementById('board-points').textContent=points.toLocaleString('en-US');
 },
 present(state,jp,line,leg,count,message,motion,guide='',beat='',lead='',echo='',a=-1,b=-1,muted=false){
-if(!visible)return;
+if(!visible || field.inert)return;
 const pick=(ja,en)=>jp?ja:en;
 const lang=pick('ja','en');
 const arrival=state==='result' && leg===3 && line==='train';
@@ -3808,7 +3814,15 @@ const timetable=document.getElementById('boarding');
 if(timetable && on)timetable.hidden=true;
 window.DistrictOpening?.fitField?.();
 },
+disconnect() {
+
+
+send=cancelOnSheet=()=>{};
+panel.hidden=true;
+stop();
+},
 connectPad(call) {
+if (glass.inert) return false;
 
 
 
@@ -3940,6 +3954,7 @@ el.style.setProperty('--hand-arc',part===12?'none':sweep[part]);
 }
 },
 showPad(active,japanese,mode=0,cue=0,lead=-1,rest=0,fox=-1,aim=0,garden=0,travel=false,pair=false,bridge=false,tap=false,sustain=false) {
+if (glass.inert) return;
 sustainCut=active && sustain;
 strike=active && tap ? ((lead===0 && cue===2)?-2:(lead===1 && cue===3)?2:0) : 0;
 const resting=panel.hidden || landingStick;
@@ -4552,9 +4567,9 @@ button.setAttribute('aria-label',text('読み込み中に試し斬り', 'Practis
 reset();
 })();
 </script>
-<script src="engine-989708eca77c8122.js"></script>
+<script src="engine-ce415abf047b0d0a.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36517712,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36521776,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -4750,6 +4765,10 @@ if (!loader.isConnected) document.body.append(loader);
 document.getElementById('other-trip').hidden=true;
 screenCanvas.blur();
 screenCanvas.inert=true;
+
+
+globalThis.DistrictBoard?.disconnect();
+globalThis.DistrictPad?.disconnect();
 service.hidden = true;
 bar.hidden = true;
 bar.style.display = 'none';
@@ -4843,7 +4862,7 @@ typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
 typeof AbortController !== 'function') return;
 districtController = new AbortController();
 if (navigator.connection?.saveData) return;
-for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-1d36aecb9a644851.bin"]) {
+for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-db8784319e541611.bin"]) {
 const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
 
 request.catch(()=>{});
