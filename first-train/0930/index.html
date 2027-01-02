@@ -3314,7 +3314,7 @@ const evadeButton = controls[2][0];
 
 
 const handNames=['','',''];
-let reply=0, compass=false, strike=0;
+let reply=0, compass=false, strike=0, sustainCut=false;
 function nameHands(){
 const jp=panel.lang==='ja';
 for (const i of [1,2]){
@@ -3324,7 +3324,10 @@ const key=controls[i][0];
 const beat=reply||strike;
 const phase=i===1?beat:-beat;
 let label=handNames[i];
-if(phase>0 && !(i===2 && compass)){
+if(i===1 && sustainCut && !reply){
+label=jp?'斬撃を長押しして空中三段':'Hold Cut for three aerial slashes.';
+key.setAttribute('data-tap',jp?'長押し':'HOLD');
+} else if(phase>0 && !(i===2 && compass)){
 if(i===1) label=phase===2
 ? (jp?'斬撃。今だ、一度押す':'Cut. Tap once now.')
 : (jp?'斬撃。白く光るまで待つ':'Cut. Wait for white.');
@@ -3930,7 +3933,8 @@ el.setAttribute('data-reply',n>12?'now':'wait');
 el.style.setProperty('--hand-arc',part===12?'none':sweep[part]);
 }
 },
-showPad(active,japanese,mode=0,cue=0,lead=-1,rest=0,fox=-1,aim=0,garden=0,travel=false,pair=false,bridge=false,tap=false) {
+showPad(active,japanese,mode=0,cue=0,lead=-1,rest=0,fox=-1,aim=0,garden=0,travel=false,pair=false,bridge=false,tap=false,sustain=false) {
+sustainCut=active && sustain;
 strike=active && tap ? ((lead===0 && cue===2)?-2:(lead===1 && cue===3)?2:0) : 0;
 const resting=panel.hidden || landingStick;
 const changed=resting===active || (flightMode !== (active && mode===3));
@@ -4005,7 +4009,7 @@ jump.toggleAttribute('data-coil',focus===13);
 jump.toggleAttribute('data-knot',focus===14);
 jump.toggleAttribute('data-plain',focus===15);
 jump.toggleAttribute('data-sealed',focus===6);
-jump.toggleAttribute('data-furl',focus===7);
+jump.toggleAttribute('data-furl',focus===7 || focus===25);
 jump.toggleAttribute('data-hive',focus===8);
 cut.toggleAttribute('data-return',wire && lead===4);
 evade.toggleAttribute('data-near',active && !escort && !wire && cue>0 && lead!==1);
@@ -4066,6 +4070,7 @@ if (focus===1 || focus===9 || focus===11 || focus===13) words[3]=japanese?'待�
 if (focus===3) words[3]=japanese?'閉じた':'Shut';
 if (focus===4) words[3]=japanese?'狙う':'Aim';
 if (focus===6) words[3]=japanese?'封印中':'Sealed';
+if (focus===25) words[3]=japanese?'着地':'Land';
 if (focus===7) words[3]=japanese?'保持':'Hold';
 if (flight) {
 if(shark || lead!==1 || !cue) words[1]=japanese?'加速':'Boost';
@@ -4097,6 +4102,7 @@ const drop=cueId===16 ? (japanese?'長押し。白で蝶落とし、五羽で星
 : focus===9 ? (japanese?'押し続けて、宝珠が金になったら離す':'Keep holding. Release when the pearl turns gold.')
 : focus===10 ? (japanese?'今離して珠返し':'Release now for Pearl Turn.')
 : focus===8 ? (japanese?'灯蜂を捉えた。離して花渡り':'Lantern bees in sight. Release to dive and fly again.')
+: focus===25 ? (japanese?'離して着地。翼は残る':'Release to land and keep Dive.')
 : focus===7 ? (japanese?'押したままで翼を残す。離すと足元へ':'Keep holding to save Dive. Release to strike below.')
 : distant && aim===22 ? (japanese?'星落とし。核に近づくと金に変わる':'Starfall. Move closer to the core until this turns gold.')
 : distant ? (japanese?'星落とし。鐘に近づくと金に変わる':'Starfall. Move closer to a bell until this turns gold.')
@@ -4540,9 +4546,9 @@ button.setAttribute('aria-label',text('読み込み中に試し斬り', 'Practis
 reset();
 })();
 </script>
-<script src="engine-9971bc40f321dcf4.js"></script>
+<script src="engine-81d4967a3bffde4d.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36499952,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36515520,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -4831,7 +4837,7 @@ typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
 typeof AbortController !== 'function') return;
 districtController = new AbortController();
 if (navigator.connection?.saveData) return;
-for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-2067354be7d76e2c.bin"]) {
+for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-2d2f0db71624fa03.bin"]) {
 const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
 
 request.catch(()=>{});
