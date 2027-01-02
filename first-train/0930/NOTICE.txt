@@ -1,6 +1,7 @@
 SILENT DISTRICT   /   RollNuts   /   Chapter Zero 0.93.0
 
-Original character Tia by RollNuts. Tripo Studio contributed to the character workflow.
+Original character Tia by RollNuts. I used Tripo Studio H3.5 to study her face and sleeves.
+I rebuilt her boots using profiles and skinning from an earlier pair based on that model.
 DR01 drone armor and speaker and the TR02 broadcast spire derive from original Tripo Studio generations.
 After the Last Train. Original synthesized music, ticket arrangements and sound effects.
 Development assisted by Codex. No raw reference images or source GLBs are included.

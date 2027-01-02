@@ -3364,7 +3364,7 @@ let bladeContact = null;
 
 
 
-let flightMode=false, tideMode=false, turnOrigin=null;
+let inFlight=false, flightMode=false, tideMode=false, turnOrigin=null;
 function turn(e) {
 if (!turnOrigin || !Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
 send('flick',(e.clientX-turnOrigin.x)/turnOrigin.width,(e.clientY-turnOrigin.y)/turnOrigin.width);
@@ -3488,6 +3488,22 @@ if (!slide.active) return;
 slide.active=false;
 slide.el.removeAttribute('data-aim');
 if (notify && !origin?.moving && !fieldDrag) steer(0,0);
+}
+
+
+
+function finishBoost() {
+if (!bladeContact) return;
+if (slide===bladeContact) {
+const moving=slide.active;
+restSlide(false);
+slide=null;
+
+if (moving) Promise.resolve().then(()=>{
+if (!panel.hidden && !landingStick && !origin?.moving && !fieldDrag && !slide?.active) steer(0,0);
+});
+}
+bladeContact=null;
 }
 function rebaseSlide() {
 if (slide.pair) return;
@@ -3958,7 +3974,10 @@ if (glass.inert) return;
 sustainCut=active && sustain;
 strike=active && tap ? ((lead===0 && cue===2)?-2:(lead===1 && cue===3)?2:0) : 0;
 const resting=panel.hidden || landingStick;
-const changed=resting===active || (flightMode !== (active && mode===3));
+
+if (inFlight && active && mode!==3) finishBoost();
+inFlight=active && mode===3;
+const changed=resting===active || (flightMode !== inFlight);
 const resume=active && resting && origin && held.has('move');
 landingStick=!!(bridge && travel && !active);
 panel.toggleAttribute('data-landing',landingStick);
@@ -3972,7 +3991,7 @@ panel.hidden=!active && !landingStick;
 const shark=active && mode===3 && lead===14;
 if(shark) lead=1;
 const clock=active && mode===3 && lead===0 && cue>0;
-flightMode=active && mode===3 && !clock;
+flightMode=inFlight && !clock;
 
 const tideBearing=active && mode<2 && rest===0 && Number.isInteger(lead) && lead>=5 && lead<13;
 const tidePreview=tideBearing && cue===1;
@@ -4567,9 +4586,9 @@ button.setAttribute('aria-label',text('読み込み中に試し斬り', 'Practis
 reset();
 })();
 </script>
-<script src="engine-c98685e613852395.js"></script>
+<script src="engine-df5956bfec3c888f.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36550768,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36554324,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -4862,7 +4881,7 @@ typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
 typeof AbortController !== 'function') return;
 districtController = new AbortController();
 if (navigator.connection?.saveData) return;
-for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-439640f1ac0ea591.bin"]) {
+for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-d13820d57ab98cbf.bin"]) {
 const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
 
 request.catch(()=>{});
