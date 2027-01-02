@@ -353,6 +353,9 @@ main{padding-bottom:max(.55rem,min(11vh,calc(54vh - 16rem)))}
 #other-trip{margin:0 auto;width:min(100%,38rem);font:clamp(.85rem,1.95vmin,1rem)/1.65 DistrictUI,system-ui,sans-serif;
 text-wrap:balance;color:#dae9f5}
 #other-trip p{margin:0}
+#loading[data-waiting] #effects{width:fit-content;max-width:100%;padding:.45rem .6rem 0;
+margin:.75rem auto 0;border-top:1px solid #f8cf8f4d;text-wrap:balance}
+@media(max-height:390px){#loading[data-waiting] #effects{margin-top:.48rem;padding-top:.36rem}}
 #one-trip{position:relative;appearance:none;cursor:pointer;min-height:48px;padding:.55rem 2.2rem;
 color:#fff1d5;letter-spacing:.075em;background:linear-gradient(106deg,#133e50dd,#101f38f7);
 border:1px solid #ecc993;box-shadow:0 0 0 3px #0d2034 inset,0 0 0 4px #e4ca835e inset;
@@ -2250,13 +2253,13 @@ letter-spacing:.25em;margin-bottom:8px}
 </div>
 <div id="station"><div role="status" id="note">街の音を読み込んでいます</div>
 <span id="percent" aria-hidden="true"></span></div>
-<p id="effects">連続するフラッシュとカメラの揺れがあります</p>
 <button type="button" id="retry" aria-describedby="note" hidden>再読み込み</button>
 <div id="other-trip" hidden>
  <p id="next-trip"></p>
  <button type="button" id="one-trip" aria-describedby="next-trip one-trip-note"></button>
  <p id="one-trip-note"></p>
 </div>
+<p id="effects">連続するフラッシュとカメラの揺れがあります</p>
 <noscript>JavaScript is required to play.</noscript>
 </main>
 </div>
@@ -4496,9 +4499,9 @@ button.setAttribute('aria-label',text('読み込み中に試し斬り', 'Practis
 reset();
 })();
 </script>
-<script src="engine-977225863152252c.js"></script>
+<script src="engine-7104d3e6ceecacbe.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36479268,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36485860,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -4595,14 +4598,14 @@ respond('toggle');
 }
 function park() { if (!failed && respond && status===1) respond('pause'); }
 button.addEventListener('click',press);
-screenCanvas.addEventListener('click',press);
+screenCanvas.addEventListener('click',()=>{if(status<3)press();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)park();});
 document.addEventListener('keydown',e=>{
 if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.target===play || e.target===button || !respond || failed) return;
 if (e.code==='Space' || e.code==='Enter') { e.preventDefault(); press(); }
 if (e.code==='Escape') park();
 },true);
-globalThis.DistrictRun={
+return {
 watching:true,
 meet(handle,end) {
 respond=handle; finish=end;
@@ -4614,6 +4617,7 @@ const changed=strip.hidden || status!==state;
 strip.hidden=false;
 status=state; tick=frame;
 if (changed) {
+screenCanvas.style.cursor=status<3?'pointer':'default';
 strip.dataset.state=String(status);
 button.textContent=[local('再生','Watch'),local('一時停止','Pause'),local('再開','Resume'),
 local('もう一度','Replay'),local('再読込','Reload')][state];
@@ -4786,7 +4790,7 @@ typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
 typeof AbortController !== 'function') return;
 districtController = new AbortController();
 if (navigator.connection?.saveData) return;
-for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-35ebcbc3c62e1a79.bin"]) {
+for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-80f639081145a22c.bin"]) {
 const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
 
 request.catch(()=>{});
@@ -4827,7 +4831,7 @@ const engine = new Engine(GODOT_CONFIG);
 const rooftop=roofLink();
 if (!rooftop) loader.cityPoster?.();
 resident=engine;
-if (watchFirst) openScreening();
+const seat=watchFirst?openScreening():null;
 fitDistrict();
 const sink = GODOT_CONFIG.onPrint;
 let ready=false, phase=0, passes=0, painted=-1;
@@ -4957,7 +4961,7 @@ watchdog();
 const fragment=location.hash || '';
 const invitation=!GODOT_CONFIG.args?.length && fragment.length===10 &&
 /^#duet=[E-H][A-HJ-NP-Z2-9]{3}$/i.test(fragment) ? fragment.slice(6).toUpperCase() : '';
-globalThis.DistrictOpening={boarding,colour,stopAt,advance,paint,arrived:reveal,fitField,
+globalThis.DistrictOpening={seat,boarding,colour,stopAt,advance,paint,arrived:reveal,fitField,
 rooftop,
 invitation, reduceMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,
 get practicePending() { return readingWings(); }};
