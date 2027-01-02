@@ -3808,6 +3808,15 @@ document.getElementById('canvas').addEventListener('touchcancel',e=>{
 for (let i=0;i<e.changedTouches.length;i++)
 cancelOnSheet('sheet_cancel',e.changedTouches[i].identifier|0,0);
 },true);
+
+
+const park=()=>{
+if (glass.inert) return;
+stop();
+cancelOnSheet('sheet_hidden',0,0);
+};
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) park(); });
+window.addEventListener('pagehide',e=>e.persisted ? park() : stop());
 }
 cancelOnSheet=call;
 if (!mobile || !window.PointerEvent || !walk.setPointerCapture) return false;
@@ -3861,9 +3870,7 @@ bladeContact.lastY=e.clientY;
 window.addEventListener('pointerup',end,true);
 window.addEventListener('pointercancel',end,true);
 window.addEventListener('blur',stop);
-window.addEventListener('pagehide',stop);
 window.addEventListener('resize',resize);
-document.addEventListener('visibilitychange',()=>{ if(document.hidden) stop(); });
 }
 send=call;
 return true;
@@ -4533,9 +4540,9 @@ button.setAttribute('aria-label',text('読み込み中に試し斬り', 'Practis
 reset();
 })();
 </script>
-<script src="engine-230725c8a033c16e.js"></script>
+<script src="engine-9971bc40f321dcf4.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36497616,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36499952,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -4824,7 +4831,7 @@ typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
 typeof AbortController !== 'function') return;
 districtController = new AbortController();
 if (navigator.connection?.saveData) return;
-for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-1e38a4bb06ff4592.bin"]) {
+for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-2067354be7d76e2c.bin"]) {
 const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
 
 request.catch(()=>{});
