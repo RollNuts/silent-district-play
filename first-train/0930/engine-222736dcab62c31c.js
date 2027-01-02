@@ -2,13 +2,13 @@ var Godot=(()=>{var _scriptName=globalThis.document?.currentScript?.src;return a
 ;return moduleRtn}})();if(typeof exports==="object"&&typeof module==="object"){module.exports=Godot;module.exports.default=Godot}else if(typeof define==="function"&&define["amd"])define([],()=>Godot);
 
 const Features = {
-	/**
-	 * Check whether WebGL is available. Optionally, specify a particular version of WebGL to check for.
-	 *
-	 * @param {number=} [majorVersion=1] The major WebGL version to check for.
-	 * @returns {boolean} If the given major version of WebGL is available.
-	 * @function Engine.isWebGLAvailable
-	 */
+
+
+
+
+
+
+
 	isWebGLAvailable: function (majorVersion = 1) {
 		try {
 			return !!document.createElement('canvas').getContext(['webgl', 'webgl2'][majorVersion - 1]);
@@ -16,67 +16,67 @@ const Features = {
 		return false;
 	},
 
-	/**
-	 * Check whether the Fetch API available and supports streaming responses.
-	 *
-	 * @returns {boolean} If the Fetch API is available and supports streaming responses.
-	 * @function Engine.isFetchAvailable
-	 */
+
+
+
+
+
+
 	isFetchAvailable: function () {
 		return 'fetch' in window && 'Response' in window && 'body' in window.Response.prototype;
 	},
 
-	/**
-	 * Check whether the engine is running in a Secure Context.
-	 *
-	 * @returns {boolean} If the engine is running in a Secure Context.
-	 * @function Engine.isSecureContext
-	 */
+
+
+
+
+
+
 	isSecureContext: function () {
 		return window['isSecureContext'] === true;
 	},
 
-	/**
-	 * Check whether the engine is cross origin isolated.
-	 * This value is dependent on Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy headers sent by the server.
-	 *
-	 * @returns {boolean} If the engine is running in a Secure Context.
-	 * @function Engine.isSecureContext
-	 */
+
+
+
+
+
+
+
 	isCrossOriginIsolated: function () {
 		return window['crossOriginIsolated'] === true;
 	},
 
-	/**
-	 * Check whether SharedBufferArray is available.
-	 *
-	 * Most browsers require the page to be running in a secure context, and the
-	 * the server to provide specific CORS headers for SharedArrayBuffer to be available.
-	 *
-	 * @returns {boolean} If SharedArrayBuffer is available.
-	 * @function Engine.isSharedArrayBufferAvailable
-	 */
+
+
+
+
+
+
+
+
+
 	isSharedArrayBufferAvailable: function () {
 		return 'SharedArrayBuffer' in window;
 	},
 
-	/**
-	 * Check whether the AudioContext supports AudioWorkletNodes.
-	 *
-	 * @returns {boolean} If AudioWorkletNode is available.
-	 * @function Engine.isAudioWorkletAvailable
-	 */
+
+
+
+
+
+
 	isAudioWorkletAvailable: function () {
 		return 'AudioContext' in window && 'audioWorklet' in AudioContext.prototype;
 	},
 
-	/**
-	 * Return an array of missing required features (as string).
-	 *
-	 * @returns {Array<string>} A list of human-readable missing features.
-	 * @function Engine.getMissingFeatures
-	 * @param {{threads: (boolean|undefined)}} supportedFeatures
-	 */
+
+
+
+
+
+
+
 	getMissingFeatures: function (supportedFeatures = {}) {
 		const {
 			// Quotes are needed for the Closure compiler.
@@ -137,118 +137,118 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 	}
 
 	async function districtFetch(file, slots = [], attempts = 1) {
-        const resources = {"index.wasm":[["../089172/wasm-114e315a8a0327e1.bin"],32764931,"application/wasm"],"index.pck":[["../089198/pck-5371e2e82dac7e9b.bin","../089172/pck-5a8d7793f005e9d9.bin","../089172/pck-8e3cb9527e70561d.bin","../089172/pck-85bbcd60da57b88c.bin","../089198/pck-14572d08c6bb82ef.bin","pck-9436afe4eecfdec2.bin"],36560196,"application/octet-stream"]};
-        if (!Object.hasOwn(resources,file)) return fetch(file);
-        if (typeof DecompressionStream !== 'function') {
-            throw new Error('新しいブラウザで開いてください。 / A browser with gzip streaming is required.');
-        }
-        const [urls, size, mime] = resources[file];
-        const pending = slots.length
-            ? urls.map((url, i) => slots[i] || districtPart(url)) : urls.map(districtPart);
-        slots.length = 0;
-        let sources;
-        try {
-            sources = await Promise.all(pending);
-            const bad = sources.find(s => !s.ok || !s.body);
-            if (bad) throw new Error('Load failed: '+file+' ('+bad.status+')');
-        } catch (err) {
-            // Also wait for late headers on network errors. One slow part
-            // must not lose its retries to a faster failure elsewhere.
-            const results = await Promise.allSettled(pending);
-            const stop = results.find(r => r.reason?.name === 'AbortError');
-            // Once reading starts we must retry the entire gzip stream.
-            for (const [i, result] of results.entries()) {
-                const s = result.value;
-                if (!s?.body) continue;
-                if (!stop && attempts > 1 && s.ok) slots[i] = s;
-                else s.body.cancel().catch(()=>{});
-            }
-            throw stop?.reason || err;
-        }
-        const delta = file === 'index.pck' ? sources.pop() : null;
-        const readers = sources.map(s => s.body.getReader());
-        let at = 0;
-        function abort(reason) {
-            const rest = readers.slice(at).map(r => r.cancel(reason));
-            if (delta && !delta.body.locked) rest.push(delta.body.cancel(reason));
-            return Promise.allSettled(rest);
-        }
-        const compressed = new ReadableStream({
-            async pull(controller) {
-                try {
-                    while (at < readers.length) {
-                        const part = await readers[at].read();
-                        if (!part.done) { controller.enqueue(part.value); return; }
-                        at++;
-                    }
-                    controller.close();
-                } catch (err) {
-                    await abort(err);
-                    controller.error(err);
-                }
-            },
-            cancel:abort
-        });
-        let stream = compressed.pipeThrough(new DecompressionStream('gzip'));
-        if (delta) {
-            const districtTail = {"head":[71,68,80,67,4,0,0,0,4,0,0,0,7,0,0,0,0,0,0,0,2,0,0,0,112,0,0,0,0,0,0,0,96,176,44,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"cut":30720112,"tail":5369888,"runs":[[0,112,17878976],[5,17879093,156578],[4109,18039749,50269],[15,18090032,1293926],[684474,20075968,93684],[101,20169753,248410],[247,20418410,225],[369,20419004,121],[239,20419364,121],[239,20419724,121],[239,20420084,121],[237,20420442,123],[119,20420684,345],[7,20421036,27447],[239,20448722,241],[351,20449314,121],[239,20449674,121],[239,20450034,121],[239,20450394,121],[237,20450752,123],[120,20450995,352],[7,20451354,61442],[286,20513077,111],[1728,20514898,86],[164,20515165,1096],[496,20516367,367],[542,20517274,111],[2110,20519484,960],[462,20520520,353],[240,20521114,422341],[247,20943702,225],[359,20944286,121],[239,20944646,121],[239,20945006,121],[239,20945366,121],[237,20945724,133],[119,20945976,345],[7,20946328,27437],[239,20974004,241],[361,20974606,121],[239,20974966,121],[239,20975326,121],[239,20975686,121],[237,20976044,123],[120,20976287,352],[7,20976646,273195],[247,21250088,235],[359,21250682,121],[239,21251042,121],[239,21251402,121],[239,21251762,121],[237,21252120,123],[119,21252362,345],[7,21252714,27447],[239,21280400,241],[351,21280992,121],[239,21281352,121],[239,21281712,121],[239,21282072,121],[237,21282430,123],[120,21282673,352],[7,21283032,273656],[247,21556935,225],[359,21557519,121],[239,21557879,121],[239,21558239,121],[239,21558599,121],[237,21558957,123],[119,21559199,355],[7,21559561,27437],[239,21587237,241],[351,21587829,121],[249,21588199,121],[239,21588559,121],[239,21588919,121],[237,21589277,123],[120,21589520,352],[7,21589879,273445],[247,21863571,225],[369,21864165,121],[239,21864525,121],[239,21864885,121],[239,21865245,121],[237,21865603,123],[119,21865845,345],[7,21866197,27447],[239,21893883,241],[351,21894475,121],[239,21894835,121],[239,21895195,121],[239,21895555,121],[237,21895913,123],[120,21896156,352],[7,21896515,273315],[247,22170077,225],[359,22170661,121],[239,22171021,121],[239,22171381,121],[239,22171741,121],[237,22172099,123],[119,22172341,345],[7,22172693,27447],[239,22200379,241],[351,22200971,121],[239,22201331,121],[249,22201701,121],[239,22202061,121],[237,22202419,123],[120,22202662,352],[7,22203021,27485],[12,22230512,724263],[126,22954901,87],[130,22955118,174],[121,22955413,7073],[3307,22965789,199],[2004,22967989,66846],[11389,23046223,9025],[952,23056200,55308],[215,23111723,251],[103,23112077,129],[103,23112309,129],[103,23112541,129],[103,23112773,129],[103,23113005,129],[103,23113237,129],[103,23113469,129],[103,23113701,129],[95,23113925,2011],[215,23116151,241],[103,23116495,129],[103,23116727,129],[103,23116959,129],[103,23117191,129],[103,23117423,129],[103,23117655,129],[101,23117885,131],[101,23118117,131],[93,23118341,2157],[228,23120677,5161],[1211,23126841,123],[433,23127411,111],[1163,23128730,97],[995,23129865,118],[601,23130583,106],[1458,23132008,98],[251,23132362,108],[303,23132767,104],[619,23133508,105],[781,23134444,96],[248,23134796,104],[441,23135365,118],[261,23135705,121],[7426,23139982,119],[211,23140247,28722],[1718,23170686,67166],[154537,23390672,7329440],[0,30720112,107232],[0,30947376,5542],[10,31444768,1749],[51275,30944304,3064],[8,35949056,8466],[6718,31532336,7069],[6227,31205680,3661],[3,31426560,18204],[4,31719520,8034],[19694,31227056,31999],[1,31269648,2522],[6,30994400,10436],[12,31029088,7769],[7,31704000,5259],[5,30833344,7721],[7,31053728,1062],[10,31645024,3244],[4,31209344,11318],[10,31381152,3379],[27085,31138176,14138],[6,31599808,3767],[9,31668880,15680],[64992,31609280,5369],[7,31175744,13033],[4871,31198864,6816],[0,31188784,10071],[9,31504256,15130],[6,31036864,10825],[7,31169632,6109],[31555,31730432,13589],[11,31006496,9358],[2,30827344,5988],[12,31648272,7133],[3,31264224,5415],[9,31329152,7344],[0,31595792,4014],[2,31655408,5441],[11215,31559136,8221],[3,31310624,7689],[7287,31371680,9463],[9,31362336,9330],[14,31450208,21970],[31326,30841072,12561],[15,31392784,5726],[2,31727568,2854],[10,31282896,1838],[2,31417344,9214],[13618,31638560,2729],[7,31528576,2429],[3,31472192,4547],[13,31398512,10846],[2,31476752,2623],[1,31747264,3700],[12,31279312,3578],[10166,31069744,5297],[21759,31519392,9175],[9,31259056,5160],[1304,31384544,8228],[12,31539408,7226],[22822,31409360,7981],[3,31709264,10251],[5,31574784,4521],[20807,31479376,1845],[11,30989552,4840],[8,31121792,5616],[0,35967312,5280],[0,35957536,9776],[0,31075056,7567],[1,31662528,6338],[14,31697760,6240],[4368,31127408,10764],[4,30980112,9436],[4,31220672,2557],[3,31744032,3221],[11,31567360,7411],[13,31336496,6349],[3,31223232,3816],[8,31627264,3831],[9,31684560,13197],[3,31047696,6026],[6,31024960,4128],[0,31342848,10495],[1,31631104,7446],[10,31497328,6920],[8,31353344,8989],[3,31660864,1649],[15,35939040,10005],[11,30939488,4805],[11,30952928,3228],[4,31750976,521604],[558,32272580,15468],[2,32288048,502648],[4,32790700,3375],[527,32794317,555],[11,32794880,29036],[2068,32823920,2767],[518,32826687,19534],[368,32846304,410],[78,32846762,587],[461,32847513,3447],[227,32850971,9117],[78,32860088,402],[50,32860528,100],[697,32860697,4626],[21,32865323,970],[47,32866324,434],[6,32866760,1166],[2282,32867926,4014],[432,32871940,313],[79,32872374,1823],[1246,32874197,2238],[10,32876435,8432],[175,32884867,412],[23,32885288,2328],[208,32887616,79],[3,32887696,29361],[33,32917057,478],[412,32917535,716],[403,32918463,573],[8,32919040,9232],[20656,32928272,76],[95,32928348,5237],[336,32933616,45267],[1949,32978896,1011],[84,32979907,26785],[476,33006692,3092],[27,33009790,657],[12,33010448,27847],[49,33038295,6213],[223,33044508,47687],[5181,33092208,4952],[49,33097160,5599],[168,33102864,398],[29,33103262,257],[189,33103590,3327],[56,33106946,1344],[333,33108290,2389],[833,33110679,73],[31,33110823,1251],[11,33112074,727],[342,33112801,109],[42,33112910,125],[203,33113035,3308],[20,33116343,354],[40,33116697,2435],[711,33119279,1741],[167,33121020,70],[906,33121179,406],[37,33121585,109],[18,33121694,838],[323,33122576,16459],[68,33139035,341],[50,33139376,805],[1260,33140181,2082],[259,33142263,247],[13,33142512,159250],[123,33301762,232],[1442,33301994,119],[456,33302166,1104],[12,33303270,1370],[4500,33309306,71],[361,33309377,122],[30,33309499,1154],[464,33310894,99],[5477,33313171,834],[71,33314054,2524],[2,33316578,214],[551,33316986,304],[351,33317290,434],[901,33318368,403],[46,33318796,1979],[300,33321072,140],[42,33321254,91],[201,33321561,106],[551,33321692,173],[41,33321906,206],[13,33322125,182],[59,33322365,161],[1101,33322567,450],[104,33323058,926],[48,33323984,1256],[8358,33325240,1326],[1132,33326566,1818],[137,33328439,123],[167,33328562,719],[1901,33329296,10396],[98,33339692,2706],[773,33342398,325],[458,33342723,1052],[17,33343775,150],[248,33343948,2064],[97,33346016,33139],[507,33379155,83],[15,33379248,5566],[264,33384888,1707],[15,33386608,19342],[151,33405956,926],[403,33407102,199],[86,33407372,158],[33,33407562,109],[179,33407721,992],[14,33408720,42988],[17876,33468512,18356],[1740,33488480,86308],[13500,33587168,4645],[17387,33595504,18938],[17558,33631696,20916],[12828,33658192,57753],[6535,33722160,66728],[3128,33792016,146199],[170345,33941616,4803],[6589,33952912,48195],[6317,34007216,5205],[16539,34024944,2825],[40279,34065568,25603],[11309,34091184,59448],[93080,34222272,7100],[11364,34237936,2476],[8164,34246672,58725],[110475,34406112,41321],[2407,34447440,30328],[38504,34511776,27412],[17948,34555056,37385],[66967,34656160,57516],[27444,34736112,57427],[38061,34827632,4518],[4330,34832160,3498],[160758,34975744,29957],[12299,35017632,90605],[6835,35115104,82891],[3171,35201151,113],[10929,35212160,25597],[88323,35320464,28624],[21424,35368448,35270],[13850,35417552,18590],[4370,35440624,72202],[10086,35522720,8035],[4237,35530768,29339],[9445,35569392,17921],[9167,35594976,6066],[2494,35603040,15472],[9024,35627296,86028],[30164,35733312,61713],[2447,35797024,4596],[33068,35823504,2222],[31282,35840112,18602],[31574,35888784,9024],[4912,35902592,36439],[8985,35977920,374],[15115,35992641,2291],[4144,35998821,777],[46,35999598,435],[132,36000033,429],[49,36000462,730],[39,36001192,2321],[49,36003513,1351],[38,36004864,292],[35,36005156,1396],[423,36006585,795],[40,36007380,1181],[35,36008561,1524],[38,36010085,2546],[38,36012631,1340],[36,36013971,112],[37,36014083,529],[35,36014768,199],[12,36014979,1389]],"literals":2711122};
-            const {head, cut, tail, runs, literals} = districtTail;
-            const kept = new Uint8Array(tail);
-            let written = 0, sent = 0, pos = 0, i = 0, copied = 0, data;
-            function send(out, bytes) {
-                if (!bytes.length) return;
-                sent += bytes.length;
-                out.enqueue(bytes);
-            }
-            function insert(out, count) {
-                send(out, data.subarray(pos, pos + count));
-                pos += count;
-            }
-            stream = stream.pipeThrough(new TransformStream({
-                async transform(chunk, out) {
-                    if (!data) {
-                        const raw = delta.body.pipeThrough(new DecompressionStream('gzip'));
-                        data = new Uint8Array(await new Response(raw).arrayBuffer());
-                        if (data.length !== literals) throw new Error('Wrong trial revision');
-                        send(out, Uint8Array.from(head));
-                    }
-                    // Replacements in the early art stream can be longer or
-                    // shorter than the old record. Never buffer that prefix.
-                    const next = written + chunk.length;
-                    if (next > cut + tail) throw new Error('Long trial pack');
-                    while (i < runs.length) {
-                        const [skip, start, length] = runs[i];
-                        const from = start + copied;
-                        if (start >= cut || from >= next) break;
-                        if (from < written || start + length > cut) throw new Error('Invalid forward span');
-                        if (!copied) insert(out, skip);
-                        const take = Math.min(length - copied, next - from);
-                        send(out, chunk.subarray(from - written, from - written + take));
-                        copied += take;
-                        if (copied !== length) break;
-                        copied = 0;
-                        i++;
-                    }
-                    if (next > cut) kept.set(chunk.subarray(Math.max(0, cut - written)), Math.max(0, written - cut));
-                    written = next;
-                },
-                flush(out) {
-                    if (written !== cut + tail || copied) throw new Error('Short trial pack');
-                    for (; i < runs.length; i++) {
-                        const [skip, start, length] = runs[i];
-                        if (start < cut || start + length > written) throw new Error('Invalid tail span');
-                        insert(out, skip);
-                        send(out, kept.subarray(start - cut, start - cut + length));
-                    }
-                    if (pos > literals) throw new Error('Invalid literal count');
-                    send(out, data.subarray(pos));
-                    if (sent !== size) throw new Error('Invalid trial map');
-                }
-            }));
-        }
-        return new Response(stream, {headers:{'Content-Type':mime,'Content-Length':String(size)}});
-    }
-    function loadFetch(file, tracker, fileSize, raw, slots, attempts) {
+const resources = {"index.wasm":[["../089172/wasm-114e315a8a0327e1.bin"],32764931,"application/wasm"],"index.pck":[["../089198/pck-5371e2e82dac7e9b.bin","../089172/pck-5a8d7793f005e9d9.bin","../089172/pck-8e3cb9527e70561d.bin","../089172/pck-85bbcd60da57b88c.bin","../089198/pck-14572d08c6bb82ef.bin","pck-6e477c0124a5c359.bin"],36567092,"application/octet-stream"]};
+if (!Object.hasOwn(resources,file)) return fetch(file);
+if (typeof DecompressionStream !== 'function') {
+throw new Error('新しいブラウザで開いてください。 / A browser with gzip streaming is required.');
+}
+const [urls, size, mime] = resources[file];
+const pending = slots.length
+? urls.map((url, i) => slots[i] || districtPart(url)) : urls.map(districtPart);
+slots.length = 0;
+let sources;
+try {
+sources = await Promise.all(pending);
+const bad = sources.find(s => !s.ok || !s.body);
+if (bad) throw new Error('Load failed: '+file+' ('+bad.status+')');
+} catch (err) {
+
+
+const results = await Promise.allSettled(pending);
+const stop = results.find(r => r.reason?.name === 'AbortError');
+
+for (const [i, result] of results.entries()) {
+const s = result.value;
+if (!s?.body) continue;
+if (!stop && attempts > 1 && s.ok) slots[i] = s;
+else s.body.cancel().catch(()=>{});
+}
+throw stop?.reason || err;
+}
+const delta = file === 'index.pck' ? sources.pop() : null;
+const readers = sources.map(s => s.body.getReader());
+let at = 0;
+function abort(reason) {
+const rest = readers.slice(at).map(r => r.cancel(reason));
+if (delta && !delta.body.locked) rest.push(delta.body.cancel(reason));
+return Promise.allSettled(rest);
+}
+const compressed = new ReadableStream({
+async pull(controller) {
+try {
+while (at < readers.length) {
+const part = await readers[at].read();
+if (!part.done) { controller.enqueue(part.value); return; }
+at++;
+}
+controller.close();
+} catch (err) {
+await abort(err);
+controller.error(err);
+}
+},
+cancel:abort
+});
+let stream = compressed.pipeThrough(new DecompressionStream('gzip'));
+if (delta) {
+const districtTail = {"head":[71,68,80,67,4,0,0,0,4,0,0,0,7,0,0,0,0,0,0,0,2,0,0,0,112,0,0,0,0,0,0,0,80,203,44,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"cut":30720112,"tail":5369888,"runs":[[0,112,17878976],[5,17879093,156578],[4109,18039749,50269],[15,18090032,1293926],[687498,20075968,93684],[101,20169753,248410],[247,20418410,225],[369,20419004,121],[239,20419364,121],[239,20419724,121],[239,20420084,121],[237,20420442,123],[119,20420684,345],[7,20421036,27447],[239,20448722,241],[351,20449314,121],[239,20449674,121],[239,20450034,121],[239,20450394,121],[237,20450752,123],[120,20450995,352],[7,20451354,61442],[286,20513077,111],[1728,20514898,86],[164,20515165,1096],[496,20516367,367],[542,20517274,111],[2110,20519484,960],[462,20520520,353],[240,20521114,422341],[247,20943702,225],[359,20944286,121],[239,20944646,121],[239,20945006,121],[239,20945366,121],[237,20945724,133],[119,20945976,345],[7,20946328,27437],[239,20974004,241],[361,20974606,121],[239,20974966,121],[239,20975326,121],[239,20975686,121],[237,20976044,123],[120,20976287,352],[7,20976646,273195],[247,21250088,235],[359,21250682,121],[239,21251042,121],[239,21251402,121],[239,21251762,121],[237,21252120,123],[119,21252362,345],[7,21252714,27447],[239,21280400,241],[351,21280992,121],[239,21281352,121],[239,21281712,121],[239,21282072,121],[237,21282430,123],[120,21282673,352],[7,21283032,273656],[247,21556935,225],[359,21557519,121],[239,21557879,121],[239,21558239,121],[239,21558599,121],[237,21558957,123],[119,21559199,355],[7,21559561,27437],[239,21587237,241],[351,21587829,121],[249,21588199,121],[239,21588559,121],[239,21588919,121],[237,21589277,123],[120,21589520,352],[7,21589879,273445],[247,21863571,225],[369,21864165,121],[239,21864525,121],[239,21864885,121],[239,21865245,121],[237,21865603,123],[119,21865845,345],[7,21866197,27447],[239,21893883,241],[351,21894475,121],[239,21894835,121],[239,21895195,121],[239,21895555,121],[237,21895913,123],[120,21896156,352],[7,21896515,273315],[247,22170077,225],[359,22170661,121],[239,22171021,121],[239,22171381,121],[239,22171741,121],[237,22172099,123],[119,22172341,345],[7,22172693,27447],[239,22200379,241],[351,22200971,121],[239,22201331,121],[249,22201701,121],[239,22202061,121],[237,22202419,123],[120,22202662,352],[7,22203021,27485],[12,22230512,724263],[126,22954901,87],[130,22955118,174],[121,22955413,7073],[3307,22965789,199],[2004,22967989,66846],[11389,23046223,9025],[952,23056200,55308],[215,23111723,251],[103,23112077,129],[103,23112309,129],[103,23112541,129],[103,23112773,129],[103,23113005,129],[103,23113237,129],[103,23113469,129],[103,23113701,129],[95,23113925,2011],[215,23116151,241],[103,23116495,129],[103,23116727,129],[103,23116959,129],[103,23117191,129],[103,23117423,129],[103,23117655,129],[101,23117885,131],[101,23118117,131],[93,23118341,2157],[228,23120677,5161],[1211,23126841,123],[433,23127411,111],[1163,23128730,97],[995,23129865,118],[601,23130583,106],[1458,23132008,98],[251,23132362,108],[303,23132767,104],[619,23133508,105],[781,23134444,96],[248,23134796,104],[441,23135365,118],[261,23135705,121],[7426,23139982,119],[211,23140247,28722],[1718,23170686,67166],[151705,23390672,7329440],[0,30720112,107232],[0,30947376,5542],[10,31444768,1749],[51275,30944304,3064],[8,35949056,8466],[20014,31205680,3661],[3,31426560,18204],[4,31719520,8034],[20984,31228354,130],[11002,31239474,4081],[3,31243560,9341],[2206,31255111,3944],[3,31269648,2522],[6,30994400,10436],[12,31029088,7769],[7,31704000,5259],[5,30833344,7721],[7,31053728,1062],[10,31645024,3244],[11700,31381152,3379],[27085,31138176,14138],[6,31599808,3767],[9,31668880,15680],[64992,31609280,5369],[7,31175744,13033],[4871,31198864,6816],[0,31188784,10071],[9,31504256,15130],[6,31036864,10825],[7,31169632,6109],[32035,31730432,13589],[11,31006496,9358],[2,30827344,5988],[12,31648272,7133],[3,31264224,5415],[9,31329152,7344],[0,31595792,4014],[2,31655408,5441],[11215,31559136,8221],[3,31310624,7689],[16679,31362336,9330],[14,31450208,21970],[43854,31392784,5726],[2,31727568,2854],[10,31282896,1838],[2,31417344,9214],[14002,31638560,2729],[7,31528576,2429],[3,31472192,4547],[13,31398512,10846],[2,31476752,2623],[1,31747264,3700],[12,31279312,3578],[10566,31069744,5297],[21759,31519392,9175],[9,31259056,5160],[1304,31384544,8228],[12,31539408,7226],[22822,31409360,7981],[3,31709264,10251],[5,31574784,4521],[20807,31479376,1845],[11,30989552,4840],[8,31121792,5616],[0,35967312,5280],[0,35957536,9776],[0,31075056,7567],[1,31662528,6338],[14,31697760,6240],[4368,31127408,10764],[4,30980112,9436],[4,31220672,2557],[3,31744032,3221],[11,31567360,7411],[13,31336496,6349],[3,31223232,3816],[8,31627264,3831],[9,31684560,13197],[3,31047696,6026],[6,31024960,4128],[0,31342848,10495],[1,31631104,7446],[10,31497328,6920],[3934,31357267,965],[4101,31660864,1649],[15,35939040,10005],[11,30939488,4805],[11,30952928,3228],[4,31750976,521604],[558,32272580,15468],[2,32288048,502648],[4,32790700,3375],[527,32794317,555],[11,32794880,29036],[2068,32823920,2767],[518,32826687,19534],[368,32846304,410],[78,32846762,587],[461,32847513,3447],[227,32850971,9117],[78,32860088,402],[50,32860528,100],[697,32860697,4626],[21,32865323,970],[47,32866324,434],[6,32866760,1166],[2282,32867926,4014],[432,32871940,313],[79,32872374,1823],[1246,32874197,2238],[10,32876435,8432],[175,32884867,412],[23,32885288,2328],[208,32887616,79],[3,32887696,29361],[33,32917057,478],[412,32917535,716],[403,32918463,573],[8,32919040,9232],[20656,32928272,76],[95,32928348,5237],[336,32933616,45267],[1949,32978896,1011],[84,32979907,26785],[476,33006692,3092],[27,33009790,657],[12,33010448,27847],[49,33038295,6213],[223,33044508,47687],[5181,33092208,4952],[49,33097160,5599],[168,33102864,398],[29,33103262,257],[189,33103590,3327],[56,33106946,1344],[333,33108290,2389],[833,33110679,73],[31,33110823,1251],[11,33112074,727],[342,33112801,109],[42,33112910,125],[203,33113035,3308],[20,33116343,354],[40,33116697,2435],[711,33119279,1741],[167,33121020,70],[1206,33121179,406],[37,33121585,109],[18,33121694,838],[327,33122576,16459],[68,33139035,341],[50,33139376,805],[1260,33140181,2082],[259,33142263,247],[13,33142512,159250],[123,33301762,232],[1442,33301994,119],[456,33302166,1104],[12,33303270,1370],[4924,33309306,71],[361,33309377,122],[30,33309499,1154],[464,33310894,99],[5831,33313171,834],[71,33314054,2524],[2,33316578,214],[551,33316986,304],[351,33317290,434],[902,33318368,403],[46,33318796,1979],[300,33321072,140],[41,33321254,91],[200,33321560,107],[551,33321692,173],[41,33321906,206],[13,33322125,182],[59,33322365,161],[1101,33322567,450],[104,33323058,926],[48,33323984,1256],[8696,33325240,1326],[1132,33326566,1818],[141,33328439,123],[167,33328562,719],[2173,33329296,10396],[98,33339692,2706],[773,33342398,325],[458,33342723,1052],[17,33343775,150],[248,33343948,2064],[97,33346016,33139],[507,33379155,83],[15,33379248,5566],[264,33384888,1707],[15,33386608,19342],[151,33405956,926],[403,33407102,199],[86,33407372,158],[33,33407562,109],[179,33407721,992],[14,33408720,42988],[17876,33468512,18356],[1740,33488480,86308],[13500,33587168,4645],[17387,33595504,18938],[17558,33631696,20916],[12828,33658192,57753],[6695,33722160,66728],[3128,33792016,146199],[171305,33941616,4803],[6589,33952912,48195],[6317,34007216,5205],[16539,34024944,2825],[40279,34065568,25603],[11309,34091184,59448],[93080,34222272,7100],[11364,34237936,2476],[8164,34246672,58725],[110475,34406112,41321],[2407,34447440,30328],[38504,34511776,27412],[17948,34555056,37385],[66967,34656160,32460],[52500,34736112,57427],[38061,34827632,4518],[4330,34832160,3498],[161254,34975744,21293],[20947,35017632,90605],[6835,35115104,82891],[3171,35201151,113],[10929,35212160,25597],[88419,35320464,22703],[2801,35345520,3568],[21424,35368448,35270],[13850,35417552,18590],[4370,35440624,72202],[10086,35522720,8035],[4237,35530768,29339],[9445,35569392,17921],[9167,35594976,6066],[26990,35627296,86028],[30164,35733312,61713],[2447,35797024,4596],[33068,35823504,2222],[32642,35840112,18602],[31574,35888784,9024],[4912,35902592,36439],[8985,35977920,374],[15115,35992641,2291],[4144,35998821,777],[46,35999598,435],[132,36000033,429],[49,36000462,730],[39,36001192,2321],[49,36003513,1351],[38,36004864,292],[35,36005156,1396],[423,36006585,795],[40,36007380,1181],[35,36008561,1524],[38,36010085,2546],[38,36012631,1340],[36,36013971,112],[37,36014083,529],[35,36014768,199],[12,36014979,1389]],"literals":2832500};
+const {head, cut, tail, runs, literals} = districtTail;
+const kept = new Uint8Array(tail);
+let written = 0, sent = 0, pos = 0, i = 0, copied = 0, data;
+function send(out, bytes) {
+if (!bytes.length) return;
+sent += bytes.length;
+out.enqueue(bytes);
+}
+function insert(out, count) {
+send(out, data.subarray(pos, pos + count));
+pos += count;
+}
+stream = stream.pipeThrough(new TransformStream({
+async transform(chunk, out) {
+if (!data) {
+const raw = delta.body.pipeThrough(new DecompressionStream('gzip'));
+data = new Uint8Array(await new Response(raw).arrayBuffer());
+if (data.length !== literals) throw new Error('Wrong trial revision');
+send(out, Uint8Array.from(head));
+}
+
+
+const next = written + chunk.length;
+if (next > cut + tail) throw new Error('Long trial pack');
+while (i < runs.length) {
+const [skip, start, length] = runs[i];
+const from = start + copied;
+if (start >= cut || from >= next) break;
+if (from < written || start + length > cut) throw new Error('Invalid forward span');
+if (!copied) insert(out, skip);
+const take = Math.min(length - copied, next - from);
+send(out, chunk.subarray(from - written, from - written + take));
+copied += take;
+if (copied !== length) break;
+copied = 0;
+i++;
+}
+if (next > cut) kept.set(chunk.subarray(Math.max(0, cut - written)), Math.max(0, written - cut));
+written = next;
+},
+flush(out) {
+if (written !== cut + tail || copied) throw new Error('Short trial pack');
+for (; i < runs.length; i++) {
+const [skip, start, length] = runs[i];
+if (start < cut || start + length > written) throw new Error('Invalid tail span');
+insert(out, skip);
+send(out, kept.subarray(start - cut, start - cut + length));
+}
+if (pos > literals) throw new Error('Invalid literal count');
+send(out, data.subarray(pos));
+if (sent !== size) throw new Error('Invalid trial map');
+}
+}));
+}
+return new Response(stream, {headers:{'Content-Type':mime,'Content-Length':String(size)}});
+}
+function loadFetch(file, tracker, fileSize, raw, slots, attempts) {
 		tracker[file] = {
 			total: fileSize || 0,
 			loaded: 0,
@@ -354,248 +354,248 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 	};
 };
 
-/**
- * An object used to configure the Engine instance based on godot export options, and to override those in custom HTML
- * templates if needed.
- *
- * @header Engine configuration
- * @summary The Engine configuration object. This is just a typedef, create it like a regular object, e.g.:
- *
- * ``const MyConfig = { executable: 'godot', unloadAfterInit: false }``
- *
- * @typedef {Object} EngineConfig
- */
+
+
+
+
+
+
+
+
+
+
+
 const EngineConfig = {}; // eslint-disable-line no-unused-vars
 
-/**
- * @struct
- * @constructor
- * @ignore
- */
+
+
+
+
+
 const InternalConfig = function (initConfig) { // eslint-disable-line no-unused-vars
 	const cfg = /** @lends {InternalConfig.prototype} */ {
-		/**
-		 * Whether to unload the engine automatically after the instance is initialized.
-		 *
-		 * @memberof EngineConfig
-		 * @default
-		 * @type {boolean}
-		 */
+
+
+
+
+
+
+
 		unloadAfterInit: true,
-		/**
-		 * The HTML DOM Canvas object to use.
-		 *
-		 * By default, the first canvas element in the document will be used is none is specified.
-		 *
-		 * @memberof EngineConfig
-		 * @default
-		 * @type {?HTMLCanvasElement}
-		 */
+
+
+
+
+
+
+
+
+
 		canvas: null,
-		/**
-		 * The name of the WASM file without the extension. (Set by Godot Editor export process).
-		 *
-		 * @memberof EngineConfig
-		 * @default
-		 * @type {string}
-		 */
+
+
+
+
+
+
+
 		executable: '',
-		/**
-		 * An alternative name for the game pck to load. The executable name is used otherwise.
-		 *
-		 * @memberof EngineConfig
-		 * @default
-		 * @type {?string}
-		 */
+
+
+
+
+
+
+
 		mainPack: null,
-		/**
-		 * Specify a language code to select the proper localization for the game.
-		 *
-		 * The browser locale will be used if none is specified. See complete list of
-		 * :ref:`supported locales <doc_locales>`.
-		 *
-		 * @memberof EngineConfig
-		 * @type {?string}
-		 * @default
-		 */
+
+
+
+
+
+
+
+
+
+
 		locale: null,
-		/**
-		 * The canvas resize policy determines how the canvas should be resized by Godot.
-		 *
-		 * ``0`` means Godot won't do any resizing. This is useful if you want to control the canvas size from
-		 * javascript code in your template.
-		 *
-		 * ``1`` means Godot will resize the canvas on start, and when changing window size via engine functions.
-		 *
-		 * ``2`` means Godot will adapt the canvas size to match the whole browser window.
-		 *
-		 * @memberof EngineConfig
-		 * @type {number}
-		 * @default
-		 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 		canvasResizePolicy: 2,
-		/**
-		 * The arguments to be passed as command line arguments on startup.
-		 *
-		 * See :ref:`command line tutorial <doc_command_line_tutorial>`.
-		 *
-		 * **Note**: :js:meth:`startGame <Engine.prototype.startGame>` will always add the ``--main-pack`` argument.
-		 *
-		 * @memberof EngineConfig
-		 * @type {Array<string>}
-		 * @default
-		 */
+
+
+
+
+
+
+
+
+
+
+
 		args: [],
-		/**
-		 * When enabled, the game canvas will automatically grab the focus when the engine starts.
-		 *
-		 * @memberof EngineConfig
-		 * @type {boolean}
-		 * @default
-		 */
+
+
+
+
+
+
+
 		focusCanvas: true,
-		/**
-		 * When enabled, this will turn on experimental virtual keyboard support on mobile.
-		 *
-		 * @memberof EngineConfig
-		 * @type {boolean}
-		 * @default
-		 */
+
+
+
+
+
+
+
 		experimentalVK: false,
-		/**
-		 * The progressive web app service worker to install.
-		 * @memberof EngineConfig
-		 * @default
-		 * @type {string}
-		 */
+
+
+
+
+
+
 		serviceWorker: '',
-		/**
-		 * @ignore
-		 * @type {Array.<string>}
-		 */
+
+
+
+
 		persistentPaths: ['/userfs'],
-		/**
-		 * @ignore
-		 * @type {boolean}
-		 */
+
+
+
+
 		persistentDrops: false,
-		/**
-		 * @ignore
-		 * @type {Array.<string>}
-		 */
+
+
+
+
 		gdextensionLibs: [],
-		/**
-		 * @ignore
-		 * @type {Array.<string>}
-		 */
+
+
+
+
 		fileSizes: [],
-		/**
-		 * @ignore
-		 * @type {number}
-		 */
+
+
+
+
 		emscriptenPoolSize: 8,
-		/**
-		 * @ignore
-		 * @type {number}
-		 */
+
+
+
+
 		godotPoolSize: 4,
-		/**
-		 * A callback function for handling Godot's ``OS.execute`` calls.
-		 *
-		 * This is for example used in the Web Editor template to switch between project manager and editor, and for running the game.
-		 *
-		 * @callback EngineConfig.onExecute
-		 * @param {string} path The path that Godot's wants executed.
-		 * @param {Array.<string>} args The arguments of the "command" to execute.
-		 */
-		/**
-		 * @ignore
-		 * @type {?function(string, Array.<string>)}
-		 */
+
+
+
+
+
+
+
+
+
+
+
+
+
 		onExecute: null,
-		/**
-		 * A callback function for being notified when the Godot instance quits.
-		 *
-		 * **Note**: This function will not be called if the engine crashes or become unresponsive.
-		 *
-		 * @callback EngineConfig.onExit
-		 * @param {number} status_code The status code returned by Godot on exit.
-		 */
-		/**
-		 * @ignore
-		 * @type {?function(number)}
-		 */
+
+
+
+
+
+
+
+
+
+
+
+
 		onExit: null,
-		/**
-		 * A callback function for displaying download progress.
-		 *
-		 * The function is called once per frame while downloading files, so the usage of ``requestAnimationFrame()``
-		 * is not necessary.
-		 *
-		 * If the callback function receives a total amount of bytes as 0, this means that it is impossible to calculate.
-		 * Possible reasons include:
-		 *
-		 * -  Files are delivered with server-side chunked compression
-		 * -  Files are delivered with server-side compression on Chromium
-		 * -  Not all file downloads have started yet (usually on servers without multi-threading)
-		 *
-		 * @callback EngineConfig.onProgress
-		 * @param {number} current The current amount of downloaded bytes so far.
-		 * @param {number} total The total amount of bytes to be downloaded.
-		 */
-		/**
-		 * @ignore
-		 * @type {?function(number, number)}
-		 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 		onProgress: null,
-		/**
-		 * A callback function for handling the standard output stream. This method should usually only be used in debug pages.
-		 *
-		 * By default, ``console.log()`` is used.
-		 *
-		 * @callback EngineConfig.onPrint
-		 * @param {...*} [var_args] A variadic number of arguments to be printed.
-		 */
-		/**
-		 * @ignore
-		 * @type {?function(...*)}
-		 */
+
+
+
+
+
+
+
+
+
+
+
+
 		onPrint: function () {
 			console.log.apply(console, Array.from(arguments)); // eslint-disable-line no-console
 		},
-		/**
-		 * A callback function for handling the standard error stream. This method should usually only be used in debug pages.
-		 *
-		 * By default, ``console.error()`` is used.
-		 *
-		 * @callback EngineConfig.onPrintError
-		 * @param {...*} [var_args] A variadic number of arguments to be printed as errors.
-		*/
-		/**
-		 * @ignore
-		 * @type {?function(...*)}
-		 */
+
+
+
+
+
+
+
+
+
+
+
+
 		onPrintError: function (var_args) {
 			console.error.apply(console, Array.from(arguments)); // eslint-disable-line no-console
 		},
 	};
 
-	/**
-	 * @ignore
-	 * @struct
-	 * @constructor
-	 * @param {EngineConfig} opts
-	 */
+
+
+
+
+
+
 	function Config(opts) {
 		this.update(opts);
 	}
 
 	Config.prototype = cfg;
 
-	/**
-	 * @ignore
-	 * @param {EngineConfig} opts
-	 */
+
+
+
+
 	Config.prototype.update = function (opts) {
 		const config = opts || {};
 		// NOTE: We must explicitly pass the default, accessing it via
@@ -632,11 +632,11 @@ const InternalConfig = function (initConfig) { // eslint-disable-line no-unused-
 		this.onExit = parse('onExit', this.onExit);
 	};
 
-	/**
-	 * @ignore
-	 * @param {string} loadPath
-	 * @param {Response} response
-	 */
+
+
+
+
+
 	Config.prototype.getModuleConfig = function (loadPath, response, reject) {
 		let r = response;
 		const gdext = this.gdextensionLibs;
@@ -682,10 +682,10 @@ const InternalConfig = function (initConfig) { // eslint-disable-line no-unused-
 		};
 	};
 
-	/**
-	 * @ignore
-	 * @param {function()} cleanup
-	 */
+
+
+
+
 	Config.prototype.getGodotConfig = function (cleanup) {
 		// Try to find a canvas
 		if (!(this.canvas instanceof HTMLCanvasElement)) {
@@ -733,16 +733,16 @@ const InternalConfig = function (initConfig) { // eslint-disable-line no-unused-
 	return new Config(initConfig);
 };
 
-/**
- * Projects exported for the Web expose the :js:class:`Engine` class to the JavaScript environment, that allows
- * fine control over the engine's start-up process.
- *
- * This API is built in an asynchronous manner and requires basic understanding
- * of `Promises <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises>`__.
- *
- * @module Engine
- * @header Web export JavaScript reference
- */
+
+
+
+
+
+
+
+
+
+
 const Engine = (function () {
 	const preloader = new Preloader();
 
@@ -750,31 +750,31 @@ const Engine = (function () {
 	let loadPath = '';
 	let initPromise = null;
 
-	/**
-	 * @classdesc The ``Engine`` class provides methods for loading and starting exported projects on the Web. For default export
-	 * settings, this is already part of the exported HTML page. To understand practical use of the ``Engine`` class,
-	 * see :ref:`Custom HTML page for Web export <doc_customizing_html5_shell>`.
-	 *
-	 * @description Create a new Engine instance with the given configuration.
-	 *
-	 * @global
-	 * @constructor
-	 * @param {EngineConfig} initConfig The initial config for this instance.
-	 */
+
+
+
+
+
+
+
+
+
+
+
 	function Engine(initConfig) { // eslint-disable-line no-shadow
 		this.config = new InternalConfig(initConfig);
 		this.rtenv = null;
 	}
 
-	/**
-	 * Load the engine from the specified base path.
-	 *
-	 * @param {string} basePath Base path of the engine to load.
-	 * @param {number=} [size=0] The file size if known.
-	 * @returns {Promise} A Promise that resolves once the engine is loaded.
-	 *
-	 * @function Engine.load
-	 */
+
+
+
+
+
+
+
+
+
 	Engine.load = function (basePath, size) {
 		if (loadPromise == null) {
 			loadPath = basePath;
@@ -784,31 +784,31 @@ const Engine = (function () {
 		return loadPromise;
 	};
 
-	/**
-	 * Unload the engine to free memory.
-	 *
-	 * This method will be called automatically depending on the configuration. See :js:attr:`unloadAfterInit`.
-	 *
-	 * @function Engine.unload
-	 */
+
+
+
+
+
+
+
 	Engine.unload = function () {
 		loadPromise = null;
 	};
 
-	/**
-	 * Safe Engine constructor, creates a new prototype for every new instance to avoid prototype pollution.
-	 * @ignore
-	 * @constructor
-	 */
+
+
+
+
+
 	function SafeEngine(initConfig) {
 		const proto = /** @lends Engine.prototype */ {
-			/**
-			 * Initialize the engine instance. Optionally, pass the base path to the engine to load it,
-			 * if it hasn't been loaded yet. See :js:meth:`Engine.load`.
-			 *
-			 * @param {string=} basePath Base path of the engine to load.
-			 * @return {Promise} A ``Promise`` that resolves once the engine is loaded and initialized.
-			 */
+
+
+
+
+
+
+
 			init: function (basePath) {
 				if (initPromise) {
 					return initPromise;
@@ -846,38 +846,38 @@ const Engine = (function () {
 				return initPromise;
 			},
 
-			/**
-			 * Load a file so it is available in the instance's file system once it runs. Must be called **before** starting the
-			 * instance.
-			 *
-			 * If not provided, the ``path`` is derived from the URL of the loaded file.
-			 *
-			 * @param {string|ArrayBuffer} file The file to preload.
-			 *
-			 * If a ``string`` the file will be loaded from that path.
-			 *
-			 * If an ``ArrayBuffer`` or a view on one, the buffer will used as the content of the file.
-			 *
-			 * @param {string=} path Path by which the file will be accessible. Required, if ``file`` is not a string.
-			 *
-			 * @returns {Promise} A Promise that resolves once the file is loaded.
-			 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 			preloadFile: function (file, path) {
 				return preloader.preload(file, path, this.config.fileSizes[file]);
 			},
 
-			/**
-			 * Start the engine instance using the given override configuration (if any).
-			 * :js:meth:`startGame <Engine.prototype.startGame>` can be used in typical cases instead.
-			 *
-			 * This will initialize the instance if it is not initialized. For manual initialization, see :js:meth:`init <Engine.prototype.init>`.
-			 * The engine must be loaded beforehand.
-			 *
-			 * Fails if a canvas cannot be found on the page, or not specified in the configuration.
-			 *
-			 * @param {EngineConfig} override An optional configuration override.
-			 * @return {Promise} Promise that resolves once the engine started.
-			 */
+
+
+
+
+
+
+
+
+
+
+
+
 			start: function (override) {
 				this.config.update(override);
 				const me = this;
@@ -915,19 +915,19 @@ const Engine = (function () {
 				});
 			},
 
-			/**
-			 * Start the game instance using the given configuration override (if any).
-			 *
-			 * This will initialize the instance if it is not initialized. For manual initialization, see :js:meth:`init <Engine.prototype.init>`.
-			 *
-			 * This will load the engine if it is not loaded, and preload the main pck.
-			 *
-			 * This method expects the initial config (or the override) to have both the :js:attr:`executable` and :js:attr:`mainPack`
-			 * properties set (normally done by the editor during export).
-			 *
-			 * @param {EngineConfig} override An optional configuration override.
-			 * @return {Promise} Promise that resolves once the game started.
-			 */
+
+
+
+
+
+
+
+
+
+
+
+
+
 			startGame: function (override) {
 				this.config.update(override);
 				// Add main-pack argument.
@@ -944,12 +944,12 @@ const Engine = (function () {
 				});
 			},
 
-			/**
-			 * Create a file at the specified ``path`` with the passed as ``buffer`` in the instance's file system.
-			 *
-			 * @param {string} path The location where the file will be created.
-			 * @param {ArrayBuffer} buffer The content of the file.
-			 */
+
+
+
+
+
+
 			copyToFS: function (path, buffer) {
 				if (this.rtenv == null) {
 					throw new Error('Engine must be inited before copying files');
@@ -957,23 +957,23 @@ const Engine = (function () {
 				this.rtenv['copyToFS'](path, buffer);
 			},
 
-			/**
-			 * Request that the current instance quit.
-			 *
-			 * This is akin the user pressing the close button in the window manager, and will
-			 * have no effect if the engine has crashed, or is stuck in a loop.
-			 *
-			 */
+
+
+
+
+
+
+
 			requestQuit: function () {
 				if (this.rtenv) {
 					this.rtenv['request_quit']();
 				}
 			},
 
-			/**
-			 * Install the progressive-web app service worker.
-			 * @returns {Promise} The service worker registration promise.
-			 */
+
+
+
+
 			installServiceWorker: function () {
 				if (this.config.serviceWorker && 'serviceWorker' in navigator) {
 					try {
