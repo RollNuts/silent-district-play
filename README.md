@@ -1,6 +1,6 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930al&lang=ja&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930al&lang=ja&pad=1&lite=1)　／　[PC で遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930al&lang=ja)　／　[Play in English](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930al&lang=en)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930ap&lang=ja&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930ap&lang=ja&pad=1&lite=1)　／　[PC で遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930ap&lang=ja)　／　[Play in English](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930ap&lang=en)**
 
 > 二つの鐘を鳴らして、始発に乗ろう。ドローンの七枚の装甲が、帰りの駅で君の旅を演奏する。
 
@@ -9,11 +9,16 @@
 光の点滅とカメラの揺れがあります。表題で F を押すと揺れを減らせます。  
 Flashing lights and camera motion. Press F at the title to reduce motion.
 
-**[ティアの一走を見る](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930al&lang=ja&watch=first)　／　[Watch the run](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930al&lang=en&watch=first)**
+**[ティアの一走を見る](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930ap&lang=ja&watch=first)　／　[Watch the run](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930ap&lang=en&watch=first)**
 
 西の宝箱から、空の七つの輪、時守、列車の屋根まで。およそ2分19秒。ゲーム本体が決まったキー入力で一走します。気になった技で一時停止すると、そのとき押していたキーが光ります。「自分で遊ぶ」で表題へ。再生中の成績は残りません。
 
 Watch a fixed keyboard performance in the game, from the western chest to the rooftop. Pause to see the held keys, then pick **Play now** for your own run. The replay leaves your records untouched.
+
+**この旅に、自分の一音を重ねる**　／　**Leave your answer in the other bell**
+
+[実演の西の切符 HWZ8 に東から応える](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930ap&lang=ja&pad=1#duet=HWZ8)　／　[Answer the replay from the east](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930ap&lang=en#duet=HWZ8)  
+[タッチ操作で走った東の切符 ECNZ に西から応える](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930ap&lang=ja&pad=1#duet=ECNZ)　／　[Answer a touch run from the west](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930ap&lang=en#duet=ECNZ)
 
 **どちらの鐘へ飛ぶ？**　左手で走り、右手で斬撃を長押し。PCなら **A か D と J**。翼が開いたら斬撃を離す。鐘を通り過ぎる前に跳躍（K）を長押しして、金で離す。目の前の鐘なら、走る指を離しても狙えます。鐘で引き返すと最短ルート。そのまま奥へ走ると宝箱があります。鐘を鳴らした後、武器名を長押ししても向かえます。一度だけ剣を選べます。
 
@@ -32,7 +37,7 @@ Watch a fixed keyboard performance in the game, from the western chest to the ro
 
 ### 天燕　／　Dawnwing
 
-**[列車戦から始める](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930al&lang=ja&pad=1&chapter=dawnwing)　／　[Start on the roof](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930al&lang=en&chapter=dawnwing)**
+**[列車戦から始める](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930ap&lang=ja&pad=1&chapter=dawnwing)　／　[Start on the roof](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930ap&lang=en&chapter=dawnwing)**
 
 街で拾った刀を持って、始発の屋根へ。光の真下に移動して斬撃を長押し。届かなければ移動の指を離して回避。白い波は斬り返し、青い波は跳び越そう。表題の「天燕」か **Y** からでも遊べます。
 
@@ -48,7 +53,7 @@ Score 1,800 extra points once per flock. Leap and cut two targets at once with T
 
 ### 旅を重ねる　／　Play a duet
 
-[西の切符 EAGW に応える](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930al&lang=ja&pad=1#duet=EAGW)　／　[Answer a ticket from the west](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930al&lang=en#duet=EAGW)
+[西の切符 EAGW に応える](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930ap&lang=ja&pad=1#duet=EAGW)　／　[Answer a ticket from the west](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930ap&lang=en#duet=EAGW)
 
 「試聴」で、光輪を逃した一、三、五枚目が休むのを聴いてみてください。今度は東から出発。始発に乗ると、西の旅が半拍遅れて返ってきます。最後の音だけは同時に。どちらのリンクからも一人で始められます。
 
