@@ -1,6 +1,6 @@
 # 無音街区　夜明けの始発　／　Silent District
 
-**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930v&lang=ja&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930v&lang=ja&pad=1&lite=1)　／　[PC で遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930v&lang=ja)　／　[Play in English](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930v&lang=en)**
+**[スマホで遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930w&lang=ja&pad=1)　／　[軽量版](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930w&lang=ja&pad=1&lite=1)　／　[PC で遊ぶ](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930w&lang=ja)　／　[Play in English](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930w&lang=en)**
 
 > 二つの鐘を鳴らして、始発に乗ろう。ドローンの七枚の装甲が、帰りの駅で君の旅を演奏する。
 
@@ -9,7 +9,7 @@
 光の点滅とカメラの揺れがあります。表題で F を押すと揺れを減らせます。  
 Flashing lights and camera motion. Press F at the title to reduce motion.
 
-**どちらの鐘へ飛ぶ？**　左手で走り、右手で斬撃を長押し。PCなら **A か D と J**。翼が開いたら斬撃を離す。鐘を通り過ぎる前に跳躍（K）を長押しして、金で離す。目の前の鐘なら、走る指を離しても狙えます。鐘で引き返すと最短ルート。そのまま奥へ走れば、一度だけ剣を持ち替えられます。
+**どちらの鐘へ飛ぶ？**　左手で走り、右手で斬撃を長押し。PCなら **A か D と J**。翼が開いたら斬撃を離す。鐘を通り過ぎる前に跳躍（K）を長押しして、金で離す。目の前の鐘なら、走る指を離しても狙えます。鐘で引き返すと最短ルート。そのまま奥へ走ると宝箱があります。鐘を鳴らした後、武器名を長押ししても向かえます。一度だけ剣を選べます。
 
 | 寄り道 | 戦い方 | 空で狙う輪 |
 | --- | --- | --- |
@@ -18,13 +18,15 @@ Flashing lights and camera motion. Press F at the title to reduce motion.
 
 両方の鐘を鳴らしたら、路面の矢印をたどって中央の光へ。分かれ道で西の鳴海なら金、東の鈴羽なら銀の輪を狙います。輪をタップするか、A か D と Space で旋回。空を抜けたら、手を離して相手を見る。時守には **白なら斬撃、金なら回避** を合図ごとに一度だけ。三つの音を返したら、最後の星落としへ。
 
-**English**　Run left or right and hold Cut (A or D + J). Ring both bells. Take a detour past one bell for Bellwing in the east or Tide in the west. Follow the brass arrows to the lift. Tap a ring to bank, or use A or D with Space. Take gold with Tide, silver with Bellwing. At the clock, release your buttons. Tap J on white or Space on gold. Return three notes, then hold and release K to finish. Press J on the results screen to hear your route. The seven plates of the drone play your sky notes. Miss a ring and you get a rest.
+**English**　Run left or right and hold Cut (A or D + J). Ring both bells. Take a detour past one bell for Bellwing in the east or Tide in the west. Follow the brass arrows to the lift. Tap a ring to bank, or use A or D with Space. Take gold with Tide, silver with Bellwing. At the clock, release your buttons. Tap J on white or Space on gold. Return three notes, then hold and release K to finish. Press J on the results screen to hear your route. The drone’s seven plates play your sky notes. A heron can steal a missed note. Cut on white to win it back.
 
-**始発に乗ったら**　結果画面の「聴く」か **J** で、切符の曲を再生。くぐった光輪に合わせて、消音ドローンの装甲が一枚ずつ開きます。取り逃した音は休符。もう一度、反対の鐘から始めて重奏を聴いてみてください。
+**始発に乗ったら**　結果画面の「聴く」か **J** で、切符の曲を再生。くぐった光輪に合わせて、消音ドローンの装甲が一枚ずつ開きます。取り逃した音は休符。宵鷺が一音を持ち去ったら、白く光った瞬間に斬って取り返せます。
+
+**切符を裏返すと**　表の花びらは鐘・空路・調和の達成数。裏の星は実際に鳴る音で、空の輪は休符です。
 
 ### 天燕　／　Dawnwing
 
-**[列車戦から始める](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930v&lang=ja&pad=1&chapter=dawnwing)　／　[Start on the roof](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930v&lang=en&chapter=dawnwing)**
+**[列車戦から始める](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930w&lang=ja&pad=1&chapter=dawnwing)　／　[Start on the roof](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930w&lang=en&chapter=dawnwing)**
 
 街で拾った刀を持って、始発の屋根へ。光の真下に移動して斬撃を長押し。届かなければ移動の指を離して回避。白い波は斬り返し、青い波は跳び越そう。表題の「天燕」か **Y** からでも遊べます。
 
@@ -40,7 +42,7 @@ Score 1,800 extra points once per flock. Leap and cut two targets at once with T
 
 ### 旅を重ねる　／　Play a duet
 
-[西の切符 EAGW に応える](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930v&lang=ja&pad=1#duet=EAGW)　／　[Answer a ticket from the west](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930v&lang=en#duet=EAGW)
+[西の切符 EAGW に応える](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930w&lang=ja&pad=1#duet=EAGW)　／　[Answer a ticket from the west](https://rollnuts.github.io/silent-district-play/first-train/0930/?v=0930w&lang=en#duet=EAGW)
 
 「試聴」で、光輪を逃した一、三、五枚目が休むのを聴いてみてください。今度は東から出発。始発に乗ると、西の旅が半拍遅れて返ってきます。最後の音だけは同時に。どちらのリンクからも一人で始められます。
 
