@@ -27,13 +27,14 @@ body{display:grid;place-items:center;height:var(--view-h);padding:var(--top) var
 
 #loading{position:fixed;inset:0;height:var(--view-h);padding:var(--top) var(--right) var(--bottom) var(--left);
 display:flex;overflow:auto;text-align:center;isolation:isolate;
+scroll-padding-block:calc(var(--top) + .5rem) calc(var(--bottom) + .5rem);
 background:radial-gradient(ellipse 55% 72% at 50% 42%,#1b405e,transparent 82%),
 linear-gradient(#030e19,#0a2236 47%,#3d556c 73%,#102334 90%)}
 #loading::after{content:"";position:absolute;inset:0;z-index:-1;
 background:radial-gradient(ellipse 53% 95% at 50% 91%,#061422 20%,#071729f2 51%,transparent 80%),
 linear-gradient(transparent 67%,#040a1b36 78%,#04111eef)}
 #stars,#night{position:absolute;inset:0;z-index:-2;width:100%;height:100%;pointer-events:none}
-main{position:relative;margin:auto;width:min(93%,55rem);padding:.6rem 0;overflow-wrap:anywhere;
+main{position:relative;margin:auto;min-width:0;width:min(93%,55rem);padding:.6rem 0;overflow-wrap:anywhere;
 text-shadow:0 2px 5px #05172b,0 0 12px #041326}
 h1{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%)}
 #engraving{display:block;width:min(65%,47vmin,26rem);margin:.3rem auto .38rem}
@@ -302,14 +303,14 @@ color:#b5cddd;text-decoration:none}
 @keyframes crest-wave{0%,13%,48%,100%{transform:none}29%{transform:translateY(-8px)}}
 @keyframes wing-return{0%,56%,91%,100%{opacity:.32}68%,78%{opacity:1}}
 @keyframes edge-light{0%{opacity:.37;transform:scaleX(.55)}39%{opacity:1}100%{opacity:.71}}
-#station{display:flex;gap:.85rem;align-items:baseline;justify-content:center;padding:clamp(.35rem,1.75vmin,1rem) 0 .1rem}
-#effects{color:#ffe1ae;font:clamp(.77rem,1.75vmin,.94rem)/1.45 system-ui,sans-serif;
-margin:.45rem auto 0;text-shadow:0 1px 4px #021226,0 0 7px #021226}
+#station{display:flex;gap:.6rem;align-items:baseline;justify-content:center;padding:clamp(.35rem,1.75vmin,1rem) 0 .1rem}
+#effects{color:#ffe1ae;font:clamp(.875rem,1.75vmin,.94rem)/1.35 system-ui,sans-serif;
+margin:.45rem auto 0;text-wrap:balance;text-shadow:0 1px 4px #021226,0 0 7px #021226}
 @media(max-height:460px){#effects{margin-top:.1rem}}
-#note{font-size:clamp(.76rem,1.93vmin,1rem);color:#d9eaff;line-height:1.5;white-space:pre-line}
-#percent{font:normal .78rem ui-monospace,monospace;color:#f8d795;letter-spacing:.12em}
-#loading:has(#retry:not([hidden])) #directions{display:none}
-#loading:has(#retry:not([hidden])) #station{background:radial-gradient(ellipse,#071625f0 48%,transparent)}
+#note{min-width:0;font-size:clamp(.9375rem,1.93vmin,1rem);color:#e8f5ff;line-height:1.4;
+white-space:pre-line;text-wrap:balance;line-break:strict}
+#percent{flex:none;white-space:nowrap;font:normal .9375rem ui-monospace,monospace;color:#f8d795}
+#percent:empty{display:none}
 @media(max-aspect-ratio:11/10){
 #loading::after{background:linear-gradient(transparent 19%,#071625df 50%,#071625ee 68%,#061626e0 76%,transparent 92%,#041223b0)}
 #night{top:auto;height:auto;aspect-ratio:16/9}
@@ -338,47 +339,80 @@ main{padding-bottom:max(.55rem,min(11vh,calc(54vh - 16rem)))}
 #directions svg{margin-bottom:.14rem}
 #carrier{width:min(60%,53vmin)}
 #engraving{width:min(50%,45vmin);margin:.1rem auto}
-#signal{margin:.75vh auto 1.2vh}
-#directions span{line-height:1.35}
-#directions b{font-size:clamp(.76rem,3.4vmin,1rem)}
+#signal{margin:.55vh auto;height:clamp(15px,4.1vmin,21px)}
+#directions span{font-size:.875rem;line-height:1.32}
+#directions b{font-size:clamp(.875rem,3.95vmin,1rem);line-height:1.35}
+#directions b:lang(en){letter-spacing:0}
 #service{margin-top:3.45vmin}
 #station{padding-top:.42rem}
 }
 @media(max-height:365px){main{padding:.2rem 0}#signal{height:1.2rem;margin:.1rem auto}#carrier{width:44vmin}small{display:none}#engraving{width:43vmin}}
-@media(max-height:287px){#signal{visibility:hidden;height:.42rem}#carrier{width:32vmin}#station{padding-top:.25rem}#directions svg{width:64px;height:24px}}
+@media(max-height:325px){
+#signal{visibility:hidden;height:.34rem;margin:0 auto}
+#carrier{width:min(44vmin,7.5rem)}
+#station{padding-top:.25rem}
+#directions svg{width:64px;height:24px}
+}
+@media(max-height:305px){.word{display:none}#engraving{width:38vmin}}
+@media(orientation:portrait) and (max-height:570px){
+#carrier{width:min(75%,30vh)}
+#engraving{width:min(70%,29vh);margin:.15rem auto}
+#signal{margin:.5vh auto}
+#directions{gap:1vh}
+}
+
+
+#loading:is([data-waiting],:has(#retry:not([hidden])))::after{
+background:radial-gradient(ellipse 68% 65% at 50% 55%,#041326fa 24%,#06172ad9 62%,#04122254)}
+#loading:has(#retry:not([hidden])) :is(#directions,#carrier,#signal){display:none}
+#loading:has(#retry:not([hidden])) #station{margin:.4rem auto 0;max-width:38rem}
+#loading:has(#retry:not([hidden])) #note{font-size:1rem;line-height:1.5}
+#loading:has(#retry:not([hidden])) #note::first-line{color:#fff1cd;font-weight:600}
 
 #loading[data-waiting] :is(#directions,#service,#percent){display:none}
-#loading[data-waiting] #station{padding:.3rem 0 .45rem}
-#loading[data-waiting] #note{color:#fff1cd;font-size:clamp(1rem,2.7vmin,1.38rem);letter-spacing:.055em;text-wrap:balance}
-#other-trip{margin:0 auto;width:min(100%,38rem);font:clamp(.85rem,1.95vmin,1rem)/1.65 DistrictUI,system-ui,sans-serif;
-text-wrap:balance;color:#dae9f5}
+#loading[data-waiting] #station{padding:.3rem 0 .35rem}
+#loading[data-waiting] #note{color:#fff1cd;font-size:clamp(1.0625rem,5.4vmin,1.38rem);font-weight:600;line-height:1.32}
+#other-trip{margin:0 auto;width:min(100%,38rem);font:1rem/1.45 DistrictUI,system-ui,sans-serif;
+text-wrap:balance;line-break:strict;color:#e2f1fc}
 #other-trip p{margin:0}
 #loading[data-waiting] #effects{width:fit-content;max-width:100%;padding:.45rem .6rem 0;
 margin:.75rem auto 0;border-top:1px solid #f8cf8f4d;text-wrap:balance}
 @media(max-height:390px){#loading[data-waiting] #effects{margin-top:.48rem;padding-top:.36rem}}
-#one-trip{position:relative;appearance:none;cursor:pointer;min-height:48px;padding:.55rem 2.2rem;
-color:#fff1d5;letter-spacing:.075em;background:linear-gradient(106deg,#133e50dd,#101f38f7);
+#one-trip{position:relative;appearance:none;cursor:pointer;min-height:52px;min-width:min(100%,15rem);padding:.55rem 2rem;
+color:#fff1d5;background:linear-gradient(106deg,#133e50dd,#101f38f7);
 border:1px solid #ecc993;box-shadow:0 0 0 3px #0d2034 inset,0 0 0 4px #e4ca835e inset;
-margin:clamp(.85rem,3.3vmin,1.6rem) auto .6rem;font:inherit;touch-action:manipulation}
+margin:clamp(.85rem,3.3vmin,1.6rem) auto .6rem}
+#one-trip:lang(ja){letter-spacing:.075em}
 #one-trip::before,#one-trip::after{content:"";position:absolute;top:calc(50% - 3px);width:6px;height:6px;
 transform:rotate(45deg);background:#ffd78e;box-shadow:0 0 9px #f4c87692}
 #one-trip::before{left:1rem}
 #one-trip::after{right:1rem}
 #one-trip:hover{background-color:#64bacc}
 #one-trip:focus-visible{outline:2px solid #9dfaff;outline-offset:4px}
-#one-trip-note{font-size:clamp(.79rem,1.73vmin,.92rem);color:#bbcfe3}
-@media(orientation:landscape) and (max-height:540px){
-#loading[data-waiting] :is(small,.word,#carrier){display:none}
-#loading[data-waiting] #signal{height:1.5rem;margin:.4rem auto}
-#loading[data-waiting] #engraving{width:min(42vmin,12rem)}
-#loading[data-waiting] main{padding-block:.45rem}
-#one-trip{margin:.65rem auto .3rem}
+#one-trip-note{font-size:.9375rem;color:#d4e5f6}
+#retry{min-height:44px;min-width:min(100%,11rem);margin:.7rem 0 .25rem;padding:.75rem 1rem;
+border:1px solid #bcefff;border-radius:3px;background:#143553;color:#effdff;cursor:pointer}
+#one-trip,#retry{max-width:100%;font:600 1.125rem/1.32 DistrictUI,system-ui,sans-serif;
+text-wrap:balance;overflow-wrap:anywhere;touch-action:manipulation}
+@media(max-height:640px){#loading[data-waiting] #carrier{max-width:35vmin}}
+@media(orientation:landscape) and (max-height:540px),(orientation:portrait) and (max-height:640px){
+#loading:is([data-waiting],:has(#retry:not([hidden]))) :is(small,.word,#carrier){display:none}
+#loading[data-waiting] #signal{height:1.25rem;margin:.3rem auto}
+#loading:is([data-waiting],:has(#retry:not([hidden]))) #engraving{width:min(42vmin,12rem)}
+#loading:is([data-waiting],:has(#retry:not([hidden]))) main{padding-block:.5rem}
+#one-trip{margin:.7rem auto .45rem}
 }
-@media(max-height:320px){
+@media(max-height:345px){
 #loading[data-waiting] #signal{display:none}
 #loading[data-waiting] #engraving{margin-bottom:.4rem}
 }
-#retry{min-height:44px;min-width:9rem;margin:.7rem 0 .25rem;padding:.5rem 1.5rem;font:inherit;border:1px solid #bcefff;border-radius:3px;background:#143553;color:#effdff;cursor:pointer;touch-action:manipulation}
+@media(max-height:305px){
+#loading[data-waiting] main{padding-block:.2rem}
+#loading[data-waiting] #effects{margin-top:.3rem;padding-top:.25rem}
+}
+@media(max-height:265px){
+#loading:is([data-waiting],:has(#retry:not([hidden]))) #engraving{display:none}
+}
 #retry:hover{background:#275575}
 #retry:focus-visible{outline:2px solid #ffda9d;outline-offset:4px}
 #rotate{display:none;position:fixed;pointer-events:none;bottom:calc(var(--bottom) + var(--safe-h) * .08);width:var(--safe-w);text-align:center;font-size:.87rem;color:#b9dfef}
@@ -4499,9 +4533,9 @@ button.setAttribute('aria-label',text('読み込み中に試し斬り', 'Practis
 reset();
 })();
 </script>
-<script src="engine-7104d3e6ceecacbe.js"></script>
+<script src="engine-0538650e83fac871.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36485860,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36493044,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -4790,7 +4824,7 @@ typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
 typeof AbortController !== 'function') return;
 districtController = new AbortController();
 if (navigator.connection?.saveData) return;
-for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-80f639081145a22c.bin"]) {
+for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-a6fd6d53a5be630a.bin"]) {
 const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
 
 request.catch(()=>{});
