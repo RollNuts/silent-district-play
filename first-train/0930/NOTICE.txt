@@ -7,6 +7,8 @@ Development assisted by Codex. No raw reference images or source GLBs are includ
 The licenses below apply to their respective components.
 
 Noto Sans JP, subset for this game
+(c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+
 Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -103,6 +105,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 Noto Serif JP, subset for this game
+(c) 2017-2024 Adobe (http://www.adobe.com/).
+
 Copyright 2012 Google Inc. All Rights Reserved.
 
 This Font Software is licensed under the SIL Open Font License,
