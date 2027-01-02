@@ -2795,6 +2795,7 @@ const strokes=duel && state==='result' ? Number(guide.split('/')[1]) : count;
 const answered=drawClock(guide,state==='play' && (duel || (line==='train' && leg===2)),jp,duel?'':beat);
 if(answered!==null && answered<3 && message && (beat==='white'||beat==='gold'))tip.dataset.hand=beat;
 else delete tip.dataset.hand;
+tip.toggleAttribute('data-trip-hand',!!tip.dataset.hand && !duel);
 const starfall=answered===3 && line==='train' && beat==='starfall';
 card.toggleAttribute('data-starfall',starfall);
 const swift=state==='play' && line==='swift';
@@ -3559,9 +3560,14 @@ if(!(r.height>0 && e.clientX>=r.left && e.clientX<r.right &&
 e.clientY>=r.top-extra && e.clientY<r.bottom+extra)) return false;
 e.preventDefault();
 const silver=tip.dataset.hand==='white';
-if(reply!==(silver?2:-2) || e.button!==0 || spent || contact!==null ||
-held.has('attack') || held.has('evade') || held.has('jump'))return true;
+if(reply!==(silver?2:-2) || e.button!==0 || spent || contact!==null || answer)return true;
 const [el,key]=controls[silver?1:2];
+
+
+const other=held.has(silver?'evade':'attack');
+if(held.has(key) || (other && held.has('jump')))return true;
+if((other || held.has('jump')) && (!tip.hasAttribute('data-trip-hand') ||
+e.pointerType!=='touch' || [...held.values()].includes(e.pointerId)))return true;
 spent=true;
 answer={el,key};
 claim(el,key,e.pointerId);
@@ -4546,9 +4552,9 @@ button.setAttribute('aria-label',text('読み込み中に試し斬り', 'Practis
 reset();
 })();
 </script>
-<script src="engine-e8c2ab89e0870198.js"></script>
+<script src="engine-989708eca77c8122.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36516992,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36517712,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -4837,7 +4843,7 @@ typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
 typeof AbortController !== 'function') return;
 districtController = new AbortController();
 if (navigator.connection?.saveData) return;
-for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-cf9a44762475b33f.bin"]) {
+for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-1d36aecb9a644851.bin"]) {
 const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
 
 request.catch(()=>{});
