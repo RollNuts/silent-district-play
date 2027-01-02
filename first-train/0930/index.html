@@ -1170,6 +1170,81 @@ animation:staff-ring .76s ease-out both}
 #boarding[data-guide="aligned"] #wind-lock{display:inline}
 #boarding[data-guide="aligned"] #board-tip{color:#ffe2a1}
 
+
+
+:root{
+--booth:clamp(50px,10vh,74px);
+--cinema-h:min(calc(var(--safe-h) - var(--booth)),calc(var(--safe-w)*.75));
+--cinema-w:min(var(--safe-w),calc(var(--cinema-h)*20/9))}
+#canvas[data-seat]{width:var(--cinema-w);height:var(--cinema-h);transform:translateY(calc(var(--booth)*-.5));cursor:pointer}
+body:has(#canvas[data-seat]) #rotate,#screening[hidden]{display:none}
+#screening{
+position:fixed;left:calc(var(--left) + (var(--safe-w) - var(--cinema-w))*.5);
+top:calc(var(--top) + (var(--safe-h) + var(--cinema-h) - var(--booth))*.5);
+width:var(--cinema-w);height:var(--booth);container-type:inline-size;
+background:linear-gradient(105deg,#0e283e,#091327 65%,#112b40);user-select:none;
+color:#e7eef2;font-size:clamp(12px,1.5vw,16px);font-feature-settings:'tnum' 1}
+#seat-bar{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1.5cqw;padding:2px 2.4cqw 0}
+#seat-rail{position:absolute;top:0;width:100%;height:2px;background:#293f53}
+#seat-run{height:100%;background:linear-gradient(90deg,#78cfde,#ffe3ac);width:0;box-shadow:0 0 7px #ffcd7873}
+#seat-rail i{position:absolute;top:-2px;width:6px;height:6px;transform:rotate(45deg);border:1px solid #ffd692;background:#172438}
+#seat-clock{font-family:ui-monospace,monospace;font-size:.85em;white-space:nowrap;color:#c8d8eb}
+#seat-chapter{display:flex;flex-direction:column;gap:2px;min-width:22%;color:#f7dfb8}
+#seat-sign{font:500 1.13em Georgia,DistrictUI,system-ui,sans-serif;white-space:nowrap;letter-spacing:.06em}
+#seat-controls{display:flex;gap:.5em;align-items:center;flex:1;justify-content:center}
+#seat-controls kbd{display:grid;place-items:center;padding:0 .45em;height:2.05em;min-width:2.15em;
+border-radius:5px;border:1px solid #53718a;box-shadow:inset 0 -3px #11273c;background:#0f2033;
+font:bold 1em system-ui,DistrictUI,sans-serif;color:#d2eaf5}
+#seat-controls kbd[data-on]{background:#ffe2a5;color:#112238;border-color:#fff3c7;box-shadow:inset 0 -3px #d7985e,0 0 12px #ffc67557}
+#seat-controls kbd[data-echo]{color:#f6d49b;border-color:#b99f71}
+#seat-controls kbd[hidden]{display:none}
+#seat-action{font-weight:500;letter-spacing:.03em;margin-right:auto;white-space:nowrap}
+#seat-button,#seat-play{display:grid;place-items:center;text-decoration:none;font:600 1em DistrictUI,system-ui,sans-serif;
+text-align:center;white-space:nowrap;height:clamp(41px,7vh,47px);min-width:6em;
+padding:0 1.1em;touch-action:manipulation;cursor:pointer;
+border-radius:5px;letter-spacing:.03em;border:1px solid #668399;color:#eef8fe;background:#142f47}
+#seat-button{background:#ffe0ab;color:#152133;border-color:#f3d29b}
+#seat-button:focus-visible,#seat-play:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#seat-button:active,#seat-play:active{transform:translateY(1px)}
+#screening[data-state="1"] #seat-play,#screening[data-state="3"] #seat-play{background:#1c455e}
+#screening[data-state="1"] #seat-button,#screening[data-state="3"] #seat-button{background:#16344e;color:#fee0b2}
+#seat-heading,#seat-copy{display:none}
+@container(max-width:768px){
+#seat-sign{font-size:1.02em;letter-spacing:0}
+#seat-bar{gap:1cqw;padding:2px 1.5cqw 0}
+#seat-button,#seat-play{padding:0 .66em;letter-spacing:0}
+#seat-controls{gap:.36em}}
+@container(max-width:617px){
+#seat-action{display:none}
+#seat-sign{max-width:30cqw;overflow:hidden;text-overflow:ellipsis}
+#seat-controls{gap:.27em}
+#seat-button,#seat-play{font-size:.91em;padding:0 .51em}}
+@container(max-width:459px){
+#seat-chapter{min-width:0}
+#seat-controls kbd{font-size:.92em;padding:0 .3em;min-width:1.85em}
+#seat-sign,#seat-length{display:none}}
+@media(orientation:portrait){
+:root{--booth:min(28vh,172px)}
+#screening{background:linear-gradient(176deg,#142f47,#0c1d33 54%,#050b18)}
+#seat-bar{display:grid;padding:6px 5% 8px;grid-template-columns:1fr 1fr;gap:2px 4%}
+#seat-chapter,#seat-controls{display:flex;flex-direction:row;align-items:center}
+#seat-controls{justify-content:end;gap:1.6cqw}
+#seat-sign,#seat-length{display:inline}
+#seat-sign{max-width:none;font-size:1.09em}
+#seat-chapter{flex-direction:column;gap:3px;align-items:flex-start}
+#seat-action{display:block;grid-column:span 2;margin:auto;letter-spacing:.07em;font-size:1.1em;color:#b6e7ed}
+#seat-button,#seat-play{font-size:1.07em;height:clamp(38px,6.5vh,51px)}
+#seat-controls kbd{font-size:clamp(12px,3.6cqw,18px);min-width:2em}
+}
+@media(max-aspect-ratio:13/20) and (min-height:670px){
+#seat-heading,#seat-copy{display:block;position:absolute;text-align:center;width:100%}
+#seat-heading{bottom:calc(100% + var(--cinema-h) + min(6vh,56px));letter-spacing:.2em;color:#ebd4ab;
+font:500 clamp(14px,4cqw,24px) Georgia,DistrictUI,system-ui,sans-serif}
+#seat-heading::before{display:block;content:"S I L E N T   D I S T R I C T    /    0 0";color:#a2dce8;font:10px system-ui;
+letter-spacing:.25em;margin-bottom:8px}
+#seat-copy{top:calc(100% + 3.5vh);font-size:1em;color:#afc7da;letter-spacing:.05em}
+}
+
 /* Japanese lettering from tools/web/letters.py. Noto Sans JP and Noto Serif JP, SIL OFL 1.1. */
 /* BEGIN JP */
 @font-face{font-family:DistrictUI;font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF;src:url(font-9cc276a3eb228aad.woff) format('woff')}
@@ -1189,6 +1264,24 @@ animation:staff-ring .76s ease-out both}
 </head>
 <body>
 <canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="無音街区 / Silent District"></canvas>
+<section id="screening" hidden aria-label="入力再生 / Input replay">
+  <div id="seat-heading"></div>
+  <div id="seat-rail"><div id="seat-run"></div><i style="left:49%"></i><i style="left:61%"></i></div>
+  <div id="seat-bar">
+    <div id="seat-chapter">
+      <span id="seat-sign"></span>
+      <div id="seat-clock"><span id="seat-now">0:00</span><span id="seat-length"></span></div>
+    </div>
+    <div id="seat-controls" aria-hidden="true">
+      <kbd id="seat-dir">↑</kbd><kbd id="seat-cut">J</kbd><kbd id="seat-dive">K</kbd><kbd id="seat-space">Space</kbd>
+      <kbd id="seat-key" hidden></kbd>
+    </div>
+    <span id="seat-action"></span>
+    <button type="button" id="seat-button"></button>
+    <a id="seat-play" href="?"></a>
+  </div>
+  <div id="seat-copy"></div>
+</section>
 <p id="rotate">横向きでプレイできます　/　Rotate to landscape</p>
 <div id="district-pad" hidden>
   <div id="zone" aria-hidden="true"></div>
@@ -4403,9 +4496,9 @@ button.setAttribute('aria-label',text('読み込み中に試し斬り', 'Practis
 reset();
 })();
 </script>
-<script src="engine-a806981f5af8f6f8.js"></script>
+<script src="engine-977225863152252c.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36470952,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36479268,"index.wasm":32764931},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const screenCanvas = document.getElementById('canvas');
 const loader = document.getElementById('loading');
@@ -4421,6 +4514,124 @@ if (chosenLocale==='ja' || chosenLocale==='en') GODOT_CONFIG.locale=chosenLocale
 const ja = (GODOT_CONFIG.locale || navigator.language).toLowerCase().startsWith('ja');
 const local = (j, e) => ja ? j : e;
 const roofLink=()=>!GODOT_CONFIG.args?.length && new URLSearchParams(location.search).get('chapter')==='dawnwing';
+
+
+
+const watchFirst=!GODOT_CONFIG.args?.length && !roofLink() && !/^#duet=/i.test(location.hash || '') &&
+new URLSearchParams(location.search).get('watch')==='first';
+function openScreening() {
+const find = id=>document.getElementById('seat-'+id);
+const strip=document.getElementById('screening'), button=find('button'), play=find('play');
+const bar=find('run'), elapsed=find('now'), chapter=find('sign'), action=find('action');
+const direction=find('dir'), cut=find('cut'), dive=find('dive'), roll=find('space'), key=find('key');
+const time=seconds=>Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+const live=new URLSearchParams();
+const current=new URLSearchParams(location.search);
+for (const name of ['v','lang','pad','lite']) {
+const value=current.get(name);
+if (value && /^[a-z0-9_-]{1,24}$/i.test(value)) live.set(name,value);
+}
+play.href='?'+live.toString();
+strip.lang=ja?'ja':'en';
+screenCanvas.dataset.seat='1';
+play.textContent=local('自分で遊ぶ','Play now');
+find('heading').textContent=local('始発の走り方','The first train');
+find('copy').textContent=local('横向きで大きく見る','Turn sideways for a larger view');
+const steps=[
+[0,'操作再生','Input replay','ティアと始発に乗る','First train with Tia'],
+[384,'無音街区','Silent District','白で斬る','Cut on white'],
+[948,'空中連撃','Air chain','飛び込みから次の敵へ','Dive and cross to the next foe'],
+[1615,'西の鐘','West bell','鐘の先で鳴海を拾う','Take Tide past the bell'],
+[1900,'東の鐘','East bell','斬りながら渡る','Ride the cut across'],
+[2800,'狐を追う','Fox trail','狐に続いて跳ぶ','Jump after the fox'],
+[3020,'七つの輪','Seven rings','左右で輪を拾う','Steer into the rings'],
+[4110,'空鮫','Sky shark','一度、斬る手を離す','Let go of Cut'],
+[4460,'七つの輪','Seven rings','金の合図で回避','Dodge on gold'],
+[5250,'鏡翼','Mirrorwing','長押し、白で離す','Hold and release on white'],
+[5580,'潮鯉','Tide koi','金で波を返す','Return the wave on gold'],
+[6000,'時守','Clockkeeper','三拍を返す','Answer all three beats'],
+[7200,'時守','Clockkeeper','核へ飛び込む','Dive for the core'],
+[7574,'夜明け','Daybreak','鐘の音が戻る','The bells return'],
+[8113,'朝の切符','First ticket','一走が曲になる','Your run becomes a song'],
+[8899,'朝の切符','First ticket','切符の音を聴く','Hear the ticket play'],
+[9805,'始発列車','First train','拾った鳴海で列車へ','Keep Tide for the rooftop'],
+[10148,'天燕','Dawnwing','七羽の翼を解く','Free all seven wings'],
+[13824,'天燕','Dawnwing','低い一撃をかわす','Evade the low pass'],
+[14242,'天燕','Dawnwing','翼の音を重ねる','Build the chord'],
+[15691,'終着','Terminus','七音をもう一度','Play the seven notes again']
+];
+const other={E:'Enter',X:'Esc',V:'V',Y:'Y',G:'G',T:'T'};
+let respond, status=0, finish=0, previous='', tick=0, section=-1;
+const released=new Map();
+function lamp(cap,on) {
+if (on) {
+cap.dataset.on=''; delete cap.dataset.echo; released.delete(cap);
+} else if (cap.dataset.on!==undefined) {
+delete cap.dataset.on; cap.dataset.echo=''; released.set(cap,tick);
+} else if (tick-released.get(cap)>=32) {
+delete cap.dataset.echo; released.delete(cap);
+}
+}
+function paint(keys) {
+const vector=Array.from(keys).filter(k=>'WASD'.includes(k)).sort().join('');
+const dir=({W:'↑',S:'↓',A:'←',D:'→',AW:'↖',DW:'↗',AS:'↙',DS:'↘'})[vector];
+const single=other[keys];
+if (dir || direction.dataset.echo===undefined && !previous) direction.textContent=dir || '↑';
+if (single) key.textContent=single;
+lamp(direction,dir);
+lamp(cut,keys.includes('J'));
+lamp(dive,keys.includes('K'));
+lamp(roll,keys.includes('!'));
+lamp(key,single);
+const show=single || (!keys && key.dataset.echo!==undefined);
+key.hidden=!show;
+for (const cap of [direction,cut,dive,roll]) cap.hidden=!!show;
+previous=keys;
+}
+function press() {
+if (failed || !respond) return;
+if (status>=3) { location.reload(); return; }
+respond('toggle');
+}
+function park() { if (!failed && respond && status===1) respond('pause'); }
+button.addEventListener('click',press);
+screenCanvas.addEventListener('click',press);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)park();});
+document.addEventListener('keydown',e=>{
+if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.target===play || e.target===button || !respond || failed) return;
+if (e.code==='Space' || e.code==='Enter') { e.preventDefault(); press(); }
+if (e.code==='Escape') park();
+},true);
+globalThis.DistrictRun={
+watching:true,
+meet(handle,end) {
+respond=handle; finish=end;
+find('length').textContent=' / '+time(Math.ceil(finish/120));
+},
+cue(frame,state,keys) {
+if (failed || !respond) return;
+const changed=strip.hidden || status!==state;
+strip.hidden=false;
+status=state; tick=frame;
+if (changed) {
+strip.dataset.state=String(status);
+button.textContent=[local('再生','Watch'),local('一時停止','Pause'),local('再開','Resume'),
+local('もう一度','Replay'),local('再読込','Reload')][state];
+}
+let row=steps.length-1;
+while (row>0 && tick<steps[row][0]) row--;
+if (section!==row || changed) {
+chapter.textContent=state===4?local('再生中断','Stopped'):steps[row][ja?1:2];
+action.textContent=state===4?local('走行を確認できません','Run could not be verified'):
+state===3?local('終着　七羽を解放','All seven wings freed'):steps[row][ja?3:4];
+section=row;
+}
+elapsed.textContent=time(state===3?Math.ceil(finish/120):tick/120);
+bar.style.width=(100*tick/finish).toFixed(3)+'%';
+paint(keys);
+}
+};
+}
 message.textContent = roofLink() ? local('始発列車を準備しています','Preparing the first train') :
 local('街の音を読み込んでいます', 'Loading the district');
 screenCanvas.addEventListener('contextmenu', event => event.preventDefault());
@@ -4469,6 +4680,7 @@ districtCancel();
 
 if (failed) return;
 failed=true;
+if (watchFirst) document.getElementById('screening').hidden=true;
 releaseShelf?.();
 releaseShelf=null;
 delete loader.dataset.waiting;
@@ -4574,7 +4786,7 @@ typeof fetch !== 'function' || typeof DecompressionStream !== 'function' ||
 typeof AbortController !== 'function') return;
 districtController = new AbortController();
 if (navigator.connection?.saveData) return;
-for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-cd79701a7dc973bd.bin"]) {
+for (const url of ["../089172/wasm-114e315a8a0327e1.bin", "../089198/pck-5371e2e82dac7e9b.bin", "../089172/pck-5a8d7793f005e9d9.bin", "../089172/pck-8e3cb9527e70561d.bin", "../089172/pck-85bbcd60da57b88c.bin", "../089198/pck-14572d08c6bb82ef.bin", "pck-35ebcbc3c62e1a79.bin"]) {
 const request = fetch(url, {credentials:'same-origin', signal:districtController.signal});
 
 request.catch(()=>{});
@@ -4615,6 +4827,7 @@ const engine = new Engine(GODOT_CONFIG);
 const rooftop=roofLink();
 if (!rooftop) loader.cityPoster?.();
 resident=engine;
+if (watchFirst) openScreening();
 fitDistrict();
 const sink = GODOT_CONFIG.onPrint;
 let ready=false, phase=0, passes=0, painted=-1;
@@ -4817,7 +5030,7 @@ return new Promise(release => { releaseShelf=release; });
 }
 function openStation(start) {
 
-if (GODOT_CONFIG.args?.length) {
+if (GODOT_CONFIG.args?.length || watchFirst) {
 return start(false);
 }
 const arrival = document.getElementById('other-trip');
