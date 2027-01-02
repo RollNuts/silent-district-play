@@ -54,7 +54,7 @@
         ['0930', 'first-train/0930/']
     ]);
     const latest = '0930';
-    const revision = '0930ai';
+    const revision = '0930aj';
     const requested = version === '0.93.0' || version === revision || (version && /^0930[a-z]+$/.test(version)) ? latest :
         version && /^0\.89\.\d{3}$/.test(version) ? version.replaceAll('.', '') : version;
     const selected = requested ? (requested === 'latest' ? latest : requested) : params.has('clip') ? '' : latest;
@@ -87,7 +87,7 @@ small{color:#ffce93}
 <main>
 <small>夜明けの始発</small>
 <h1>無音街区</h1>
-<a href="first-train/0930/?v=0930ai">ティアで出撃　／　Play</a>
+<a href="first-train/0930/?v=0930aj">ティアで出撃　／　Play</a>
 <a href="prototype-088.html">試作版　0.8.8</a>
 <noscript>プレイには JavaScript が必要です。</noscript>
 </main>
